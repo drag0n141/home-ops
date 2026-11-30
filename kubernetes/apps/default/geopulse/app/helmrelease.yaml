@@ -35,7 +35,7 @@ spec:
           backend:
             image:
               repository: ghcr.io/tess1o/geopulse-backend
-              tag: 2.4.0-native@sha256:3b7d6ee9cb396e0e99d241b8275604c68c5739f54a0c5797f147a5181270169c
+              tag: 2.5.0-native@sha256:46a39a1a9eebd43611e6d1586d15e7e048b3583ec98e809eaf5962bc6fc50f58
             env: &env
               TZ: Europe/Berlin
               GEOPULSE_AUTH_PASSWORD_LOGIN_ENABLED: false
@@ -87,7 +87,7 @@ spec:
           ui:
             image:
               repository: ghcr.io/tess1o/geopulse-ui
-              tag: 2.4.0@sha256:37a5d3e6c5f014e3b9706d3c575915c8eb15aefdb564dacdec6e544a820ab6d2
+              tag: 2.5.0@sha256:686f567c3a5755246a3ac7eb23660487e6755cc9b8dd129cb3cb5971126002c3
             command:
               - /bin/sh
               - -c
