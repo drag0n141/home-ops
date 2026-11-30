@@ -17,7 +17,7 @@ spec:
           app:
             image:
               repository: ghcr.io/searxng/searxng
-              tag: 2026.11.28-b98615a25@sha256:d0edba384795ee51c3a11dec32561ae42efbff62c7a05713184931f5a161e71c
+              tag: 2026.11.29-254cb8159@sha256:ed612bcab7f48e67f0bb70c8aa0b9a8741cc2fa5d3b1ec21ad220441d7187c3f
             env:
               TZ: Europe/Berlin
               SEARXNG_BASE_URL: https://search.${SECRET_DOMAIN_INTERNAL}
