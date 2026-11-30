@@ -1,7 +1,7 @@
 ---
 services:
   zerobyte:
-    image: 'ghcr.io/nicotsx/zerobyte:v0.45.1'
+    image: 'ghcr.io/nicotsx/zerobyte:v0.46.0'
     hostname: 'zerobyte'
     container_name: 'zerobyte'
     restart: 'always'
