@@ -26,3 +26,11 @@ spec:
       expr: |-
         has(status.readyInstances) && status.readyInstances == object.spec.instances &&
         has(status.conditions) && status.conditions.exists(e, e.type == 'Ready' && e.status == 'True')
+  silences:
+    - matchers:
+        - name: alertname
+          value: Watchdog
+          matchType: "!="
+        - name: alertgroup
+          value: tuppr.*
+          matchType: "!~"
