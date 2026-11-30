@@ -27,7 +27,7 @@ spec:
           app:
             image:
               repository: ghcr.io/requarks/wiki
-              tag: 3.6.1@sha256:bd4819960f2f9d35ef016653b97abf5fc0cd93a941d3baf34d2e79e4c9059169
+              tag: 3.7.0@sha256:471bfce0dad2d0826616c75d54c33c53dbddae4a38a3608aa3655b596bb3fdd5
             env:
               TZ: Europe/Berlin
               WIKI_PORT: &port 3000
