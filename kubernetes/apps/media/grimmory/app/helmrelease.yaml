@@ -61,6 +61,8 @@ spec:
             command:
               - java
             args:
+              # v3.5.1 uses preview features (class file version 69.65535)
+              - --enable-preview
               - -jar
               - /app/app.jar
             env:
