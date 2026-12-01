@@ -66,6 +66,7 @@ spec:
             env:
               DATABASE_URL: jdbc:mariadb://localhost:3306/grimmory
               DATABASE_USERNAME: grimmory
+              JAVA_TOOL_OPTIONS: "-XX:-UseBASE64Intrinsics"
             envFrom: *envFrom
             probes:
               liveness: &probe
