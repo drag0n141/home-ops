@@ -7,7 +7,7 @@ spec:
   interval: 1h
   chartRef:
     kind: OCIRepository
-    name: app-template
+    name: recyclarr
   values:
     image:
       repository: ghcr.io/recyclarr/recyclarr
