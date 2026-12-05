@@ -9,7 +9,7 @@ spec:
   endpoints:
     - dnsName: "towonel.${SECRET_DOMAIN}"
       recordType: A
-      targets: ["${SECRET_PANGOLIN_IP}"]
+      targets: ["${SECRET_VPS_IP}"]
     - dnsName: "external.${SECRET_DOMAIN}"
       recordType: A
-      targets: ["${SECRET_PANGOLIN_IP}"]
+      targets: ["${SECRET_VPS_IP}"]
