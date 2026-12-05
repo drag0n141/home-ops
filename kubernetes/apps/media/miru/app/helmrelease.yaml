@@ -13,6 +13,9 @@ spec:
       annotations:
         reloader.stakater.com/auto: "true"
     existingSecret: miru-secret
+    extraEnvFrom:
+      - secretRef:
+          name: miru-oidc-credentials
     podSecurityContext:
       runAsUser: 1000
       runAsGroup: 1000
@@ -24,7 +27,13 @@ spec:
         cpu: null
         memory: 512Mi
     auth:
-      mode: none
+      mode: oidc
+      oidc:
+        enabled: true
+        issuerUrl: https://id.${SECRET_DOMAIN}
+        redirectUri: https://miru.${SECRET_DOMAIN_INTERNAL}/api/v1/auth/oidc/callback
+        displayName: Pocket ID
+        adminGroups: ID-Admin
     server:
       trustProxyHeaders: true
     updateCheck:
@@ -33,8 +42,6 @@ spec:
       existingClaim: miru
     httpRoute:
       enabled: true
-      annotations:
-        gatus.home-operations.com/enabled: "false"
       parentRefs:
         - name: envoy-internal
           namespace: networking

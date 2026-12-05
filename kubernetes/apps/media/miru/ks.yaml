@@ -14,11 +14,12 @@ spec:
       namespace: storage
     - name: onepassword-connect
       namespace: external-secrets
+    - name: pocket-id-instance
+      namespace: security
     - name: rook-ceph-cluster
       namespace: rook-ceph
   components:
     - ../../../../components/kopiur
-    - ../../../../components/tinyauth
   path: ./kubernetes/apps/media/miru/app
   prune: true
   sourceRef:
