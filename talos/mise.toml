@@ -14,13 +14,9 @@ printf '%s\n' "$config" | talosctl -n "$usage_node" apply-config -f /dev/stdin "
 
 [tasks.download-image]
 description = "Download Talos machine image"
-extends = "node"
-usage = '''
-arg "<version>" help="Talos version"
-arg "[node]" help="Node whose schematic to use, instead of the shared schematic"
-'''
+usage = 'arg "<version>" help="Talos version"'
 run = '''
-schematic="$(mise run //talos:schematic-id "${usage_node:-}")"
+schematic="$(mise run //talos:schematic-id)"
 curl -fL --remove-on-error --retry 5 --retry-delay 5 --retry-all-errors --progress-bar \
     -o "talos-${usage_version}-${schematic:0:8}.iso" \
     "https://factory.talos.dev/image/${schematic}/${usage_version}/metal-amd64.iso"
@@ -28,13 +24,17 @@ mise run //:log info "Downloaded Talos" version "$usage_version" schematic "$sch
 '''
 
 [tasks.gen-talosconfig]
-description = "Write a talosconfig from the Talos secrets bundle"
+description = "Write a talosconfig from the Talos secrets in 1Password"
 run = '''
 secrets="$(mise run //talos:secrets)"
-talosctl gen config main https://k8s.internal:6443 --with-secrets /dev/stdin \
+talosctl gen config main https://192.168.254.250:6443 --with-secrets /dev/stdin \
     --output-types talosconfig --output "$TALOSCONFIG" --force <<<"$secrets"
-basename -s .yaml.j2 nodes/controlplane/*.yaml.j2 | xargs talosctl config endpoint
-basename -s .yaml.j2 nodes/*/*.yaml.j2 | xargs talosctl config node
+nodes="$(basename -a -s .yaml controlplane/*.yaml)"
+talosctl config endpoint $nodes
+if compgen -G "workers/*.yaml" >/dev/null; then
+    nodes+=" $(basename -a -s .yaml workers/*.yaml)"
+fi
+talosctl config node $nodes
 '''
 
 [tasks.reboot-node]
@@ -49,18 +49,19 @@ description = "Render Talos config for a node"
 extends = "node"
 usage = 'arg "<node>" help="Node to render the config for"'
 run = '''
-schematic="$(mise run //talos:schematic-id "$usage_node")"
-secrets="$(mise run //talos:secrets)"
 role="controlplane"
-if [[ -f "nodes/workers/${usage_node}.yaml.j2" ]]; then
+export MACHINE_TYPE="controlplane"
+if [[ -f "workers/${usage_node}.yaml" ]]; then
     role="workers"
+    MACHINE_TYPE="worker"
 fi
-cluster="$(mise run //:template cluster.yaml.j2 - -D "schematic=${schematic}" -D "node=${usage_node}" <<<"$secrets")"
-role_patch="$(mise run //:template "${role}.yaml.j2" - <<<"$secrets")"
-node_patch="$(mise run //:template "nodes/${role}/${usage_node}.yaml.j2")"
-talosctl machineconfig patch <(printf '%s\n' "$cluster") \
-    -p @<(printf '%s\n' "$role_patch") \
-    -p @<(printf '%s\n' "$node_patch")
+versions="../kubernetes/apps/system/tuppr/ks.yaml"
+TALOS_VERSION="$(yq -r '.spec.postBuild.substitute.TALOS_VERSION | select(.)' "$versions")"
+KUBERNETES_VERSION="$(yq -r '.spec.postBuild.substitute.KUBERNETES_VERSION | select(.)' "$versions")"
+TALOS_SCHEMATIC="$(mise run //talos:schematic-id)"
+export TALOS_VERSION KUBERNETES_VERSION TALOS_SCHEMATIC
+base="$(mise run //:template machineconfig.yaml.j2 -- --env)"
+talosctl machineconfig patch /dev/stdin -p @networking.yaml -p "@${role}/${usage_node}.yaml" <<<"$base"
 '''
 
 [tasks.reset-node]
@@ -108,7 +109,7 @@ arg "[args]" var=#true help="Extra arguments for talosctl upgrade"
 confirm = { message = "Upgrade node {{ usage.node }}?", default = "no" }
 run = '''
 eval "args=(${usage_args:-})"
-image="$(mise run //talos:render-config "$usage_node" | yq -r -e 'select(.kind == "UnattendedInstallConfig") | .installer.image')"
+image="$(mise run //talos:render-config "$usage_node" | yq -r 'select(.machine.install.image) | .machine.install.image')"
 talosctl -n "$usage_node" upgrade -i "$image" -m powercycle --timeout=10m "${args[@]}"
 '''
 
@@ -116,25 +117,78 @@ talosctl -n "$usage_node" upgrade -i "$image" -m powercycle --timeout=10m "${arg
 description = "Validate every node's config with a generated secrets bundle"
 run = '''
 secrets="$(talosctl gen secrets -o -)"
-for node in nodes/*/*.yaml.j2; do
-    cluster="$(minijinja-cli cluster.yaml.j2 - -D schematic=validate -D "node=$(basename "$node" .yaml.j2)" <<<"$secrets")"
-    role_patch="$(minijinja-cli "$(basename "$(dirname "$node")").yaml.j2" - <<<"$secrets")"
-    node_patch="$(minijinja-cli "$node")"
-    talosctl machineconfig patch /dev/stdin -p "$role_patch" -p "$node_patch" <<<"$cluster" |
+versions="../kubernetes/apps/system/tuppr/ks.yaml"
+TALOS_VERSION="$(yq -r '.spec.postBuild.substitute.TALOS_VERSION | select(.)' "$versions")"
+KUBERNETES_VERSION="$(yq -r '.spec.postBuild.substitute.KUBERNETES_VERSION | select(.)' "$versions")"
+export TALOS_VERSION KUBERNETES_VERSION TALOS_SCHEMATIC=validate
+# 1Password field -> path in the generated bundle. CLUSTER_SECRETBOX... must precede CLUSTER_SECRET.
+fields=(
+    MACHINE_CA_CRT=.certs.os.crt
+    MACHINE_CA_KEY=.certs.os.key
+    MACHINE_TOKEN=.trustdinfo.token
+    CLUSTER_CA_CRT=.certs.k8s.crt
+    CLUSTER_CA_KEY=.certs.k8s.key
+    CLUSTER_ID=.cluster.id
+    CLUSTER_SECRETBOXENCRYPTIONSECRET=.secrets.secretboxencryptionsecret
+    CLUSTER_SECRET=.cluster.secret
+    CLUSTER_TOKEN=.secrets.bootstraptoken
+    CLUSTER_AGGREGATORCA_CRT=.certs.k8saggregator.crt
+    CLUSTER_AGGREGATORCA_KEY=.certs.k8saggregator.key
+    CLUSTER_ETCD_CA_CRT=.certs.etcd.crt
+    CLUSTER_ETCD_CA_KEY=.certs.etcd.key
+    CLUSTER_SERVICEACCOUNT_KEY=.certs.k8sserviceaccount.key
+)
+shopt -s nullglob
+for node in controlplane/*.yaml workers/*.yaml; do
+    export MACHINE_TYPE="controlplane"
+    [[ "$node" == workers/* ]] && MACHINE_TYPE="worker"
+    config="$(minijinja-cli --env machineconfig.yaml.j2)"
+    for field in "${fields[@]}"; do
+        value="$(yq -r "${field#*=}" <<<"$secrets")"
+        config="${config//"op://Kubernetes/talos/${field%%=*}"/$value}"
+    done
+    if grep -q "op://" <<<"$config"; then
+        mise run //:log fatal "Unmapped 1Password reference" node "$node"
+    fi
+    echo "Validating $node"
+    talosctl machineconfig patch /dev/stdin -p @networking.yaml -p "@$node" <<<"$config" |
         talosctl validate --strict --mode metal --config /dev/stdin
 done
 '''
 
 [tasks.schematic-id]
 hide = true
-usage = 'arg "[node]"'
 run = '''
-file="schematics/${usage_node:-}.yaml.j2"
-[[ -f "$file" ]] || file="schematic.yaml.j2"
-schematic="$(mise run //:template "$file")"
+schematic="$(minijinja-cli schematic.yaml)"
 printf '%s\n' "$schematic" | curl -fsSX POST --data-binary @- "https://factory.talos.dev/schematics" | jq -er '.id'
 '''
 
 [tasks.secrets]
 hide = true
-run = 'op document get talos --vault kubernetes'
+run = '''
+op inject <<'EOF'
+cluster:
+  id: op://Kubernetes/talos/CLUSTER_ID
+  secret: op://Kubernetes/talos/CLUSTER_SECRET
+secrets:
+  bootstraptoken: op://Kubernetes/talos/CLUSTER_TOKEN
+  secretboxencryptionsecret: op://Kubernetes/talos/CLUSTER_SECRETBOXENCRYPTIONSECRET
+trustdinfo:
+  token: op://Kubernetes/talos/MACHINE_TOKEN
+certs:
+  etcd:
+    crt: op://Kubernetes/talos/CLUSTER_ETCD_CA_CRT
+    key: op://Kubernetes/talos/CLUSTER_ETCD_CA_KEY
+  k8s:
+    crt: op://Kubernetes/talos/CLUSTER_CA_CRT
+    key: op://Kubernetes/talos/CLUSTER_CA_KEY
+  k8saggregator:
+    crt: op://Kubernetes/talos/CLUSTER_AGGREGATORCA_CRT
+    key: op://Kubernetes/talos/CLUSTER_AGGREGATORCA_KEY
+  k8sserviceaccount:
+    key: op://Kubernetes/talos/CLUSTER_SERVICEACCOUNT_KEY
+  os:
+    crt: op://Kubernetes/talos/MACHINE_CA_CRT
+    key: op://Kubernetes/talos/MACHINE_CA_KEY
+EOF
+'''
