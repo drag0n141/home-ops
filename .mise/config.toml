@@ -3,6 +3,7 @@ monorepo_root = true
 
 [env]
 FLATE_PATH = '{{config_root}}/kubernetes/apps'
+FLATE_ALLOW_MISSING_KINDS = "Secret"
 KUBECONFIG = "{{config_root}}/kubeconfig"
 MINIJINJA_CONFIG_FILE = "{{config_root}}/.minijinja.toml"
 SOPS_AGE_KEY_FILE = '{{config_root}}/age.key'
