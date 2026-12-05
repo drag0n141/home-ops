@@ -17,7 +17,7 @@ spec:
           app:
             image:
               repository: ghcr.io/termix-ssh/termix
-              tag: 26.11.1@sha256:cac04fdc9cd38c98566e6e903ad77a3a85b62869e6b78ada35e1570cbc32c6cb
+              tag: 26.12.0@sha256:8c45ce666f4f06aad27980c64c268e484e8b83a7e8dd2e98cc57f7ce6423c65e
             env:
               TZ: Europe/Berlin
               PORT: &port 8080
