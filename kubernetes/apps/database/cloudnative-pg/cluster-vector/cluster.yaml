@@ -8,7 +8,7 @@ metadata:
 spec:
   instances: 3
   # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
-  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-standard-trixie@sha256:642f8994614f9cd395c59d29092d2c4b6e8d36694b27c76f16a3a5fecfb0343d
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-standard-trixie
   primaryUpdateStrategy: unsupervised
   storage:
     size: 10Gi
