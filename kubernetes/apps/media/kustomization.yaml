@@ -10,6 +10,7 @@ resources:
   - ./grimmory/ks.yaml
   - ./kometa/ks.yaml
   - ./lidarr/ks.yaml
+  - ./miru/ks.yaml
   - ./plex/ks.yaml
   - ./pulsarr/ks.yaml
   - ./radarr/ks.yaml
