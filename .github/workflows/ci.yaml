@@ -106,6 +106,28 @@ jobs:
           MISE_GITHUB_TOKEN: ${{ github.token }}
         run: mise exec "aqua:home-operations/flate@${FLATE_VERSION}" -- flate test
 
+  talos:
+    name: Talos
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Mise
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        with:
+          cache: false
+          install: false
+
+      - name: Validate Talos Configs
+        env:
+          MISE_GITHUB_TOKEN: ${{ github.token }}
+        run: mise run --tool "talosctl@${TALOS_VERSION}" --tool "github:mitsuhiko/minijinja@${MINIJINJA_VERSION}" //talos:validate
+
   zizmor:
     name: Zizmor
     runs-on: ubuntu-26.04
@@ -130,6 +152,7 @@ jobs:
       - extract-images
       - flate
       - pull-images
+      - talos
       - zizmor
     runs-on: ubuntu-26.04
     permissions: {}
