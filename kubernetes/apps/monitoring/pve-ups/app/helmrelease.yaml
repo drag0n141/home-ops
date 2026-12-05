@@ -17,7 +17,7 @@ spec:
           app:
             image:
               repository: ghcr.io/ffind-dev/pve-ups
-              tag: v4.4.0@sha256:a3f308b3a79b8bc6495f64a68edcdfac0ef7dbf22bd44cf5033774bdc48f2739
+              tag: v4.5.1@sha256:a35c04fbfe414eec906e3f948f312e507ce4e824b344d0cf067b4375fc8971b8
             env:
               TZ: Europe/Berlin
             securityContext:
