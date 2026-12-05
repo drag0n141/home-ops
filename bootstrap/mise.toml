@@ -10,14 +10,6 @@ run = [
   { task = ":kubeconfig" },
 ]
 
-[tasks.gen-secrets]
-description = "Replace the Talos secrets bundle in 1Password with a new one"
-confirm = { message = "Replace the Talos secrets bundle in 1Password? It no longer matches the running cluster afterwards.", default = "no" }
-run = '''
-secrets="$(talosctl gen secrets -o -)"
-op document edit talos - --vault kubernetes <<<"$secrets"
-'''
-
 [tasks.nodes]
 hide = true
 run = '''
@@ -66,10 +58,10 @@ hide = true
 depends = [":nodes-ready"]
 run = '''
 mise run //:log info "Running stage..." stage "$MISE_TASK_NAME"
-if ! kustomize build kustomize/personal | mise run //:template - | kubectl apply --server-side --force-conflicts -f -; then
-    mise run //:log fatal "Failed to apply personal manifests" stage "$MISE_TASK_NAME"
+if ! op inject --in-file secrets.yaml.tpl | kubectl apply --server-side --field-manager bootstrap --force-conflicts -f -; then
+    mise run //:log fatal "Failed to apply bootstrap secrets" stage "$MISE_TASK_NAME"
 fi
-if ! helmfile -f helmfile/crds.yaml template -q | yq ea -r -e 'select(.kind == "CustomResourceDefinition")' | kubectl apply --server-side --force-conflicts -f -; then
+if ! helmfile -f helmfile.d/00-crds.yaml template -q | yq ea -e 'select(.kind == "CustomResourceDefinition")' | kubectl apply --server-side --field-manager bootstrap --force-conflicts -f -; then
     mise run //:log fatal "Failed to apply base crds" stage "$MISE_TASK_NAME"
 fi
 '''
@@ -78,7 +70,7 @@ fi
 hide = true
 run = '''
 mise run //:log info "Running stage..." stage "$MISE_TASK_NAME"
-if ! helmfile -f helmfile/apps.yaml sync --hide-notes; then
+if ! helmfile -f helmfile.d/01-apps.yaml sync --hide-notes; then
     mise run //:log fatal "Failed to sync helmfile" stage "$MISE_TASK_NAME"
 fi
 '''
