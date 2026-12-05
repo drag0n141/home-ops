@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 env:
-  FLATE_PATH: ./kubernetes/apps
+  FLATE_PATH: ./kubernetes/flux/cluster
   FLATE_ALLOW_MISSING_KINDS: "Secret"
   # renovate: datasource=github-releases depName=home-operations/flate
   FLATE_VERSION: "0.8.2"
