@@ -15,7 +15,7 @@ spec:
     name: letsencrypt-production
   privateKey:
     algorithm: ECDSA
-    size: 256
+    size: 384
     rotationPolicy: Always
   secretName: "${SECRET_DOMAIN/./-}-production-tls"
   usages:
@@ -35,7 +35,7 @@ spec:
     name: letsencrypt-production
   privateKey:
     algorithm: ECDSA
-    size: 256
+    size: 384
     rotationPolicy: Always
   secretName: "${SECRET_DOMAIN_SHORT/./-}-production-tls"
   usages:
@@ -55,7 +55,7 @@ spec:
     name: letsencrypt-production
   privateKey:
     algorithm: ECDSA
-    size: 256
+    size: 384
     rotationPolicy: Always
   secretName: "${SECRET_DOMAIN_PBFA/./-}-production-tls"
   usages:
