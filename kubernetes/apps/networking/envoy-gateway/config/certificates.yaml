@@ -8,7 +8,6 @@ spec:
     - "${SECRET_DOMAIN}"
     - "*.${SECRET_DOMAIN}"
     - "*.${SECRET_DOMAIN_INTERNAL}"
-    - "*.${SECRET_DOMAIN_TELEPORT}"
   duration: 160h
   issuerRef:
     kind: ClusterIssuer
