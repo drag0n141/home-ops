@@ -41,6 +41,7 @@ spec:
               PAPERLESS_WEBSERVER_WORKERS: 2
               PAPERLESS_TASK_WORKERS: 2
               PAPERLESS_URL: https://paperless.${SECRET_DOMAIN_INTERNAL}
+              PAPERLESS_ALLOWED_HOSTS: paperless.default.svc.cluster.local
               PAPERLESS_PORT: &port 8000
               PAPERLESS_TRUSTED_PROXIES: "10.42.0.0/16"
               PAPERLESS_CONSUMPTION_DIR: /data/nas/consume
