@@ -39,6 +39,8 @@ spec:
         adminGroups: ID-Admin
     server:
       trustProxyHeaders: true
+    mediaServers:
+      pollIntervalSeconds: 60
     tautulliCompat:
       enabled: true
     updateCheck:
