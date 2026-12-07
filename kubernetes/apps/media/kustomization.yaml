@@ -12,7 +12,6 @@ resources:
   - ./lidarr/ks.yaml
   - ./miru/ks.yaml
   - ./plex/ks.yaml
-  - ./pulsarr/ks.yaml
   - ./radarr/ks.yaml
   - ./recyclarr/ks.yaml
   - ./scrob/ks.yaml
@@ -20,7 +19,6 @@ resources:
   - ./shelfmark/ks.yaml
   - ./sonarr/ks.yaml
   - ./teddycloud/ks.yaml
-  # - ./tracearr/ks.yaml
   - ./webhook/ks.yaml
   - ./wizarr/ks.yaml
 components:

@@ -23,6 +23,8 @@ spec:
             envFrom: &envFrom
               - secretRef:
                   name: "{{ .Release.Name }}-secret"
+              - secretRef:
+                  name: "{{ .Release.Name }}-oidc-credentials"
         containers:
           app:
             image:
@@ -30,6 +32,14 @@ spec:
               tag: 2.42.0@sha256:fbaa14e88fb94e158d685960f75efa766d7c34c93cb0e286f400063f89dcf5d4
             env:
               TZ: Europe/Berlin
+              OIDC_ENABLED: true
+              OIDC_PROVIDER_NAME: Pocket ID
+              OIDC_AUTH_URL: "https://id.${SECRET_DOMAIN}/authorize"
+              OIDC_TOKEN_URL: "https://id.${SECRET_DOMAIN}/api/oidc/token"
+              OIDC_ISSUER_URL: "https://id.${SECRET_DOMAIN}"
+              OIDC_USERINFO_URL: "https://id.${SECRET_DOMAIN}/api/oidc/userinfo"
+              OIDC_IDENTIFIER_FIELD: email
+              OIDC_AUTO_CREATE_USER: true
             envFrom: *envFrom
             securityContext:
               allowPrivilegeEscalation: false
