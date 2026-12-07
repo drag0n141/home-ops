@@ -45,6 +45,18 @@ spec:
       enabled: true
     updateCheck:
       enabled: false
+    guardrails:
+      transcode4k:
+        mode: enabled
+        message: "Transcoding in 4K ist nicht erlaubt, schaue in FullHD."
+      pausedTimeout:
+        mode: enabled
+        minutes: 15
+        message: "Dein Stream war für über 15 Minuten pausiert und wurde daher automatisch beendet."
+      concurrentStreams:
+        mode: enabled
+        max: 2
+        message: "Mehr als 2 Streams sind nicht erlaubt."
     persistence:
       existingClaim: miru
     httpRoute:
