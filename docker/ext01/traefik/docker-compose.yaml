@@ -1,7 +1,7 @@
 ---
 services:
   traefik:
-    image: 'docker.io/traefik:v3.8.0'
+    image: 'docker.io/traefik:v3.8.1'
     hostname: 'traefik'
     container_name: 'traefik'
     restart: 'always'
