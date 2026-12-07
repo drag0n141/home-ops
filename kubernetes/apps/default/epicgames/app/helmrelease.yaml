@@ -17,7 +17,7 @@ spec:
           app:
             image:
               repository: ghcr.io/claabs/epicgames-freegames-node
-              tag: latest@sha256:ffc8ce833e13dafdbaf836bac7e2cff9d6bf5ef3ff54fa9d28a0a08ccde88bb8
+              tag: latest@sha256:63a9460b71e36bd6cc95a1c9a46d8266618b4b0461626d84609bcade1e917411
             env:
               TZ: Europe/Berlin
               BASE_URL: https://epicgames.${SECRET_DOMAIN_INTERNAL}
