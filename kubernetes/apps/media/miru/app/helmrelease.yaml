@@ -42,6 +42,8 @@ spec:
       enabled: false
     persistence:
       existingClaim: miru
+    artworkCache:
+      diskDir: /tmp/miru-artwork
     httpRoute:
       enabled: true
       parentRefs:
