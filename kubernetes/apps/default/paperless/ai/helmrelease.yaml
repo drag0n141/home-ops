@@ -39,6 +39,7 @@ spec:
               OIDC_SCOPES: "openid profile email groups"
               OIDC_USERNAME_CLAIM: preferred_username
               OIDC_AUTO_CREATE: true
+              OIDC_BUTTON_LABEL: Pocket ID
               PASSWORD_LOGIN: false
             envFrom:
               - secretRef:
