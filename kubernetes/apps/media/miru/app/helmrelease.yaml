@@ -36,6 +36,8 @@ spec:
         adminGroups: ID-Admin
     server:
       trustProxyHeaders: true
+    tautulliCompat:
+      enabled: true
     updateCheck:
       enabled: false
     persistence:
