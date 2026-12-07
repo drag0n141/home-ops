@@ -52,7 +52,7 @@ spec:
       pausedTimeout:
         mode: enforce
         minutes: 15
-        message: "Dein Stream war für über 15 Minuten pausiert und wurde daher automatisch beendet."
+        message: "Dein Stream war 15 Minuten pausiert und wurde daher automatisch beendet."
       concurrentStreams:
         mode: enforce
         max: 2
