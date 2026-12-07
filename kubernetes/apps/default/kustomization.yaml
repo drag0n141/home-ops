@@ -3,7 +3,6 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: default
 resources:
-  - ./actual/ks.yaml
   - ./anchor/ks.yaml
   - ./apprise/ks.yaml
   - ./atuin/ks.yaml
