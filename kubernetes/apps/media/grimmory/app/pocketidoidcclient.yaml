@@ -7,6 +7,8 @@ spec:
   name: Grimmory
   callbackUrls:
     - "https://grimmory.${SECRET_DOMAIN_INTERNAL}/oauth2-callback"
+  isPublic: true
+  pkceEnabled: true
   allowedUserGroups:
     - name: id-admin
       namespace: security
