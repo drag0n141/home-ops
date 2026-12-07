@@ -25,15 +25,26 @@ spec:
               CUSTOM_BASE_URL: http://litellm.ai.svc.cluster.local:4000/v1
               CUSTOM_MODEL: openai/qwen3.5-4b
               PAPERLESS_API_URL: http://paperless.default.svc.cluster.local:8000/api
+              PAPERLESS_PUBLIC_URL: https://paperless.${SECRET_DOMAIN_INTERNAL}
+              PAPERLESS_AI_URL: https://{{ .Release.Name }}.${SECRET_DOMAIN_INTERNAL}
               PROCESS_PREDEFINED_DOCUMENTS: yes
               USE_EXISTING_DATA: yes
               RESTRICT_TO_EXISTING_TAGS: yes
               RESTRICT_TO_EXISTING_DOCUMENT_TYPES: yes
               SCAN_INTERVAL: "*/30 * * * *"
               TAGS: AI
+              OIDC_ENABLED: true
+              OIDC_ISSUER: https://id.${SECRET_DOMAIN}
+              OIDC_ADMIN_GROUPS: ID-Admin
+              OIDC_SCOPES: "openid profile email groups"
+              OIDC_USERNAME_CLAIM: preferred_username
+              OIDC_AUTO_CREATE: true
+              PASSWORD_LOGIN: false
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}-secret"
+              - secretRef:
+                  name: "{{ .Release.Name }}-oidc-credentials"
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: false
