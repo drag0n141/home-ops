@@ -7,8 +7,11 @@ metadata:
     cnpg.io/skipEmptyWalArchiveCheck: "enabled"
 spec:
   instances: 3
-  # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
-  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-standard-trixie
+  imageCatalogRef:
+    apiGroup: postgresql.cnpg.io
+    kind: ClusterImageCatalog
+    name: postgresql
+    major: 18
   primaryUpdateStrategy: unsupervised
   storage:
     size: 15Gi
@@ -22,11 +25,6 @@ spec:
       shared_buffers: 512MB
     extensions:
       - name: postgis
-        image:
-          # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgis-extension
-          reference: ghcr.io/cloudnative-pg/postgis-extension:3.7.0-18-trixie
-        ld_library_path:
-          - system
   resources:
     requests:
       cpu: 500m
