@@ -22,6 +22,13 @@
       "matchPackagePatterns": ["check-mk-raw"]
     },
     {
+      description: "Each ClusterImageCatalog row is one Postgres major, so never move a row to the next major",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
+      matchUpdateTypes: ["major"],
+      enabled: false,
+    },
+    {
       description: ["Custom versioning for miniflux"],
       matchDatasources: ["docker"],
       versioning: "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-(?<compatibility>)$",
