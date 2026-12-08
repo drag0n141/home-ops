@@ -9,11 +9,18 @@ spec:
     kind: OCIRepository
     name: app-template
   values:
+    configMaps:
+      silo-initdb:
+        data:
+          silo_db.sql: |
+            CREATE EXTENSION IF NOT EXISTS vector;
+            CREATE EXTENSION IF NOT EXISTS citext;
+            CREATE EXTENSION IF NOT EXISTS pg_trgm;
     controllers:
       silo:
         labels:
           nfsMount: "true"
-          postgresVector: "true"
+          postgres: "true"
         annotations:
           reloader.stakater.com/auto: "true"
         initContainers:
@@ -138,6 +145,13 @@ spec:
         name: "{{ .Release.Name }}-transcode"
         globalMounts:
           - readOnly: true
+      initdb:
+        type: configMap
+        identifier: geopulse-initdb
+        advancedMounts:
+          silo:
+            init-db:
+              - path: /initdb
       media:
         type: nfs
         server: nas01.${SECRET_DOMAIN_INT}
