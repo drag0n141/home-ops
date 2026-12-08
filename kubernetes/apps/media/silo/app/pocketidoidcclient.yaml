@@ -1,0 +1,14 @@
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: silo
+spec:
+  name: Silo
+  callbackUrls:
+    - "https://silo.${SECRET_DOMAIN_INTERNAL}/api/v2/auth/oauth/5/callback"
+  allowedUserGroups:
+    - name: id-admin
+      namespace: security
+    - name: id-silo
+      namespace: security

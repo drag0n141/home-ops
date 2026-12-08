@@ -65,6 +65,13 @@ spec:
 apiVersion: pocketid.internal/v1alpha1
 kind: PocketIDUserGroup
 metadata:
+  name: id-silo
+spec:
+  name: "ID-Silo"
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDUserGroup
+metadata:
   name: id-tandoor
 spec:
   name: "ID-Tandoor"
