@@ -31,6 +31,11 @@ spec:
               OIDC_ADMIN_GROUP: ID-Admin
               OIDC_SCOPES: "openid profile email groups"
               TRUSTED_PROXIES: 10.42.0.0/16
+              REDIS_URL:
+                valueFrom:
+                  secretKeyRef:
+                    name: "{{ .Release.Name }}-dragonfly"
+                    key: REDIS_URL
               ENABLE_TELEMETRY: false
             envFrom:
               - secretRef:

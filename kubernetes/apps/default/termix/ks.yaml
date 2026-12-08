@@ -10,6 +10,8 @@ spec:
     labels:
       app.kubernetes.io/name: *app
   dependsOn:
+    - name: dragonfly-operator
+      namespace: database
     - name: kopiur-repository
       namespace: storage
     - name: onepassword-connect
@@ -18,7 +20,17 @@ spec:
       namespace: security
     - name: rook-ceph-cluster
       namespace: rook-ceph
+  healthChecks:
+    - apiVersion: dragonflydb.io/v1alpha1
+      kind: Dragonfly
+      name: termix-dragonfly
+      namespace: *namespace
+  healthCheckExprs:
+    - apiVersion: dragonflydb.io/v1alpha1
+      kind: Dragonfly
+      current: status.phase == 'Ready'
   components:
+    - ../../../../components/dragonfly
     - ../../../../components/kopiur
   path: ./kubernetes/apps/default/termix/app
   prune: true
