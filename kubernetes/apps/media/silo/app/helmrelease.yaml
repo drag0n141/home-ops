@@ -39,6 +39,7 @@ spec:
                     key: REDIS_URL
               MODE: api
               PORT: &port 80
+              JF_PORT: &jfPort 8096
               SILO_METRICS_LISTEN: 0.0.0.0:9090
               SILO_PUBLIC_URL: https://silo.${SECRET_DOMAIN_INTERNAL}
               SILO_TRANSCODE_NODES_FILE: /config/transcode-nodes.yaml
@@ -89,6 +90,8 @@ spec:
         ports:
           http:
             port: *port
+          jellyfin:
+            port: *jfPort
           metrics:
             port: 9090
     serviceMonitor:
@@ -102,6 +105,20 @@ spec:
         parentRefs:
           - name: envoy-internal
             namespace: networking
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: http
+      jellyfin:
+        hostnames:
+          - "{{ .Release.Name }}-jf.${SECRET_DOMAIN_INTERNAL}"
+        parentRefs:
+          - name: envoy-internal
+            namespace: networking
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: jellyfin
     persistence:
       config:
         existingClaim: "{{ .Release.Name }}"
