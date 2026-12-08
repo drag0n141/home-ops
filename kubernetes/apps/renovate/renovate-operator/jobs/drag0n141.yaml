@@ -50,7 +50,7 @@ spec:
     - name: RENOVATE_REDIS_URL
       valueFrom:
         secretKeyRef:
-          name: renovator-dragonfly
+          name: renovate-dragonfly
           key: REDIS_URL
     - name: DOCKERHUB_USERNAME
       valueFrom:
