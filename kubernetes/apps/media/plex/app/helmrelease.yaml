@@ -51,9 +51,8 @@ spec:
                 - name: gpu
               requests:
                 cpu: 100m
-                memory: 2Gi
               limits:
-                memory: 16Gi
+                memory: 8Gi
     defaultPodOptions:
       resourceClaims:
         - name: gpu
