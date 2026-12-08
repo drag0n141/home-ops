@@ -147,7 +147,7 @@ spec:
           - readOnly: true
       initdb:
         type: configMap
-        identifier: geopulse-initdb
+        identifier: silo-initdb
         advancedMounts:
           silo:
             init-db:
