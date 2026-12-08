@@ -35,7 +35,7 @@ spec:
           browserless:
             image:
               repository: ghcr.io/browserless/chrome
-              tag: v2.65.0@sha256:11b4e1d310021bb37331f0eee50d0a4acc5ace44508a1b68aefc026a6ec9bab0
+              tag: v2.65.1@sha256:b656229eb296ebd516d841d42d359693df1b759464ae5fea4b6163110ce9af45
             env:
               TZ: Europe/Berlin
               TIMEOUT: 60000
