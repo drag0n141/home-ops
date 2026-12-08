@@ -5,7 +5,7 @@ metadata:
   name: ${APP}
 spec:
   minReplicas: 0
-  maxReplicas: 1
+  maxReplicas: ${ZEROSCALER_REPLICAS:=1}
   scaleTargetRef:
     apiVersion: apps/v1
     kind: ${CONTROLLER:=Deployment}
@@ -27,12 +27,9 @@ spec:
         - type: Pods
           value: 1
           periodSeconds: 15
-      selectPolicy: Max
       stabilizationWindowSeconds: 0
     scaleUp:
       policies:
         - type: Pods
           value: 1
           periodSeconds: 15
-      selectPolicy: Max
-      stabilizationWindowSeconds: 0

@@ -17,6 +17,7 @@ resources:
   - ./scrob/ks.yaml
   - ./seerr/ks.yaml
   - ./shelfmark/ks.yaml
+  - ./silo/ks.yaml
   - ./sonarr/ks.yaml
   - ./teddycloud/ks.yaml
   - ./webhook/ks.yaml
