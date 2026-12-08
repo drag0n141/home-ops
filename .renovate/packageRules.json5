@@ -28,6 +28,12 @@
       matchPackagePatterns: ["miniflux"]
     },
     {
+      description: ["Custom versioning for silo"],
+      matchDatasources: ["docker"],
+      versioning: "regex:^build-(?<patch>\\d+)$",
+      matchPackageNames: ["ghcr.io/silo-server/silo-server"],
+    },
+    {
       description: ["Process terraform files"],
       matchManagers: ["terraform"],
       matchDatasources: ["terraform-provider"],
