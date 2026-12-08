@@ -27,7 +27,6 @@ spec:
       current: status.phase == 'Ready'
   components:
     - ../../../../components/dragonfly
-    - ../../../../components/zeroscaler
   path: ./kubernetes/apps/ai/litellm/app
   prune: true
   sourceRef:

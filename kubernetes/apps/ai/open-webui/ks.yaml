@@ -22,7 +22,17 @@ spec:
       namespace: security
     - name: rook-ceph-cluster
       namespace: rook-ceph
+  healthChecks:
+    - apiVersion: dragonflydb.io/v1alpha1
+      kind: Dragonfly
+      name: open-webui-dragonfly
+      namespace: *namespace
+  healthCheckExprs:
+    - apiVersion: dragonflydb.io/v1alpha1
+      kind: Dragonfly
+      current: status.phase == 'Ready'
   components:
+    - ../../../../components/dragonfly
     - ../../../../components/kopiur
   path: ./kubernetes/apps/ai/open-webui/app
   prune: true
@@ -30,7 +40,6 @@ spec:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
-  wait: false
   interval: 1h
   retryInterval: 2m
   timeout: 5m

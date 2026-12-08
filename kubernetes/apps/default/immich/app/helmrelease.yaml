@@ -38,7 +38,7 @@ spec:
               REDIS_PASSWORD:
                 valueFrom:
                   secretKeyRef:
-                    name: immich-server-dragonfly
+                    name: "{{ .Release.Name }}-dragonfly"
                     key: REDIS_PASSWORD
             envFrom:
               - configMapRef:

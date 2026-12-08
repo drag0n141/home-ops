@@ -19,11 +19,11 @@ spec:
     storage:
       type: redis
       redis:
-        addr: dragonfly.database.svc.cluster.local:6379
+        addr: toolhive-dragonfly:6379
         aclUserConfig:
           passwordSecretRef:
-            name: toolhive-secret
-            key: DRAGONFLY_PASSWORD
+            name: toolhive-dragonfly
+            key: REDIS_PASSWORD
     upstreamProviders:
       - name: pocket-id
         type: oidc
