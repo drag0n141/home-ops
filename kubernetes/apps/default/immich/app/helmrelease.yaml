@@ -24,7 +24,7 @@ spec:
               tag: 18@sha256:6d4cfa4b8d343eb6fa0de8dd9ec416a2007f346bb631fc8e246e1f39eee6c4aa
             envFrom:
               - secretRef:
-                  name: "immich-secret"
+                  name: immich-secret
         containers:
           app:
             image:
@@ -35,11 +35,16 @@ spec:
               IMMICH_WORKERS_INCLUDE: api
               IMMICH_METRICS_INCLUDE: all
               IMMICH_HELMET_FILE: true
+              REDIS_PASSWORD:
+                valueFrom:
+                  secretKeyRef:
+                    name: immich-server-dragonfly
+                    key: REDIS_PASSWORD
             envFrom:
               - configMapRef:
-                  name: "immich-configmap"
+                  name: immich-configmap
               - secretRef:
-                  name: "immich-secret"
+                  name: immich-secret
             probes:
               liveness: &probes
                 enabled: true

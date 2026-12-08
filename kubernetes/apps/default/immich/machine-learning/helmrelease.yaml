@@ -25,11 +25,16 @@ spec:
               TZ: Europe/Berlin
               MPLCONFIGDIR: /cache/matplotlib
               MACHINE_LEARNING_MODEL_REVISION: v2
+              REDIS_PASSWORD:
+                valueFrom:
+                  secretKeyRef:
+                    name: immich-server-dragonfly
+                    key: REDIS_PASSWORD
             envFrom:
               - configMapRef:
-                  name: "immich-configmap"
+                  name: immich-configmap
               - secretRef:
-                  name: "immich-secret"
+                  name: immich-secret
             probes:
               liveness: &probes
                 enabled: true

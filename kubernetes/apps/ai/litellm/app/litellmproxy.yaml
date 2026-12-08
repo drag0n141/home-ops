@@ -22,8 +22,7 @@ spec:
     cache: true
     cache_params:
       type: redis
-      host: os.environ/REDIS_HOST
-      port: os.environ/REDIS_PORT
+      url: os.environ/REDIS_URL
     drop_params: true
     merge_reasoning_content_in_choices: true
     set_verbose: false
@@ -32,10 +31,11 @@ spec:
       value: INFO
     - name: LITELLM_MODE
       value: PRODUCTION
-    - name: REDIS_HOST
-      value: litellm-redis.ai.svc.cluster.local
-    - name: REDIS_PORT
-      value: "6379"
+    - name: REDIS_URL
+      valueFrom:
+        secretKeyRef:
+          name: litellm-dragonfly
+          key: REDIS_URL
     - name: LITELLM_MASTER_KEY
       valueFrom:
         secretKeyRef:

@@ -23,11 +23,16 @@ spec:
             env:
               TZ: Europe/Berlin
               IMMICH_WORKERS_EXCLUDE: api
+              REDIS_PASSWORD:
+                valueFrom:
+                  secretKeyRef:
+                    name: immich-server-dragonfly
+                    key: REDIS_PASSWORD
             envFrom:
               - configMapRef:
-                  name: "immich-configmap"
+                  name: immich-configmap
               - secretRef:
-                  name: "immich-secret"
+                  name: immich-secret
             resources:
               claims:
                 - name: gpu
