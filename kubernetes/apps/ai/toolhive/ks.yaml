@@ -85,7 +85,7 @@ spec:
   healthChecks:
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly
-      name: toolhive-dragonfly
+      name: mcp-gateway-dragonfly
       namespace: *namespace
   healthCheckExprs:
     - apiVersion: dragonflydb.io/v1alpha1
@@ -104,4 +104,4 @@ spec:
   timeout: 5m
   postBuild:
     substitute:
-      APP: toolhive
+      APP: mcp-gateway

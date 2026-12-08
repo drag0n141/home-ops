@@ -19,10 +19,10 @@ spec:
     storage:
       type: redis
       redis:
-        addr: toolhive-dragonfly:6379
+        addr: mcp-gateway-dragonfly:6379
         aclUserConfig:
           passwordSecretRef:
-            name: toolhive-dragonfly
+            name: mcp-gateway-dragonfly
             key: REDIS_PASSWORD
     upstreamProviders:
       - name: pocket-id
