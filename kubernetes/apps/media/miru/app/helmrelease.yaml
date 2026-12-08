@@ -9,9 +9,6 @@ spec:
     kind: OCIRepository
     name: miru
   values:
-    image:
-      repository: ghcr.io/hononeko/miru
-      tag: "2.0.1-rc.7"
     workload:
       annotations:
         reloader.stakater.com/auto: "true"
