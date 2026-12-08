@@ -4,18 +4,15 @@ kind: Kustomization
 namespace: media
 resources:
   - ./agregarr/ks.yaml
-  - ./autopulse/ks.yaml
   - ./dispatcharr/ks.yaml
   - ./ganymede/ks.yaml
   - ./grimmory/ks.yaml
   - ./kometa/ks.yaml
   - ./lidarr/ks.yaml
   - ./miru/ks.yaml
-  - ./plex/ks.yaml
   - ./radarr/ks.yaml
   - ./recyclarr/ks.yaml
   - ./scrob/ks.yaml
-  - ./seerr/ks.yaml
   - ./shelfmark/ks.yaml
   - ./silo/ks.yaml
   - ./sonarr/ks.yaml
