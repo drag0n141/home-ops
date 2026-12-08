@@ -13,7 +13,7 @@ spec:
   authentication:
     passwordFromSecret:
       name: ${APP}-dragonfly
-      key: password
+      key: REDIS_PASSWORD
   snapshot:
     cron: "* * * * *"
     persistentVolumeClaimSpec:
