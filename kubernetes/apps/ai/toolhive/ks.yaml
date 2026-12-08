@@ -36,23 +36,13 @@ spec:
     labels:
       app.kubernetes.io/name: *app
   dependsOn:
-    - name: dragonfly-operator
-      namespace: database
     - name: toolhive-operator-crds
       namespace: *namespace
   healthChecks:
-    - apiVersion: dragonflydb.io/v1alpha1
-      kind: Dragonfly
-      name: litellm-dragonfly
-      namespace: *namespace
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
       name: *app
       namespace: *namespace
-  healthCheckExprs:
-    - apiVersion: dragonflydb.io/v1alpha1
-      kind: Dragonfly
-      current: status.phase == 'Ready'
   path: ./kubernetes/apps/ai/toolhive/app
   prune: true
   sourceRef:
