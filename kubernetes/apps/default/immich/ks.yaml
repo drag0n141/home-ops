@@ -22,7 +22,7 @@ spec:
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly
       name: immich-server-dragonfly
-      namespace: &namespace
+      namespace: *namespace
   healthCheckExprs:
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly
