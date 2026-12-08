@@ -78,4 +78,4 @@ spec:
     substitute:
       APP: *app
       CONTROLLER: StatefulSet
-      ZEROSCALER_REPLICAS: 3
+      ZEROSCALER_REPLICAS: "3"
