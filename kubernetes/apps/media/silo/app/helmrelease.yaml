@@ -52,8 +52,8 @@ spec:
               SILO_TRANSCODE_NODES_FILE: /config/transcode-nodes.yaml
               SILO_PLUGIN_CACHE_DIR: /tmp/silo-plugins
               SILO_TRUSTED_PROXIES: 10.42.0.0/16
-              # TODO: remove once the image ships pg_dump 19 (bundled pg_dump 18 cannot dump the PG 19 server)
-              SILO_SKIP_BACKUP_BEFORE_MIGRATE: "true"
+              # Database backups are handled outside Silo; this also skips the pre-migration backup
+              SILO_BACKUP_ENABLED: "false"
             envFrom: *envFrom
             probes:
               liveness:
