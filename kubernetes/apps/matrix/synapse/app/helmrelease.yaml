@@ -56,10 +56,9 @@ spec:
       existingSecretPasswordKey: POSTGRES_PASSWORD
       database: "synapse_db"
     externalRedis:
-      host: dragonfly.database.svc.cluster.local
+      host: synapse-dragonfly
       port: 6379
-      dbid: 14
-      existingSecret: *secret
+      existingSecret: synapse-dragonfly
       existingSecretPasswordKey: REDIS_PASSWORD
     synapse:
       strategy:

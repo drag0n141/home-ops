@@ -40,9 +40,12 @@ spec:
               OIDC_ISSUER_URL: https://id.${SECRET_DOMAIN}
               OIDC_REDIRECT_URI: https://patchmon.${SECRET_DOMAIN_INTERNAL}/api/v1/auth/oidc/callback
               OIDC_SUPERADMIN_GROUP: ID-Admin
-              REDIS_HOST: dragonfly.database.svc.cluster.local
-              REDIS_PORT: 6379
-              REDIS_DB: 2
+              REDIS_HOST: "{{ .Release.Name }}-dragonfly"
+              REDIS_PASSWORD:
+                valueFrom:
+                  secretKeyRef:
+                    name: "{{ .Release.Name }}-dragonfly"
+                    key: REDIS_PASSWORD
               TRUST_PROXY: true
             envFrom: *envFrom
             securityContext:

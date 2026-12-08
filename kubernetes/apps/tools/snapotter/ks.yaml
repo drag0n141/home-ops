@@ -10,11 +10,23 @@ spec:
     labels:
       app.kubernetes.io/name: *app
   dependsOn:
+    - name: dragonfly-operator
+      namespace: database
     - name: kopiur-repository
       namespace: storage
     - name: rook-ceph-cluster
       namespace: rook-ceph
+  healthChecks:
+    - apiVersion: dragonflydb.io/v1alpha1
+      kind: Dragonfly
+      name: snapotter-dragonfly
+      namespace: *namespace
+  healthCheckExprs:
+    - apiVersion: dragonflydb.io/v1alpha1
+      kind: Dragonfly
+      current: status.phase == 'Ready'
   components:
+    - ../../../../components/dragonfly
     - ../../../../components/kopiur
     - ../../../../components/tinyauth
   path: ./kubernetes/apps/tools/snapotter/app
@@ -23,7 +35,6 @@ spec:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
-  wait: false
   interval: 1h
   retryInterval: 2m
   timeout: 5m

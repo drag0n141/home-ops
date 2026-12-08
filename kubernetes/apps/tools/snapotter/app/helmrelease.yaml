@@ -34,6 +34,11 @@ spec:
               ANALYTICS_ENABLED: false
               PORT: &port 1349
               DEFAULT_THEME: dark
+              REDIS_URL:
+                valueFrom:
+                  secretKeyRef:
+                    name: "{{ .Release.Name }}-dragonfly"
+                    key: REDIS_URL
             envFrom: *envFrom
             securityContext:
               allowPrivilegeEscalation: false
