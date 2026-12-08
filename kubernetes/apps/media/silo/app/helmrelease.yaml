@@ -43,6 +43,8 @@ spec:
               SILO_METRICS_LISTEN: 0.0.0.0:9090
               SILO_PUBLIC_URL: https://silo.${SECRET_DOMAIN_INTERNAL}
               SILO_TRANSCODE_NODES_FILE: /config/transcode-nodes.yaml
+              SILO_PLUGIN_CACHE_DIR: /tmp/silo-plugins
+              SILO_TRUSTED_PROXIES: 10.42.0.0/16
             envFrom: *envFrom
             probes:
               liveness:
