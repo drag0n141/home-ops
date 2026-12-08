@@ -11,7 +11,7 @@ spec:
   dependsOn:
     - name: cloudnative-pg-cluster
       namespace: database
-    - name: dragonfly-cluster
+    - name: dragonfly-operator
       namespace: database
     - name: kopiur-repository
       namespace: storage
@@ -21,7 +21,17 @@ spec:
       namespace: security
     - name: rook-ceph-cluster
       namespace: rook-ceph
+  healthChecks:
+    - apiVersion: dragonflydb.io/v1alpha1
+      kind: Dragonfly
+      name: paperless-dragonfly
+      namespace: *namespace
+  healthCheckExprs:
+    - apiVersion: dragonflydb.io/v1alpha1
+      kind: Dragonfly
+      current: status.phase == 'Ready'
   components:
+    - ../../../../components/dragonfly
     - ../../../../components/kopiur
     - ../../../../components/zeroscaler
   path: ./kubernetes/apps/default/paperless/app
@@ -30,7 +40,6 @@ spec:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
-  wait: false
   interval: 1h
   retryInterval: 2m
   timeout: 5m

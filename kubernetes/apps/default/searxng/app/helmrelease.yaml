@@ -24,6 +24,11 @@ spec:
               SEARXNG_PORT: &port 8080
               UWSGI_WORKERS: 1
               UWSGI_THREADS: 4
+              SEARXNG_REDIS_URL:
+                valueFrom:
+                  secretKeyRef:
+                    name: "{{ .Release.Name }}-dragonfly"
+                    key: REDIS_URL
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}-secret"

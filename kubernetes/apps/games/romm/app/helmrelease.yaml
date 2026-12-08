@@ -38,9 +38,11 @@ spec:
               SCHEDULED_RESCAN_CRON: "0 3 * * *"
               ROMM_DB_DRIVER: postgresql
               ROMM_PORT: &port 8080
-              REDIS_HOST: dragonfly.database.svc.cluster.local
-              REDIS_PORT: 6379
-              REDIS_DB: 11
+              REDIS_URL:
+                valueFrom:
+                  secretKeyRef:
+                    name: "{{ .Release.Name }}-dragonfly"
+                    key: REDIS_URL
               OIDC_ENABLED: true
               OIDC_PROVIDER: pocketid
               OIDC_REDIRECT_URI: https://romm.${SECRET_DOMAIN_INTERNAL}/api/oauth/openid
