@@ -1,0 +1,10 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  packageRules: [
+    {
+      matchDatasources: ["docker"],
+      matchPackagePatterns: ["postgres-backup-local", "postgres-init"],
+      allowedVersions: "<=19"
+    }
+  ]
+}
