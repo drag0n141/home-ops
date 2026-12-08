@@ -12,7 +12,7 @@ spec:
   dependsOn:
     - name: cloudnative-pg-cluster
       namespace: database
-    - name: dragonfly-cluster
+    - name: dragonfly-operator
       namespace: database
     - name: garage
       namespace: storage
@@ -20,13 +20,26 @@ spec:
       namespace: external-secrets
     - name: pocket-id-instance
       namespace: security
+  healthChecks:
+    - apiVersion: dragonflydb.io/v1alpha1
+      kind: Dragonfly
+      name: netbox-dragonfly
+      namespace: *namespace
+  healthCheckExprs:
+    - apiVersion: dragonflydb.io/v1alpha1
+      kind: Dragonfly
+      current: status.phase == 'Ready'
+  components:
+    - ../../../../components/dragonfly
   path: ./kubernetes/apps/default/netbox/app
   prune: true
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
-  wait: false
   interval: 1h
   retryInterval: 2m
   timeout: 5m
+  postBuild:
+    substitute:
+      APP: *app

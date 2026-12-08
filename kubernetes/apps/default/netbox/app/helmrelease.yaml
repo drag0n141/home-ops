@@ -46,14 +46,14 @@ spec:
     valkey:
       enabled: false
     tasksDatabase:
-      host: dragonfly.database.svc.cluster.local
-      database: 3
-      existingSecretName: "netbox-secret"
+      host: netbox-dragonfly
+      database: 0
+      existingSecretName: "netbox-dragonfly"
       existingSecretKey: "REDIS_PASSWORD"
     cachingDatabase:
-      host: dragonfly.database.svc.cluster.local
-      database: 4
-      existingSecretName: "netbox-secret"
+      host: netbox-dragonfly
+      database: 1
+      existingSecretName: "netbox-dragonfly"
       existingSecretKey: "REDIS_PASSWORD"
     externalDatabase:
       host: postgres-pgbouncer-rw.database.svc.cluster.local

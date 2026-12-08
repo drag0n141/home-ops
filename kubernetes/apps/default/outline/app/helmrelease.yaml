@@ -54,6 +54,11 @@ spec:
               SMTP_FROM_EMAIL: "outline@${SECRET_DOMAIN}"
               SMTP_SECURE: false
               WEB_CONCURRENCY: 10
+              REDIS_URL:
+                valueFrom:
+                  secretKeyRef:
+                    name: "{{ .Release.Name }}-dragonfly"
+                    key: REDIS_URL
             envFrom: *envFrom
             securityContext:
               allowPrivilegeEscalation: false

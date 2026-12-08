@@ -151,15 +151,15 @@ spec:
       valuesKey: POSTGRES_PASSWORD
     - targetPath: gitea.config.cache.HOST
       kind: Secret
-      name: *secret
+      name: forgejo-dragonfly
       valuesKey: REDIS_URL
     - targetPath: gitea.config.queue.CONN_STR
       kind: Secret
-      name: *secret
+      name: forgejo-dragonfly
       valuesKey: REDIS_URL
     - targetPath: gitea.config.session.PROVIDER_CONFIG
       kind: Secret
-      name: *secret
+      name: forgejo-dragonfly
       valuesKey: REDIS_URL
     - targetPath: gitea.config.security.SECRET_KEY
       kind: Secret
