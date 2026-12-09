@@ -9,6 +9,4 @@ spec:
     kind: OCIRepository
     name: reflector
   values:
-    configuration:
-      logging:
-        minimumLevel: Information
+    fullnameOverride: reflector

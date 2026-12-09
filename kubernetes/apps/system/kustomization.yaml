@@ -10,6 +10,7 @@ resources:
   - ./irqbalance/ks.yaml
   - ./k8tz/ks.yaml
   - ./node-feature-discovery/ks.yaml
+  - ./reflector/ks.yaml
   - ./reloader/ks.yaml
   - ./spegel/ks.yaml
   - ./tuppr/ks.yaml
