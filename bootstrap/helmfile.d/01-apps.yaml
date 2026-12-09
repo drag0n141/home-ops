@@ -22,12 +22,19 @@ releases:
           - --server-side
         showlogs: true
 
+  - name: reflector
+    namespace:  system
+    chart: oci://ghcr.io/emberstack/helm-charts/reflector
+    version: 10.0.81
+    values: ['./templates/values.yaml.gotmpl']
+    needs: ['kube-system/cilium']
+
   - name: coredns
     namespace:  kube-system
     chart: oci://ghcr.io/coredns/charts/coredns
     version: 1.50.8
     values: ['./templates/values.yaml.gotmpl']
-    needs: ['kube-system/cilium']
+    needs: ['system/reflector']
 
   - name: spegel
     namespace: system
