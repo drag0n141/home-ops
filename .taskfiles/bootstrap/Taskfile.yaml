@@ -44,6 +44,17 @@ tasks:
       - test -f {{.BOOTSTRAP_DIR}}/secrets.yaml.tpl
       - which jq kubectl op talosctl
 
+  secrets:
+    desc: Create or update the cluster-secrets secret
+    cmds:
+      - op inject --in-file {{.BOOTSTRAP_DIR}}/secrets.yaml.tpl | yq ea 'select((.kind == "Namespace" and .metadata.name == "system") or (.kind == "Secret" and .metadata.name == "cluster-secrets"))' | kubectl apply --server-side --filename -
+    env:
+      VAULT: kubernetes
+    preconditions:
+      - op user get --me
+      - test -f {{.BOOTSTRAP_DIR}}/secrets.yaml.tpl
+      - which op yq kubectl
+
   helmfile:
     internal: true
     cmds:
