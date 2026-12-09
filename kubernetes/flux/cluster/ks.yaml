@@ -13,10 +13,6 @@ spec:
     namespace: flux-system
   wait: false
   interval: 1h
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age-secret
   postBuild:
     substituteFrom:
       - kind: Secret
@@ -53,18 +49,6 @@ spec:
               target:
                 group: helm.toolkit.fluxcd.io
                 kind: HelmRelease
-      target:
-        group: kustomize.toolkit.fluxcd.io
-        kind: Kustomization
-    - # Add Sops decryption to all Kustomizations
-      patch: |-
-        apiVersion: kustomize.toolkit.fluxcd.io/v1
-        kind: Kustomization
-        metadata:
-          name: not-used
-        spec:
-          decryption:
-            provider: sops
       target:
         group: kustomize.toolkit.fluxcd.io
         kind: Kustomization
