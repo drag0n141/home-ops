@@ -1,0 +1,29 @@
+- search:
+    provider: [google, duckduckgo]
+    focus: false
+    target: _blank
+- kubernetes:
+    cluster:
+      cpu: true
+      label: cluster
+      memory: true
+      show: true
+      showLabel: false
+    nodes:
+      cpu: true
+      memory: true
+      show: false
+      showLabel: true
+- openweathermap:
+    label: Home
+    latitude: {{HOMEPAGE_VAR_OWM_LATITUDE}}
+    longitude: {{HOMEPAGE_VAR_OWM_LONGITUDE}}
+    units: metric
+    provider: openweathermap
+    cache: 10
+- datetime:
+    text_size: l
+    format:
+      dateStyle: full
+      timeStyle: short
+      hour12: false

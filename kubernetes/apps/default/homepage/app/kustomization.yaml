@@ -6,7 +6,6 @@ resources:
   - ./helmrelease.yaml
   - ./pocketidoidcclient.yaml
   - ./rbac.yaml
-  - ./secret.sops.yaml
 configMapGenerator:
   - name: homepage-configmap
     files:
@@ -15,5 +14,7 @@ configMapGenerator:
       - kubernetes.yaml=./resources/kubernetes.yaml
       - services.yaml=./resources/services.yaml
       - settings.yaml=./resources/settings.yaml
+      - widgets.yaml=./resources/widgets.yaml
+      - bookmarks.yaml=./resources/bookmarks.yaml
 generatorOptions:
   disableNameSuffixHash: true

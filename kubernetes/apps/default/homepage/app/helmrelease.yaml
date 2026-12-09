@@ -69,6 +69,9 @@ spec:
         type: configMap
         name: "{{ .Release.Name }}-configmap"
         globalMounts:
+          - path: /app/config/bookmarks.yaml
+            subPath: bookmarks.yaml
+            readOnly: true
           - path: /app/config/settings.yaml
             subPath: settings.yaml
             readOnly: true
@@ -81,6 +84,9 @@ spec:
           - path: /app/config/services.yaml
             subPath: services.yaml
             readOnly: true
+          - path: /app/config/widgets.yaml
+            subPath: widgets.yaml
+            readOnly: true
           - path: /app/config/custom.css
             subPath: custom.css
             readOnly: true
@@ -90,7 +96,4 @@ spec:
         globalMounts:
           - path: /app/config/bookmarks.yaml
             subPath: bookmarks.yaml
-            readOnly: true
-          - path: /app/config/widgets.yaml
-            subPath: widgets.yaml
             readOnly: true

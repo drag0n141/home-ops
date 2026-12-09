@@ -1,0 +1,521 @@
+- Standard:
+    - Twitch:
+        - icon: twitch.png
+          description: ""
+          href: https://twitch.tv/
+    - YouTube:
+        - icon: youtube.png
+          description: ""
+          href: https://youtube.com/
+    - Reddit:
+        - icon: reddit.png
+          description: ""
+          href: https://reddit.com/
+    - Github:
+        - icon: github.png
+          description: ""
+          href: https://github.com/
+    - DeskModder:
+        - icon: mdi-pencil
+          description: ""
+          href: https://deskmodder.de/
+    - PC Games-Hardware:
+        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/pcgh.png
+          description: ""
+          href: https://pcgameshardware.de/
+    - Computerbase:
+        - icon: mdi-desktop-classic
+          description: ""
+          href: https://computerbase.de/
+    - Golem:
+        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/golem.png
+          description: ""
+          href: https://golem.de/
+    - Hardwareluxx:
+        - icon: mdi-forum
+          description: ""
+          href: https://hardwareluxx.de/
+    - PC Games:
+        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/pcg.png
+          description: ""
+          href: https://pcgames.de/
+    - PsXTools:
+        - icon: mdi-sony-playstation
+          description: ""
+          href: https://psxtools.de
+    - Wii-Homebrew:
+        - icon: mdi-nintendo-wii
+          description: ""
+          href: https://forum.wii-homebrew.com/
+    - Tarnkappe:
+        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/tarnkappe.png
+          description: ""
+          href: https://tarnkappe.info/
+    - F1 TV:
+        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/f1.png
+          description: ""
+          href: https://f1tv.formula1.com/
+    - Proton-Mail:
+        - icon: proton-mail.png
+          description: ""
+          href: https://mail.proton.me/
+    - SimpleLogin:
+        - icon: simplelogin.png
+          description: ""
+          href: https://app.simplelogin.io/
+    - Migadu:
+        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/migadu.png
+          description: ""
+          href: https://admin.migadu.com/
+    - Google Mail:
+        - icon: gmail.png
+          description: ""
+          href: https://mail.google.com/
+    - Google Kalender:
+        - icon: google-calendar.png
+          description: ""
+          href: https://calendar.google.com/
+    - Google Notizen:
+        - icon: google-keep.png
+          description: ""
+          href: https://keep.google.com/
+    - Google Sheets:
+        - icon: google-sheets.png
+          description: ""
+          href: https://sheets.google.com/
+
+- Finanzen:
+    - DKB Bank:
+        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/dkb.png
+          description: ""
+          href: https://dkb.de/banking/
+    - Bank Norwegian:
+        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/norwegian.png
+          description: ""
+          href: https://www.banknorwegian.de/
+    - Hanseatic Bank:
+        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/hanseatic.png
+          description: ""
+          href: https://meine.hanseaticbank.de/de/register/sign-in
+    - ING Bank:
+        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/ing.png
+          description: ""
+          href: https://banking.ing-diba.de/app/
+    - Wallos:
+        - icon: wallos.png
+          description: ""
+          href: https://wallos.${SECRET_DOMAIN_INTERNAL}/
+
+- System Management:
+    - Pocket ID:
+        - icon: pocket-id.png
+          description: ""
+          href: https://id.${SECRET_DOMAIN}/
+    - CheckMK:
+        - icon: checkmk.png
+          description: ""
+          href: https://checkmk.${SECRET_DOMAIN_INTERNAL}/
+    - Semaphore:
+        - icon: semaphore.png
+          description: ""
+          href: https://semaphore.${SECRET_DOMAIN_INTERNAL}/
+    - Grafana:
+        - icon: grafana.png
+          description: ""
+          href: https://grafana.${SECRET_DOMAIN_INTERNAL}/
+    - Nextcloud:
+        - icon: nextcloud.png
+          description: ""
+          href: https://nextcloud.${SECRET_DOMAIN}/
+    - PairDrop:
+        - icon: snapdrop.png
+          description: ""
+          href: https://pairdrop.${SECRET_DOMAIN}/
+    - SABnzbd:
+        - icon: sabnzbd.png
+          description: ""
+          href: https://sabnzbd.${SECRET_DOMAIN_INTERNAL}/
+    - Prowlarr:
+        - icon: prowlarr.png
+          description: ""
+          href: https://prowlarr.${SECRET_DOMAIN_INTERNAL}/
+    - Sonarr:
+        - icon: sonarr.png
+          description: ""
+          href: https://sonarr.${SECRET_DOMAIN_INTERNAL}/
+    - SonarrKids:
+        - icon: sonarr.png
+          description: ""
+          href: https://sonarrkids.${SECRET_DOMAIN_INTERNAL}/
+    - Sonarr4K:
+        - icon: sonarr.png
+          description: ""
+          href: https://sonarr4k.${SECRET_DOMAIN_INTERNAL}/
+    - Radarr:
+        - icon: radarr.png
+          description: ""
+          href: https://radarr.${SECRET_DOMAIN_INTERNAL}/
+    - Radarr4K:
+        - icon: radarr.png
+          description: ""
+          href: https://radarr4k.${SECRET_DOMAIN_INTERNAL}/
+    - Lidarr:
+        - icon: lidarr.png
+          description: ""
+          href: https://lidarr.${SECRET_DOMAIN_INTERNAL}/
+    - Grimmory:
+        - icon: grimmory.png
+          description: ""
+          href: https://grimmory.${SECRET_DOMAIN_INTERNAL}/
+    - Seerr:
+        - icon: jellyseerr.png
+          description: ""
+          href: https://seerr.${SECRET_DOMAIN_INTERNAL}/
+    - Anchor:
+        - icon: anchor.png
+          description: ""
+          href: https://anchor.${SECRET_DOMAIN}/
+    - Outline:
+        - icon: outline.png
+          description: ""
+          href: https://outline.${SECRET_DOMAIN_INTERNAL}/
+    - Netbox:
+        - icon: netbox.png
+          description: ""
+          href: https://netbox.${SECRET_DOMAIN_INTERNAL}/
+    - Rezepte:
+        - icon: tandoor-recipes.png
+          description: ""
+          href: https://recipes.${SECRET_DOMAIN}/
+    - Bitwarden:
+        - icon: bitwarden.png
+          description: ""
+          href: https://bitwarden.${SECRET_DOMAIN_INTERNAL}/
+    - Nexterm:
+        - icon: nexterm.png
+          description: ""
+          href: https://nexterm.${SECRET_DOMAIN}/
+    - Miniflux:
+        - icon: miniflux.png
+          description: ""
+          href: https://miniflux.${SECRET_DOMAIN}/
+    - Linkding:
+        - icon: linkding.png
+          description: ""
+          href: https://bookmarks.${SECRET_DOMAIN}/
+    - Shlink:
+        - icon: shlink.png
+          description: ""
+          href: https://shlink.${SECRET_DOMAIN_INTERNAL}/
+    - Zipline:
+        - icon: zipline-light.png
+          description: ""
+          href: https://zl.${SECRET_DOMAIN_SHORT}/
+    - Home-Assistant:
+        - icon: home-assistant.png
+          description: ""
+          href: https://home.${SECRET_DOMAIN}/
+
+- Netzwerk:
+    - UDM-SE:
+        - icon: unifi.png
+          description: ""
+          href: https://udm-se.${SECRET_DOMAIN_INT}/
+    - WAN-5G:
+        - icon: mikrotik.png
+          description: ""
+          href: http://192.168.254.20/
+    - Tailscale:
+        - icon: tailscale.png
+          description: ""
+          href: https://login.tailscale.com/
+    - WG-Easy:
+        - icon: wireguard.png
+          description: ""
+          href: https://wireguard.${SECRET_DOMAIN_INTERNAL}/
+
+- Server:
+    - PRX-Cluster:
+        - icon: proxmox.png
+          description: ""
+          href: https://192.168.254.230:8006/
+    - Proxmox02:
+        - icon: proxmox.png
+          description: ""
+          href: https://192.168.254.90:8006/
+    - NAS01:
+        - icon: truenas.png
+          description: ""
+          href: http://nas01.${SECRET_DOMAIN_INT}:88/
+    - Ceph:
+        - icon: ceph.png
+          description: ""
+          href: https://rook.${SECRET_DOMAIN_INTERNAL}/
+    - Garage:
+        - icon: garage.png
+          description: ""
+          href: https://garage.${SECRET_DOMAIN_INTERNAL}/
+    - Garage-Storage:
+        - icon: garage.png
+          description: ""
+          href: https://garage.${SECRET_DOMAIN_INT}/
+    - PiKVM:
+        - icon: pikvm.png
+          description: ""
+          href: http://192.168.254.10/
+
+- Media:
+    - Plex:
+        - icon: plex.png
+          description: ""
+          href: https://plex.${SECRET_DOMAIN_INTERNAL}
+    - Tracearr:
+        - icon: tracearr.png
+          description: ""
+          href: https://tracearr.${SECRET_DOMAIN_INTERNAL}
+    - Immich:
+        - icon: immich.png
+          description: ""
+          href: https://photos.${SECRET_DOMAIN}
+    - Ganymede:
+        - icon: twitch.png
+          description: ""
+          href: https://ganymede.${SECRET_DOMAIN_INTERNAL}/
+    - ErsatzTV:
+        - icon: ersatztv.png
+          description: ""
+          href: https://ersatztv.${SECRET_DOMAIN_INTERNAL}/
+    - Paperless-NGX:
+        - icon: paperless-ngx.png
+          description: ""
+          href: https://paperless.${SECRET_DOMAIN_INTERNAL}
+    - Paperless-AI:
+        - icon: paperless-ngx.png
+          description: ""
+          href: https://paperless-ai.${SECRET_DOMAIN_INTERNAL}
+    - Paperless-GPT:
+        - icon: paperless-ngx.png
+          description: ""
+          href: https://paperless-gpt.${SECRET_DOMAIN_INTERNAL}
+    - Frigate:
+        - icon: frigate.png
+          description: ""
+          href: https://frigate.${SECRET_DOMAIN_INTERNAL}
+    - Go2RTC:
+        - icon: go2rtc.png
+          description: ""
+          href: https://go2rtc.${SECRET_DOMAIN_INTERNAL}
+
+- Externe Services:
+    - Cookidoo:
+        - icon: mdi-chef-hat
+          description: ""
+          href: https://cookidoo.de
+    - Bring:
+        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/bring.png
+          description: ""
+          href: https://web.getbring.com/
+    - NextDNS:
+        - icon: nextdns.png
+          description: ""
+          href: https://my.nextdns.io
+    - Cloudflare:
+        - icon: cloudflare.png
+          description: ""
+          href: https://dash.cloudflare.com/login
+    - Mullvad:
+        - icon: mullvad.png
+          description: ""
+          href: https://mullvad.net/de/account/login
+    - Hetzner:
+        - icon: hetzner.png
+          description: ""
+          href: https://www.hetzner.de/
+    - Netcup:
+        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/netcup.png
+          description: ""
+          href: https://netcup.eu/
+
+- Foren:
+    - Android-Hilfe:
+        - icon: android.png
+          description: ""
+          href: https://www.android-hilfe.de/
+    - Hardwareluxx Forum:
+        - icon: mdi-forum
+          description: ""
+          href: https://www.hardwareluxx.de/community/forum.php
+    - XDA-Developers:
+        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/xda.png
+          description: ""
+          href: https://forum.xda-developers.com/
+    - Kabeluser-Forum:
+        - icon: mdi-cable-data
+          description: ""
+          href: https://www.kabeluser.de/
+    - Hifi-Forum:
+        - icon: mdi-surround-sound
+          description: ""
+          href: http://www.hifi-forum.de/
+
+- Warez:
+    - House of Usenet:
+        - abbr: HU
+          description: ""
+          href: http://house-of-usenet.com/
+    - Brothers of Usenet:
+        - abbr: BU
+          description: ""
+          href: https://www.brothers-of-usenet.net/
+    - FileLeechers:
+        - abbr: FL
+          description: ""
+          href: https://fileleechers.com/
+    - SecretBinaries:
+        - abbr: SB
+          description: ""
+          href: https://www.secretbinaries.net/
+    - Sky of Usenet:
+        - abbr: SU
+          description: ""
+          href: https://sky-of-use.net/
+    - Usenet4All:
+        - abbr: UA
+          description: ""
+          href: https://usenet-4all.pw/
+    - OMGwtfnzbs:
+        - abbr: OM
+          description: ""
+          href: https://omgwtfnzbs.me/
+    - Newz Complex:
+        - abbr: NC
+          description: ""
+          href: https://newz-complex.org/www/profile
+    - SceneNZBs:
+        - abbr: SN
+          description: ""
+          href: https://scenenzbs.com
+    - NZBGeek:
+        - abbr: NG
+          description: ""
+          href: https://nzbgeek.info/
+    - G4U:
+        - abbr: GU
+          description: ""
+          href: http://www.g4u.to/
+
+- Shopping:
+    - Amazon:
+        - icon: amazon.png
+          description: ""
+          href: https://amazon.de
+    - Alternate:
+        - abbr: AN
+          description: ""
+          href: https://alternate.de/
+    - Caseking:
+        - abbr: CK
+          description: ""
+          href: https://caseking.de/
+    - Mindfactory:
+        - abbr: MF
+          description: ""
+          href: https://mindfactory.de/
+    - Media Markt:
+        - abbr: MM
+          description: ""
+          href: http://mediamarkt.de/
+    - Kleinanzeigen:
+        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/kleinanzeigen.png
+          description: ""
+          href: https://kleinanzeigen.de/
+    - eBay:
+        - icon: ebay.png
+          description: ""
+          href: http://ebay.de/
+    - MMOGA:
+        - abbr: MG
+          description: ""
+          href: http://mmoga.de/
+    - Idealo:
+        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/idealo.png
+          description: ""
+          href: https://idealo.de/
+    - MyDealz:
+        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/mydealz.png
+          description: ""
+          href: https://mydealz.de/
+    - DealDoktor:
+        - abbr: DD
+          description: ""
+          href: https://www.dealdoktor.de/
+    - Mein Deal:
+        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/mein-deal.png
+          description: ""
+          href: https://mein-deal.com/
+    - Monster Dealz:
+        - abbr: MD
+          description: ""
+          href: https://monsterdealz.de/
+
+- Cashback:
+    - Cashback Optimizer:
+        - icon: mdi-tag
+          description: ""
+          href: https://kolateeprojects.gitlab.io/cashback_optimizer/
+    - Shoop:
+        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/shoop.png
+          description: ""
+          href: https://shoop.de/
+    - TopCashback:
+        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/topcashback.png
+          description: ""
+          href: https://www.topcashback.de/
+
+- Server Tools:
+    - Autoscan:
+        - icon: mdi-card-search
+          description: ""
+          href: https://autoscan.${SECRET_DOMAIN_INTERNAL}/triggers/manual
+    - OliveTin-Home:
+        - icon: olivetin.png
+          description: ""
+          href: https://olivetin-home.${SECRET_DOMAIN_INT}
+
+- Server Monitoring:
+    - Glances-Home:
+        - icon: glances.png
+          description: ""
+          href: https://glances-home.${SECRET_DOMAIN_INT}
+    - Doozle-Home:
+        - icon: dozzle.png
+          description: ""
+          href: https://dozzle-home.${SECRET_DOMAIN_INT}
+
+- Other Devices:
+    - Modem Telekom:
+        - icon: mdi-router-network
+          description: ""
+          href: http://192.168.107.1
+    - Modem Vodafone:
+        - icon: mdi-router-network
+          description: ""
+          href: http://192.168.100.1
+    - Brother Drucker:
+        - icon: mdi-printer
+          description: ""
+          href: http://192.168.1.31
+
+- Tools:
+    - Public IP:
+        - icon: mdi-ip
+          description: ""
+          href: https://www.whatismyip.com
+    - Speedtest:
+        - icon: si-speedtest
+          description: ""
+          href: https://speedtest.net
+    - Mullvad Check:
+        - icon: mullvad.png
+          description: ""
+          href: https://mullvad.net/check
