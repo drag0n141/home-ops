@@ -1,0 +1,4 @@
+{{- $path := .Release.Labels | get "path" (printf "%s/app" .Release.Name) -}}
+{{- $chart := (fromYaml (readFile (printf "../../kubernetes/apps/%s/%s/helmrelease.yaml" .Release.Namespace $path))).spec.chart.spec -}}
+chart: {{ $chart.url }}
+version: {{ $chart.ref.tag }}
