@@ -10,6 +10,10 @@ run = [
   { task = ":kubeconfig" },
 ]
 
+[tasks.secrets]
+description = "Create or update the cluster-secrets secret"
+run = 'kustomize build kustomize/apps/system | mise run //:template - | kubectl apply --server-side --field-manager bootstrap --force-conflicts -f -'
+
 [tasks.nodes]
 hide = true
 run = '''

@@ -29,6 +29,14 @@ trap 'kubectl delete pod -n default -l app.kubernetes.io/managed-by=kubectl-debu
 kubectl debug "node/$usage_node" -n default -it --image=mirror.gcr.io/alpine:latest --profile=sysadmin
 '''
 
+[tasks.delete-failed-pods]
+description = "Delete all pods in the Failed, Pending or Succeeded phase"
+run = '''
+for phase in Failed Pending Succeeded; do
+    kubectl delete pods -A --field-selector "status.phase=${phase}" --ignore-not-found
+done
+'''
+
 [tasks.delete-ks]
 description = "Delete local Flux Kustomization"
 usage = '''
