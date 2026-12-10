@@ -234,6 +234,7 @@ spec:
           metadata:
             name: vlsingle-syslog
             annotations:
+              external-dns.kubernetes.io/hostname: "syslog.${SECRET_DOMAIN_INTERNAL}"
               lbipam.cilium.io/ips: 192.168.222.116
           spec:
             type: LoadBalancer
