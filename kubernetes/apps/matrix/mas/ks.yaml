@@ -11,6 +11,8 @@ spec:
   dependsOn:
     - name: cloudnative-pg-cluster
       namespace: database
+    - name: pocket-id-instance
+      namespace: security
     - name: synapse
   path: ./kubernetes/apps/matrix/mas/app
   prune: true

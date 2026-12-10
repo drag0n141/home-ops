@@ -9,6 +9,8 @@ spec:
     labels:
       app.kubernetes.io/name: *app
   dependsOn:
+    - name: multus-networks
+      namespace: networking
     - name: pocket-id-instance
       namespace: security
   components:

@@ -8,6 +8,9 @@ spec:
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
+  dependsOn:
+    - name: multus-networks
+      namespace: networking
   components:
     - ../../../../components/kopiur
     - ../../../../components/tinyauth

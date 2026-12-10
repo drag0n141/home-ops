@@ -11,6 +11,8 @@ spec:
   dependsOn:
     - name: cloudnative-pg-cluster
       namespace: database
+    - name: pocket-id-instance
+      namespace: security
   components:
     - ../../../../components/kopiur
   path: ./kubernetes/apps/media/scrob/app
