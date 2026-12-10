@@ -57,16 +57,6 @@ tasks:
     preconditions:
       - which kubectl
 
-  delete-failed-pods:
-    desc: Delete pods with a Failed/Pending/Succeeded phase
-    cmds:
-      - for:
-          matrix:
-            PHASE: [Failed, Pending, Succeeded]
-        cmd: kubectl delete pods --field-selector status.phase={{.ITEM.PHASE}} -A --ignore-not-found=true
-    preconditions:
-      - which kubectl
-
   ks-*:
     desc: Suspend or resume Kustomizations
     cmds:

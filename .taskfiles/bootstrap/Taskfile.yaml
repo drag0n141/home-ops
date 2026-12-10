@@ -44,17 +44,6 @@ tasks:
       - test -f {{.BOOTSTRAP_DIR}}/kustomize/apps/kustomization.yaml
       - which jq kubectl kustomize op talosctl
 
-  secrets:
-    desc: Create or update the cluster-secrets secret
-    cmds:
-      - kustomize build {{.BOOTSTRAP_DIR}}/kustomize/apps/system | op inject | kubectl apply --server-side --field-manager bootstrap --force-conflicts --filename -
-    env:
-      VAULT: kubernetes
-    preconditions:
-      - op user get --me
-      - test -f {{.BOOTSTRAP_DIR}}/kustomize/apps/system/kustomization.yaml
-      - which op kustomize kubectl
-
   helmfile:
     internal: true
     cmds:
