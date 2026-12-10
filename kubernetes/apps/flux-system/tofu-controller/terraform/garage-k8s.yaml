@@ -26,11 +26,9 @@ spec:
     - kind: Secret
       name: terraform-backend-secret
   path: ./
-  runnerPodTemplate:
-    spec:
-      envFrom:
-        - secretRef:
-            name: terraform-secret
   sourceRef:
     kind: ExternalArtifact
     name: terraform-garage-k8s
+  varsFrom:
+    - kind: Secret
+      name: terraform-secret
