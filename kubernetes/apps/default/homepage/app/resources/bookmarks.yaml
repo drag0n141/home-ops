@@ -148,7 +148,7 @@
           description: ""
           href: https://sonarrkids.${SECRET_DOMAIN_INTERNAL}/
     - Sonarr4K:
-        - icon: sonarr.png
+        - icon: sonarr-4k.png
           description: ""
           href: https://sonarr4k.${SECRET_DOMAIN_INTERNAL}/
     - Radarr:
@@ -156,7 +156,7 @@
           description: ""
           href: https://radarr.${SECRET_DOMAIN_INTERNAL}/
     - Radarr4K:
-        - icon: radarr.png
+        - icon: radarr-4k.png
           description: ""
           href: https://radarr4k.${SECRET_DOMAIN_INTERNAL}/
     - Lidarr:
