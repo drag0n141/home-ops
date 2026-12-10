@@ -5,9 +5,12 @@ metadata:
   name: k8tz
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: k8tz
+    spec:
+      url: oci://ghcr.io/k8tz/k8tz/charts/k8tz
+      ref:
+        tag: 0.22.0
   values:
     namespace: system
     replicaCount: 1

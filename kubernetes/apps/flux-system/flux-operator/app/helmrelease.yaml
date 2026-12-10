@@ -5,9 +5,12 @@ metadata:
   name: flux-operator
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: flux-operator
+    spec:
+      url: oci://ghcr.io/controlplaneio-fluxcd/charts/flux-operator
+      ref:
+        tag: 0.64.1
   values:
     serviceMonitor:
       create: true

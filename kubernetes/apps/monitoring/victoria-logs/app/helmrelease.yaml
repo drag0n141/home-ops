@@ -5,9 +5,12 @@ metadata:
   name: &app victoria-logs
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: victoria-logs
+    spec:
+      url: oci://ghcr.io/victoriametrics/helm-charts/victoria-logs-single
+      ref:
+        tag: 0.13.14
   values:
     global:
       image:

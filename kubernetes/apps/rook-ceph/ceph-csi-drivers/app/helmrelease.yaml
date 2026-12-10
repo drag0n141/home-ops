@@ -5,9 +5,12 @@ metadata:
   name: ceph-csi-drivers
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: ceph-csi-drivers
+    spec:
+      url: oci://ghcr.io/home-operations/charts-mirror/ceph-csi-drivers
+      ref:
+        tag: 1.1.0
   values:
     drivers:
       cephfs:

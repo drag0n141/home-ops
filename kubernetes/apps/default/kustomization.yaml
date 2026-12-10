@@ -50,7 +50,6 @@ resources:
 components:
   - ../../components/alerts
   - ../../components/namespace
-  - ../../components/repos
 patches:
   - target:
       kind: Namespace

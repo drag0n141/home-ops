@@ -5,9 +5,12 @@ metadata:
   name: towonel-agent
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: towonel-agent
+    spec:
+      url: oci://codeberg.org/towonel/charts/towonel-agent
+      ref:
+        tag: 1.16.0
   values:
     controllers:
       main:

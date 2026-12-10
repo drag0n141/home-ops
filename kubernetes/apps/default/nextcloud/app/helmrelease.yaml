@@ -5,9 +5,12 @@ metadata:
   name: &app nextcloud
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: nextcloud
+    spec:
+      url: oci://ghcr.io/nextcloud/helm/nextcloud
+      ref:
+        tag: 9.4.6
   values:
     deploymentLabels:
       nfsMount: "true"

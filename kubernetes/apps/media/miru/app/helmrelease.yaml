@@ -5,9 +5,12 @@ metadata:
   name: miru
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: miru
+    spec:
+      url: oci://ghcr.io/hononeko/charts/miru
+      ref:
+        tag: 2.2.1
   values:
     workload:
       annotations:

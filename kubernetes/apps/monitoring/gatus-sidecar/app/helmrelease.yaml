@@ -5,9 +5,12 @@ metadata:
   name: gatus-sidecar
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: gatus-sidecar
+    spec:
+      url: oci://ghcr.io/home-operations/charts/gatus-sidecar
+      ref:
+        tag: 0.6.2
   values:
     deploymentAnnotations:
       reloader.stakater.com/auto: "true"

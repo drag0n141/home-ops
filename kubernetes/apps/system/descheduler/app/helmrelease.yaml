@@ -5,9 +5,12 @@ metadata:
   name: descheduler
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: descheduler
+    spec:
+      url: oci://ghcr.io/home-operations/charts-mirror/descheduler
+      ref:
+        tag: 0.37.0
   values:
     replicas: 2
     kind: Deployment

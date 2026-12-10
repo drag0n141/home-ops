@@ -5,9 +5,12 @@ metadata:
   name: &app synapse
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: matrix-synapse
+    spec:
+      url: oci://ghcr.io/home-operations/charts-mirror/matrix-synapse
+      ref:
+        tag: 3.12.43
   values:
     serverName: "${SECRET_DOMAIN:=example.com}"
     publicServerName: "matrix.${SECRET_DOMAIN}"
