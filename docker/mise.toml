@@ -1,0 +1,30 @@
+[tasks.bootstrap]
+description = "Bootstrap doco-cd on a Docker host"
+usage = '''
+arg "<server>" help="Server directory below docker/" {
+  choices "ext01" "nas01" "netbird01" "pangolin01"
+}
+arg "[address]" help="SSH address, required for every server except nas01"
+'''
+confirm = { message = "Bootstrap doco-cd on {{ usage.server }}?", default = "no" }
+run = '''
+address="${usage_address:-}"
+compose_dir="/opt/appdata/compose/doco-cd"
+if [[ "$usage_server" == "nas01" ]]; then
+    address="${address:-192.168.254.2}"
+    compose_dir="/mnt/nvme/appdata/compose/doco-cd"
+fi
+if [[ -z "$address" ]]; then
+    mise run //:log fatal "Missing SSH address" server "$usage_server"
+fi
+target="root@${address}"
+
+# Render before touching the host, so a 1Password error changes nothing
+secrets="$(op inject -i "${usage_server}/.doco-cd/.secrets.env")"
+
+ssh "$target" "mkdir -p '${compose_dir}'"
+scp "${usage_server}/.doco-cd/docker-compose.app.yaml" "${target}:${compose_dir}/"
+# Stream the secrets to the host without writing them to the local disk
+printf '%s\n' "$secrets" | ssh "$target" "umask 077 && cat > '${compose_dir}/.env'"
+ssh "$target" "cd '${compose_dir}' && docker compose -f docker-compose.app.yaml up -d"
+'''
