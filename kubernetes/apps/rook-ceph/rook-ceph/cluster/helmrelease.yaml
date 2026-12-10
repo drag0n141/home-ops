@@ -81,6 +81,20 @@ spec:
     monitoring:
       enabled: true
       createPrometheusRules: true
+      prometheusRuleOverrides:
+        CephNodeNetworkPacketErrors:
+          # Thunderbolt NICs (enx*) are covered by ThunderboltReceiveErrors
+          expr: |
+            (
+              rate(node_network_receive_errs_total{device!~"lo|enx.+"}[1m]) +
+              rate(node_network_transmit_errs_total{device!~"lo|enx.+"}[1m])
+            ) / (
+              rate(node_network_receive_packets_total{device!~"lo|enx.+"}[1m]) +
+              rate(node_network_transmit_packets_total{device!~"lo|enx.+"}[1m])
+            ) >= 0.0001 or (
+              rate(node_network_receive_errs_total{device!~"lo|enx.+"}[1m]) +
+              rate(node_network_transmit_errs_total{device!~"lo|enx.+"}[1m])
+            ) >= 10
     toolbox:
       enabled: true
     route:
