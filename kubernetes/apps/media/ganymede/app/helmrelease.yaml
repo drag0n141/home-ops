@@ -112,7 +112,8 @@ spec:
             port: 443
     serviceMonitor:
       app:
-        serviceName: app
+        service:
+          identifier: app
         endpoints:
           - port: http
             scheme: http
