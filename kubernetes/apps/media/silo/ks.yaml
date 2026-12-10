@@ -11,6 +11,8 @@ spec:
   dependsOn:
     - name: cloudnative-pg-cluster-vector
       namespace: database
+    - name: dragonfly-operator
+      namespace: database
   healthChecks:
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly

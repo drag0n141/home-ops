@@ -37,6 +37,8 @@ spec:
       app.kubernetes.io/name: *app
   dependsOn:
     - name: garage
+    - name: pocket-id-instance
+      namespace: security
   path: ./kubernetes/apps/storage/garage/ui
   prune: true
   sourceRef:

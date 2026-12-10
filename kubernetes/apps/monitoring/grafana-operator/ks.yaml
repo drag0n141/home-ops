@@ -27,6 +27,8 @@ spec:
       app.kubernetes.io/name: *app
   dependsOn:
     - name: grafana-operator
+    - name: pocket-id-instance
+      namespace: security
   path: ./kubernetes/apps/monitoring/grafana-operator/instance
   prune: true
   sourceRef:

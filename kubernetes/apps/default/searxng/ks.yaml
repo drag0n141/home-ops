@@ -8,6 +8,9 @@ spec:
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
+  dependsOn:
+    - name: dragonfly-operator
+      namespace: database
   healthChecks:
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly

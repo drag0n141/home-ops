@@ -9,6 +9,8 @@ spec:
     labels:
       app.kubernetes.io/name: *app
   dependsOn:
+    - name: dragonfly-operator
+      namespace: database
     - name: litellm-operator
   healthChecks:
     - apiVersion: dragonflydb.io/v1alpha1

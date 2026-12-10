@@ -8,6 +8,9 @@ spec:
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
+  dependsOn:
+    - name: pocket-id-instance
+      namespace: security
   components:
     - ../../../../components/kopiur
   path: ./kubernetes/apps/default/wallos/app

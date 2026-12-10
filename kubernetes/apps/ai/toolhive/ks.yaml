@@ -54,7 +54,11 @@ spec:
     labels:
       app.kubernetes.io/name: *app
   dependsOn:
-    - name: toolhive-operator-crds
+    - name: dragonfly-operator
+      namespace: database
+    - name: pocket-id-instance
+      namespace: security
+    - name: toolhive-operator
   healthChecks:
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly

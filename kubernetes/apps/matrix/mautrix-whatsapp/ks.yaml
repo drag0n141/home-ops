@@ -9,6 +9,8 @@ spec:
     labels:
       app.kubernetes.io/name: *app
   dependsOn:
+    - name: cloudnative-pg-cluster
+      namespace: database
     - name: synapse
   path: ./kubernetes/apps/matrix/mautrix-whatsapp/app
   prune: true

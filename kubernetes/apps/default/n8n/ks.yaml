@@ -8,6 +8,9 @@ spec:
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
+  dependsOn:
+    - name: cloudnative-pg-cluster
+      namespace: database
   components:
     - ../../../../components/kopiur
   path: ./kubernetes/apps/default/n8n/app
