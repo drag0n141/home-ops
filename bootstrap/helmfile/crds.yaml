@@ -1,6 +1,6 @@
 ---
 helmDefaults:
-  args: ['--include-crds', '--no-hooks'] # Prevent helmfile apply or sync
+  args: ['--include-crds', '--no-hooks']
 
 bases:
   - default.yaml
@@ -15,10 +15,10 @@ releases:
     namespace: monitoring
 
   - name: kopiur
-    namespace: kopiur-system
+    namespace: storage
 
   - name: kube-prometheus-stack
     namespace: monitoring
 
   - name: snapshot-controller
-    namespace: kube-system
+    namespace: storage
