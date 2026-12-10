@@ -15,11 +15,7 @@ spec:
             - system
         - name: vchord
           image:
-            reference: ghcr.io/home-operations/vchord:1.5.0@sha256:97b4a1aa15b65c29fa97e84b4270cb235e7bd39e80d4a4b2e91d9fa17997566d
-          dynamic_library_path:
-            - /usr/lib/postgresql/18/lib/
-          extension_control_path:
-            - /usr/share/postgresql/18/
+            reference: ghcr.io/pgsty/cnpg/vchord:1.5.0-18
     - major: 19
       image: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie
       extensions:
@@ -30,8 +26,4 @@ spec:
             - system
         - name: vchord
           image:
-            reference: ghcr.io/home-operations/vchord:1.5.0@sha256:97b4a1aa15b65c29fa97e84b4270cb235e7bd39e80d4a4b2e91d9fa17997566d
-          dynamic_library_path:
-            - /usr/lib/postgresql/19/lib/
-          extension_control_path:
-            - /usr/share/postgresql/19/
+            reference: ghcr.io/pgsty/cnpg/vchord:1.5.0-19
