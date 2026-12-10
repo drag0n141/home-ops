@@ -2,7 +2,7 @@ terraform {
   required_providers {
     migadu = {
       source  = "metio/migadu"
-      version = "2026.12.2"
+      version = "2026.12.8"
     }
     onepassword = {
       source  = "1Password/onepassword"
