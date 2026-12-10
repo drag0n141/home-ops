@@ -44,3 +44,18 @@ spec:
     - action: replace
       targetLabel: job
       replacement: *name
+---
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: &name zot
+spec:
+  scheme: HTTPS
+  staticConfigs:
+    - targets:
+        - registry.${SECRET_DOMAIN_INT}
+  metricsPath: /metrics
+  relabelings:
+    - action: replace
+      targetLabel: job
+      replacement: *name

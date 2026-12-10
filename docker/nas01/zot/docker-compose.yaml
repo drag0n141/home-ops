@@ -88,6 +88,9 @@ configs:
         },
         "http": {
           "accessControl": {
+            "metrics": {
+              "anonymousPolicy": ["read"]
+            },
             "repositories": {
               "**": {
                 "anonymousPolicy": ["read"],
@@ -153,6 +156,7 @@ configs:
         },
         "log": {"level": "info"},
         "extensions": {
+          "metrics": {"enable": true, "prometheus": {"path": "/metrics"}},
           "search": {"enable": true},
           "sync": {
             "enable": true,

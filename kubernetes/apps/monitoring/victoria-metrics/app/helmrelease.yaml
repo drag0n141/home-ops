@@ -196,7 +196,7 @@ spec:
         annotations:
           gatus.home-operations.com/enabled: "false"
         hostnames:
-          - prometheus.${SECRET_DOMAIN_INTERNAL}
+          - vmsingle.${SECRET_DOMAIN_INTERNAL}
         parentRefs:
           - name: envoy-internal
             namespace: networking
@@ -215,6 +215,10 @@ spec:
           resources:
             requests:
               storage: 100Gi
+          dataSourceRef:
+            apiGroup: kopiur.home-operations.com
+            kind: Restore
+            name: vmsingle
         useStrictSecurity: true
     vlsingle:
       enabled: true
@@ -223,7 +227,7 @@ spec:
         annotations:
           gatus.home-operations.com/enabled: "false"
         hostnames:
-          - logs.${SECRET_DOMAIN_INTERNAL}
+          - vlogs.${SECRET_DOMAIN_INTERNAL}
         parentRefs:
           - name: envoy-internal
             namespace: networking
@@ -260,6 +264,11 @@ spec:
           resources:
             requests:
               storage: 50Gi
+          dataSourceRef:
+            apiGroup: kopiur.home-operations.com
+            kind: Restore
+            name: vlsingle
+        useStrictSecurity: true
     vlagent:
       enabled: true
       spec:
