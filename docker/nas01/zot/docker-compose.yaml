@@ -75,6 +75,13 @@ configs:
                 "deleteUntagged": true,
                 "keepUntagged": {"pulledWithin": "2920h"},
                 "keepTags": [{"patterns": [".*"], "pulledWithin": "4380h"}]
+                },
+                "keepTags": [
+                  {
+                    "patterns": [".*"],
+                    "pulledWithin": "4380h"
+                  }
+                ]
               },
               {
                 "repositories": ["**"],
@@ -153,6 +160,8 @@ configs:
           },
           "externalUrl": "https://registry.${DOMAIN_INT}",
           "port": "5000"
+          "readTimeout": "30m",
+          "writeTimeout": "30m"
         },
         "log": {"level": "info"},
         "extensions": {
