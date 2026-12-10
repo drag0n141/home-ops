@@ -182,6 +182,20 @@ content: |
     device_ownership_from_security_context = true
 ---
 apiVersion: v1alpha1
+kind: RegistryMirrorConfig
+name: docker.io
+endpoints:
+  - url: https://registry.{% raw %}{{ op://Kubernetes/domains/DOMAIN_INT }}{% endraw %}/v2/docker-hub
+    overridePath: true
+---
+apiVersion: v1alpha1
+kind: RegistryMirrorConfig
+name: ghcr.io
+endpoints:
+  - url: https://registry.{% raw %}{{ op://Kubernetes/domains/DOMAIN_INT }}{% endraw %}/v2/ghcr
+    overridePath: true
+---
+apiVersion: v1alpha1
 kind: KubeTalosAPIAccessConfig
 allowedKubernetesNamespaces:
   - actions-runner-system
