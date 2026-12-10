@@ -137,7 +137,7 @@ spec:
             'memcache.distributed' => '\OC\Memcache\Redis',
             'memcache.locking' => '\OC\Memcache\Redis',
             'redis' => array(
-              'host' => 'netbox-dragonfly',
+              'host' => 'nextcloud-dragonfly',
               'port' => getenv('REDIS_PORT') ?: 6379,
               'dbindex' => getenv('REDIS_DATABASE') ?: 0,
               'password' => getenv('REDIS_PASSWORD'),
