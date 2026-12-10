@@ -40,8 +40,6 @@ spec:
     kind: ExternalArtifact
     name: paperless
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m
   postBuild:
     substitute:
       APP: *app
@@ -73,10 +71,7 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: paperless
-  wait: false
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m
   postBuild:
     substitute:
       APP: *app
@@ -103,10 +98,7 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: paperless
-  wait: false
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m
   postBuild:
     substitute:
       APP: *app

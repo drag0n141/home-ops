@@ -42,8 +42,6 @@ spec:
     kind: ExternalArtifact
     name: forgejo
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m
   postBuild:
     substitute:
       APP: *app
@@ -67,7 +65,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: forgejo
-  wait: false
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m

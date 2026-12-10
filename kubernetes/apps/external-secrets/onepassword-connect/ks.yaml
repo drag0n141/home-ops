@@ -17,11 +17,9 @@ spec:
   path: ./kubernetes/apps/external-secrets/onepassword-connect/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: onepassword-connect
   interval: 1h
-  timeout: 5m
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -46,8 +44,6 @@ spec:
   path: ./kubernetes/apps/external-secrets/onepassword-connect/store
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: onepassword-connect
   interval: 1h
-  timeout: 5m

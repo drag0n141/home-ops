@@ -24,8 +24,6 @@ spec:
     name: cloudnative-pg
   wait: true
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -45,10 +43,7 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: cloudnative-pg
-  wait: false
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -72,8 +67,6 @@ spec:
     name: cloudnative-pg
   wait: true
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -106,8 +99,6 @@ spec:
     name: cloudnative-pg
   wait: true
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -140,8 +131,6 @@ spec:
     name: cloudnative-pg
   wait: true
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -161,10 +150,7 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: cloudnative-pg
-  wait: false
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -184,7 +170,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: cloudnative-pg
-  wait: false
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m

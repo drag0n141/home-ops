@@ -14,7 +14,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: reloader
-  wait: false
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m
