@@ -1,0 +1,35 @@
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: victoria-metrics-tinyauth
+spec:
+  extAuth:
+    failOpen: false
+    headersToExtAuth:
+      - X-Forwarded-For
+      - X-Forwarded-Host
+      - X-Forwarded-Proto
+      - X-Forwarded-Uri
+      - accept
+      - cookie
+      - user-agent
+    http:
+      backendRefs:
+        - name: tinyauth
+          namespace: security
+          port: 3000
+      path: /api/auth/envoy?path=
+      headersToBackend:
+        - Location
+        - Set-Cookie
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: vmsingle-victoria-metrics
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: vmalertmanager-victoria-metrics
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: vlsingle-victoria-metrics

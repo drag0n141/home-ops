@@ -23,7 +23,7 @@ spec:
               tag: 1.4.40@sha256:b322bb92b4f0746266e9a73fa36820a16987d32026279d6e180c2ff1836e272c
             env:
               TZ: Europe/Berlin
-              ALERTMANAGER_BASE_URL: http://alertmanager.monitoring.svc.cluster.local:9093
+              ALERTMANAGER_BASE_URL: http://vmalertmanager-victoria-metrics.monitoring.svc.cluster.local:9093
               PORT: &port 3000
             probes:
               liveness:

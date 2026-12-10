@@ -27,4 +27,4 @@ spec:
     silences:
       enabled: true
       alertmanager:
-        address: http://alertmanager.monitoring.svc.cluster.local.:9093
+        address: http://vmalertmanager-victoria-metrics.monitoring.svc.cluster.local.:9093
