@@ -9,8 +9,6 @@ spec:
   groupRef:
     name: mcp-tools
   args:
-    # Core tools (queries, metadata, labels, series, docs) are always loaded.
-    # This allow-list leaves out the management tools such as quit and reload.
     - --mcp.tools=list_alerts
     - --mcp.tools=list_rules
     - --mcp.tools=tsdb_stats
