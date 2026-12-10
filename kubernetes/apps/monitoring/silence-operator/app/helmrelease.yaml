@@ -12,6 +12,6 @@ spec:
       ref:
         tag: 0.22.0
   values:
-    alertmanagerAddress: http://alertmanager.monitoring.svc.cluster.local:9093
+    alertmanagerAddress: http://vmalertmanager-victoria-metrics.monitoring.svc.cluster.local:9093
     networkPolicy:
       enabled: false

@@ -14,8 +14,8 @@ spec:
   values:
     logLevel: 1
     prometheus:
-      url: http://prometheus-operated.monitoring.svc.cluster.local
-      port: 9090
+      url: http://vmsingle-victoria-metrics.monitoring.svc.cluster.local
+      port: 8428
     rules:
       default: false
       external:

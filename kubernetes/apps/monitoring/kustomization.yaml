@@ -4,14 +4,13 @@ kind: Kustomization
 namespace: monitoring
 resources:
   - ./namespace.yaml
-  - ./alertmanager/ks.yaml
   - ./blackbox-exporter/ks.yaml
   - ./checkmk/ks.yaml
   - ./gatus-sidecar/ks.yaml
   - ./grafana-operator/ks.yaml
-  - ./kube-prometheus-stack/ks.yaml
   - ./patchmon/ks.yaml
   - ./prometheus-adapter/ks.yaml
+  - ./prometheus-operator-crds/ks.yaml
   - ./pve-ups/ks.yaml
   - ./silence-operator/ks.yaml
   - ./siren/ks.yaml
@@ -19,7 +18,7 @@ resources:
   - ./snmp-exporter/ks.yaml
   - ./unpoller/ks.yaml
   - ./uptime-kuma/ks.yaml
-  - ./victoria-logs/ks.yaml
+  - ./victoria-metrics/ks.yaml
   - ./zerobyte-exporter/ks.yaml
 components:
   - ../../components/alerts

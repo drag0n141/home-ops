@@ -1,0 +1,38 @@
+---
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: Restore
+metadata:
+  name: vmsingle
+spec:
+  mover:
+    podSecurityContext:
+      fsGroup: 65534
+    securityContext:
+      runAsUser: 65534
+      runAsGroup: 65534
+  policy:
+    onMissingSnapshot: Continue
+  source:
+    fromPolicy:
+      name: vmsingle
+  target:
+    populator: {}
+---
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: Restore
+metadata:
+  name: vlsingle
+spec:
+  mover:
+    podSecurityContext:
+      fsGroup: 65534
+    securityContext:
+      runAsUser: 65534
+      runAsGroup: 65534
+  policy:
+    onMissingSnapshot: Continue
+  source:
+    fromPolicy:
+      name: vlsingle
+  target:
+    populator: {}

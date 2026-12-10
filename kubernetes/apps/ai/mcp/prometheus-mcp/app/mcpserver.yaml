@@ -10,6 +10,6 @@ spec:
     name: mcp-tools
   env:
     - name: PROMETHEUS_URL
-      value: http://prometheus-operated.monitoring.svc.cluster.local:9090
+      value: http://vmsingle-victoria-metrics.monitoring.svc.cluster.local:8428
     - name: PROMETHEUS_DISABLE_LINKS
       value: "true"

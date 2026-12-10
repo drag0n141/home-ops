@@ -1,0 +1,18 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: &app victoria-metrics
+spec:
+  targetNamespace: monitoring
+  commonMetadata:
+    labels:
+      app.kubernetes.io/name: *app
+  dependsOn:
+    - name: prometheus-operator-crds
+  path: ./kubernetes/apps/monitoring/victoria-metrics/app
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: victoria-metrics
+  interval: 1h
