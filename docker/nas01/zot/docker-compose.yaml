@@ -96,19 +96,6 @@ configs:
                 "anonymousPolicy": ["read"],
                 "defaultPolicy": ["read"]
               },
-              "bjw-s/**": {
-                "policies": [
-                  {
-                    "users": ["registry-push"],
-                    "actions": ["read", "create", "update"]
-                  },
-                  {
-                    "groups": ["ID-Admin"],
-                    "actions": ["read", "delete"]
-                  }
-                ],
-                "defaultPolicy": ["read"]
-              },
               "docker-hub/**": {
                 "anonymousPolicy": ["read"],
                 "defaultPolicy": ["read"],
