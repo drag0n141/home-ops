@@ -4,25 +4,7 @@ version: "3"
 set: [pipefail]
 shopt: [globstar]
 
-vars:
-  BOOTSTRAP_DIR: '{{.ROOT_DIR}}/bootstrap'
-  KUBERNETES_DIR: '{{.ROOT_DIR}}/kubernetes'
-  TALOS_DIR: '{{.ROOT_DIR}}/talos'
-
-env:
-#  KUBECONFIG: '{{.KUBERNETES_DIR}}/kubeconfig'
-  MINIJINJA_CONFIG_FILE: '{{.ROOT_DIR}}/.minijinja.toml'
-  SOPS_AGE_KEY_FILE: '{{.ROOT_DIR}}/age.key'
-#  TALOSCONFIG: '{{.TALOS_DIR}}/talosconfig'
-
 includes:
-  bootstrap: .taskfiles/bootstrap
-  external-secrets: .taskfiles/externalsecrets
-  kubernetes: .taskfiles/kubernetes
-  op: .taskfiles/onepassword
-  sops: .taskfiles/sops
-  talos: .taskfiles/talos
-  volsync: .taskfiles/volsync
   workstation: .taskfiles/workstation
 
 tasks:
