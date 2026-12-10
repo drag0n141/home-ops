@@ -30,7 +30,7 @@ tasks:
     cmds:
       - defer: talosctl kubeconfig --nodes {{.RANDOM_CONTROLLER}}
       - until kubectl wait nodes --for=condition=Ready=False --all --timeout=10m; do sleep 5; done
-      - op inject --in-file {{.BOOTSTRAP_DIR}}/secrets.yaml.tpl | kubectl apply --server-side --filename -
+      - kustomize build {{.BOOTSTRAP_DIR}}/kustomize/apps | op inject | kubectl apply --server-side --filename -
       - task: helmfile
     vars:
       RANDOM_CONTROLLER:
@@ -41,19 +41,19 @@ tasks:
       - op user get --me
       - talosctl config info
       - test -f {{.TALOS_DIR}}/talosconfig
-      - test -f {{.BOOTSTRAP_DIR}}/secrets.yaml.tpl
-      - which jq kubectl op talosctl
+      - test -f {{.BOOTSTRAP_DIR}}/kustomize/apps/kustomization.yaml
+      - which jq kubectl kustomize op talosctl
 
   secrets:
     desc: Create or update the cluster-secrets secret
     cmds:
-      - op inject --in-file {{.BOOTSTRAP_DIR}}/secrets.yaml.tpl | yq ea 'select((.kind == "Namespace" and .metadata.name == "system") or (.kind == "Secret" and .metadata.name == "cluster-secrets"))' | kubectl apply --server-side --filename -
+      - kustomize build {{.BOOTSTRAP_DIR}}/kustomize/apps/system | op inject | kubectl apply --server-side --field-manager bootstrap --force-conflicts --filename -
     env:
       VAULT: kubernetes
     preconditions:
       - op user get --me
-      - test -f {{.BOOTSTRAP_DIR}}/secrets.yaml.tpl
-      - which op yq kubectl
+      - test -f {{.BOOTSTRAP_DIR}}/kustomize/apps/system/kustomization.yaml
+      - which op kustomize kubectl
 
   helmfile:
     internal: true
