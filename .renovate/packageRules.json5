@@ -29,6 +29,12 @@
       enabled: false,
     },
     {
+      description: "pgsty vchord tags are '<semver>-<pg major>', so the Postgres major is the compatibility",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["ghcr.io/pgsty/cnpg/vchord"],
+      versioning: "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-(?<compatibility>\\d+)$",
+    },
+    {
       description: ["Custom versioning for miniflux"],
       matchDatasources: ["docker"],
       versioning: "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-(?<compatibility>)$",
