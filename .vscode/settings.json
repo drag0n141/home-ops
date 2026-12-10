@@ -24,7 +24,7 @@
     ".github/workflows": "ci",
     ".renovate": "robot",
     "bootstrap": "seeders",
-    "bootstrap/helmfile.d": "helm",
+    "bootstrap/helmfile": "helm",
     "flux": "pipe",
     "talos": "linux",
     // namespaces
