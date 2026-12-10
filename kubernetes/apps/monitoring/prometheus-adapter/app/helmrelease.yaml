@@ -5,9 +5,12 @@ metadata:
   name:  prometheus-adapter
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name:  prometheus-adapter
+    spec:
+      url: oci://ghcr.io/prometheus-community/charts/prometheus-adapter
+      ref:
+        tag: 5.4.2
   values:
     logLevel: 1
     prometheus:

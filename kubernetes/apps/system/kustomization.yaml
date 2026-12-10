@@ -17,7 +17,6 @@ resources:
 components:
   - ../../components/alerts
   - ../../components/namespace
-  - ../../components/repos
 patches:
   - # Add the labels to the namespace
     patch: |

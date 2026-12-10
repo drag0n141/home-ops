@@ -5,9 +5,12 @@ metadata:
   name: node-feature-discovery
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: node-feature-discovery
+    spec:
+      url: oci://registry.k8s.io/nfd/charts/node-feature-discovery
+      ref:
+        tag: 0.20.1
   values:
     worker:
       config:

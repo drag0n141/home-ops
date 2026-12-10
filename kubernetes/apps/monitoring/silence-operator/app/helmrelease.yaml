@@ -5,9 +5,12 @@ metadata:
   name: silence-operator
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: silence-operator
+    spec:
+      url: oci://gsoci.azurecr.io/charts/giantswarm/silence-operator
+      ref:
+        tag: 0.22.0
   values:
     alertmanagerAddress: http://alertmanager.monitoring.svc.cluster.local:9093
     networkPolicy:

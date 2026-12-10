@@ -5,8 +5,11 @@ metadata:
   name: &app actions-runner-controller
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: gha-runner-scale-set-controller
+    spec:
+      url: oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set-controller
+      ref:
+        tag: 0.15.1
   values:
     fullnameOverride: *app

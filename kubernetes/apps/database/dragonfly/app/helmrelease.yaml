@@ -5,9 +5,12 @@ metadata:
   name: dragonfly-operator
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: dragonfly-operator
+    spec:
+      url: oci://ghcr.io/dragonflydb/dragonfly-operator/helm/dragonfly-operator
+      ref:
+        tag: v1.8.0
   values:
     manager:
       image:

@@ -5,9 +5,12 @@ metadata:
   name: snapshot-controller
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: snapshot-controller
+    spec:
+      url: oci://ghcr.io/home-operations/charts/snapshot-controller
+      ref:
+        tag: 0.1.3
   values:
     replicaCount: 2
     monitoring:

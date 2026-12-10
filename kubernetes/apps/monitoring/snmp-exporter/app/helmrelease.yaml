@@ -5,9 +5,12 @@ metadata:
   name: &app snmp-exporter
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: snmp-exporter
+    spec:
+      url: oci://ghcr.io/prometheus-community/charts/prometheus-snmp-exporter
+      ref:
+        tag: 9.21.1
   values:
     fullnameOverride: *app
     serviceMonitor:

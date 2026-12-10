@@ -5,9 +5,12 @@ metadata:
   name: &app semaphore
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: semaphore
+    spec:
+      url: oci://ghcr.io/cloudhippie/charts/ansible-semaphore
+      ref:
+        tag: 15.9.0
   values:
     fullnameOverride: *app
     annotations:

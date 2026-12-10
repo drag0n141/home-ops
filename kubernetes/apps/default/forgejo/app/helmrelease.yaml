@@ -5,9 +5,12 @@ metadata:
   name: &app forgejo
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: forgejo
+    spec:
+      url: oci://code.forgejo.org/forgejo-helm/forgejo
+      ref:
+        tag: 17.3.3
   values:
     containerSecurityContext:
       capabilities:

@@ -5,9 +5,12 @@ metadata:
   name: blackbox-exporter
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: blackbox-exporter
+    spec:
+      url: oci://ghcr.io/prometheus-community/charts/prometheus-blackbox-exporter
+      ref:
+        tag: 12.1.1
   values:
     fullnameOverride: blackbox-exporter
     image:

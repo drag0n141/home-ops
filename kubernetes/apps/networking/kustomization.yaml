@@ -14,4 +14,3 @@ resources:
 components:
   - ../../components/alerts
   - ../../components/namespace
-  - ../../components/repos

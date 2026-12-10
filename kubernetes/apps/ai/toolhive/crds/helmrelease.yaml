@@ -5,6 +5,9 @@ metadata:
   name: toolhive-operator-crds
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: toolhive-operator-crds
+    spec:
+      url: oci://ghcr.io/stacklok/toolhive/toolhive-operator-crds
+      ref:
+        tag: 0.78.1
