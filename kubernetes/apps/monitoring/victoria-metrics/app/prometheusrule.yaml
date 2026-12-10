@@ -50,14 +50,14 @@ spec:
           annotations:
             summary: Thunderbolt interface {{$labels.device}} on {{$labels.instance}} dropped {{$value | humanizePercentage}} of received packets as errors in the last 15 minutes
           expr: |-
-            increase_prometheus(node_network_receive_errs_total{job="node-exporter",device=~"enx.+"}[15m])
+            increase_prometheus(node_network_receive_errs_total{job="node-exporter",device=~"enx.+|en0[56]"}[15m])
             /
             (
-              increase_prometheus(node_network_receive_packets_total{job="node-exporter",device=~"enx.+"}[15m])
-              + increase_prometheus(node_network_receive_errs_total{job="node-exporter",device=~"enx.+"}[15m])
+              increase_prometheus(node_network_receive_packets_total{job="node-exporter",device=~"enx.+|en0[56]"}[15m])
+              + increase_prometheus(node_network_receive_errs_total{job="node-exporter",device=~"enx.+|en0[56]"}[15m])
             ) > 0.02
             and
-            increase_prometheus(node_network_receive_errs_total{job="node-exporter",device=~"enx.+"}[15m]) > 1000
+            increase_prometheus(node_network_receive_errs_total{job="node-exporter",device=~"enx.+|en0[56]"}[15m]) > 1000
           for: 15m
           labels:
             severity: warning
