@@ -8,10 +8,8 @@ spec:
     labels:
       app.kubernetes.io/name: *app
   dependsOn:
-    - name: kopiur-repository
-      namespace: storage
-    - name: rook-ceph-cluster
-      namespace: rook-ceph
+    - name: pocket-id-instance
+      namespace: security
   components:
     - ../../../../components/kopiur
     - ../../../../components/zeroscaler

@@ -11,12 +11,10 @@ spec:
   dependsOn:
     - name: cloudnative-pg-cluster
       namespace: database
-    - name: onepassword-connect
-      namespace: external-secrets
-    - name: pocket-id-instance
-      namespace: security
     - name: garage
       namespace: storage
+    - name: pocket-id-instance
+      namespace: security
   path: ./kubernetes/apps/default/zipline/app
   prune: true
   sourceRef:

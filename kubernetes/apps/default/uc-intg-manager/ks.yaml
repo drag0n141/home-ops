@@ -9,10 +9,8 @@ spec:
     labels:
       app.kubernetes.io/name: *app
   dependsOn:
-    - name: kopiur-repository
-      namespace: storage
-    - name: rook-ceph-cluster
-      namespace: rook-ceph
+    - name: multus-networks
+      namespace: networking
   components:
     - ../../../../components/kopiur
     - ../../../../components/tinyauth

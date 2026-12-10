@@ -61,7 +61,7 @@ mise run //:log info "Running stage..." stage "$MISE_TASK_NAME"
 if ! op inject --in-file secrets.yaml.tpl | kubectl apply --server-side --field-manager bootstrap --force-conflicts -f -; then
     mise run //:log fatal "Failed to apply bootstrap secrets" stage "$MISE_TASK_NAME"
 fi
-if ! helmfile -f helmfile.d/00-crds.yaml template -q | yq ea -e 'select(.kind == "CustomResourceDefinition")' | kubectl apply --server-side --field-manager bootstrap --force-conflicts -f -; then
+if ! helmfile -f helmfile/crds.yaml template -q | yq ea -e 'select(.kind == "CustomResourceDefinition")' | kubectl apply --server-side --field-manager bootstrap --force-conflicts -f -; then
     mise run //:log fatal "Failed to apply base crds" stage "$MISE_TASK_NAME"
 fi
 '''
@@ -70,7 +70,7 @@ fi
 hide = true
 run = '''
 mise run //:log info "Running stage..." stage "$MISE_TASK_NAME"
-if ! helmfile -f helmfile.d/01-apps.yaml sync --hide-notes; then
+if ! helmfile -f helmfile/apps.yaml sync --hide-notes; then
     mise run //:log fatal "Failed to sync helmfile" stage "$MISE_TASK_NAME"
 fi
 '''

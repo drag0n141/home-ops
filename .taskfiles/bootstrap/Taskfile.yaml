@@ -59,14 +59,14 @@ tasks:
     internal: true
     cmds:
       - |
-        helmfile --file {{.BOOTSTRAP_DIR}}/helmfile.d/crds.yaml template --quiet \
+        helmfile --file {{.BOOTSTRAP_DIR}}/helmfile/crds.yaml template --quiet \
           | yq ea -e 'select(.kind == "CustomResourceDefinition")' \
           | kubectl apply --server-side --field-manager bootstrap --force-conflicts --filename -
-      - helmfile --file {{.BOOTSTRAP_DIR}}/helmfile.d/apps.yaml sync --hide-notes
+      - helmfile --file {{.BOOTSTRAP_DIR}}/helmfile/apps.yaml sync --hide-notes
     preconditions:
-      - test -f {{.BOOTSTRAP_DIR}}/helmfile.d/default.yaml
-      - test -f {{.BOOTSTRAP_DIR}}/helmfile.d/crds.yaml
-      - test -f {{.BOOTSTRAP_DIR}}/helmfile.d/apps.yaml
+      - test -f {{.BOOTSTRAP_DIR}}/helmfile/default.yaml
+      - test -f {{.BOOTSTRAP_DIR}}/helmfile/crds.yaml
+      - test -f {{.BOOTSTRAP_DIR}}/helmfile/apps.yaml
       - which helmfile kubectl yq
 
   apps_nas:

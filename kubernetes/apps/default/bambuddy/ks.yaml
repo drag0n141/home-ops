@@ -9,14 +9,10 @@ spec:
     labels:
       app.kubernetes.io/name: *app
   dependsOn:
-    - name: kopiur-repository
-      namespace: storage
-    - name: onepassword-connect
-      namespace: external-secrets
+    - name: multus-networks
+      namespace: networking
     - name: pocket-id-instance
       namespace: security
-    - name: rook-ceph-cluster
-      namespace: rook-ceph
   components:
     - ../../../../components/kopiur
   path: ./kubernetes/apps/default/bambuddy/app

@@ -11,8 +11,6 @@ spec:
   dependsOn:
     - name: envoy-gateway
     - name: external-dns-cloudflare
-    - name: onepassword-connect
-      namespace: external-secrets
   path: ./kubernetes/apps/networking/towonel-agent/app
   prune: true
   sourceRef:

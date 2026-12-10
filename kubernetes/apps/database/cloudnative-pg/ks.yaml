@@ -8,9 +8,6 @@ spec:
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
-  dependsOn:
-    - name: onepassword-connect
-      namespace: external-secrets
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
@@ -74,10 +71,8 @@ spec:
       app.kubernetes.io/name: *app
   dependsOn:
     - name: cloudnative-pg
-    - name: cloudnative-pg-catalog
     - name: cloudnative-pg-barman-cloud
-    - name: openebs
-      namespace: storage
+    - name: cloudnative-pg-catalog
   healthCheckExprs:
     - apiVersion: postgresql.cnpg.io/v1
       kind: Cluster
@@ -102,10 +97,8 @@ spec:
       app.kubernetes.io/name: *app
   dependsOn:
     - name: cloudnative-pg
-    - name: cloudnative-pg-catalog
     - name: cloudnative-pg-barman-cloud
-    - name: openebs
-      namespace: storage
+    - name: cloudnative-pg-catalog
   healthCheckExprs:
     - apiVersion: postgresql.cnpg.io/v1
       kind: Cluster
