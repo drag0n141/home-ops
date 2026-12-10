@@ -167,10 +167,6 @@
         - icon: grimmory.png
           description: ""
           href: https://grimmory.${SECRET_DOMAIN_INTERNAL}/
-    - Seerr:
-        - icon: jellyseerr.png
-          description: ""
-          href: https://seerr.${SECRET_DOMAIN_INTERNAL}/
     - Anchor:
         - icon: anchor.png
           description: ""
@@ -191,10 +187,10 @@
         - icon: bitwarden.png
           description: ""
           href: https://bitwarden.${SECRET_DOMAIN_INTERNAL}/
-    - Nexterm:
-        - icon: nexterm.png
+    - Termix:
+        - icon: termix.png
           description: ""
-          href: https://nexterm.${SECRET_DOMAIN}/
+          href: https://termix.${SECRET_DOMAIN}/
     - Miniflux:
         - icon: miniflux.png
           description: ""
@@ -255,7 +251,7 @@
         - icon: garage.png
           description: ""
           href: https://garage.${SECRET_DOMAIN_INTERNAL}/
-    - Garage-Storage:
+    - Garage-NAS:
         - icon: garage.png
           description: ""
           href: https://garage.${SECRET_DOMAIN_INT}/
@@ -268,11 +264,15 @@
     - Plex:
         - icon: plex.png
           description: ""
-          href: https://plex.${SECRET_DOMAIN_INTERNAL}
-    - Tracearr:
-        - icon: tracearr.png
+          href: https://app.plex.tv/desktop
+    - Silo:
+        - icon: silo.png
           description: ""
-          href: https://tracearr.${SECRET_DOMAIN_INTERNAL}
+          href: https://silo.${SECRET_DOMAIN_INTERNAL}
+    - Miru:
+        - icon: https://raw.githubusercontent.com/hononeko/miru/refs/heads/main/web/static/icon-192.png
+          description: ""
+          href: https://miru.${SECRET_DOMAIN_INTERNAL}
     - Immich:
         - icon: immich.png
           description: ""
@@ -293,10 +293,6 @@
         - icon: paperless-ngx.png
           description: ""
           href: https://paperless-ai.${SECRET_DOMAIN_INTERNAL}
-    - Paperless-GPT:
-        - icon: paperless-ngx.png
-          description: ""
-          href: https://paperless-gpt.${SECRET_DOMAIN_INTERNAL}
     - Frigate:
         - icon: frigate.png
           description: ""
@@ -497,11 +493,7 @@
         - icon: mdi-router-network
           description: ""
           href: http://192.168.107.1
-    - Modem Vodafone:
-        - icon: mdi-router-network
-          description: ""
-          href: http://192.168.100.1
-    - Brother Drucker:
+    - Drucker:
         - icon: mdi-printer
           description: ""
           href: http://192.168.1.31
