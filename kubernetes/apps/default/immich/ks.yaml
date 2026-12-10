@@ -36,8 +36,6 @@ spec:
     kind: ExternalArtifact
     name: immich
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m
   postBuild:
     substitute:
       APP: *app
@@ -65,10 +63,7 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: immich
-  wait: false
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m
   postBuild:
     substitute:
       APP: *app
@@ -96,10 +91,7 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: immich
-  wait: false
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m
   postBuild:
     substitute:
       APP: *app

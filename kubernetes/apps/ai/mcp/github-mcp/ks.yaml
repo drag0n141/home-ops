@@ -19,7 +19,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: mcp
-  wait: false
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m

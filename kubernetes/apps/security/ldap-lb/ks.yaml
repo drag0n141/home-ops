@@ -14,7 +14,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: ldap-lb
-  wait: false
   interval: 1h
-  retryInterval: 2m
-  timeout: 15m

@@ -20,8 +20,6 @@ spec:
     kind: ExternalArtifact
     name: node-feature-discovery
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -43,5 +41,3 @@ spec:
     name: node-feature-discovery
   wait: true
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m

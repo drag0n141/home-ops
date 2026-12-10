@@ -15,5 +15,3 @@ spec:
     name: litellm-operator
   wait: true
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m

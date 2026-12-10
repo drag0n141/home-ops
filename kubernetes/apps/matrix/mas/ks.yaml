@@ -23,7 +23,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: mas
-  wait: false
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m

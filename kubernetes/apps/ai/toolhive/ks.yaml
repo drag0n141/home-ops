@@ -21,8 +21,6 @@ spec:
     name: toolhive
   wait: true
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -48,8 +46,6 @@ spec:
     kind: ExternalArtifact
     name: toolhive
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -87,8 +83,6 @@ spec:
     kind: ExternalArtifact
     name: toolhive
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m
   postBuild:
     substitute:
       APP: mcp-gateway

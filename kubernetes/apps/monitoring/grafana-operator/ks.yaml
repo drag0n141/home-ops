@@ -16,8 +16,6 @@ spec:
     name: grafana-operator
   wait: true
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -41,7 +39,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: grafana-operator
-  wait: false
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m

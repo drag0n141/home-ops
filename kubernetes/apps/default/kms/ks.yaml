@@ -23,10 +23,7 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: kms
-  wait: false
   interval: 1h
-  retryInterval: 2m
-  timeout: 15m
   postBuild:
     substitute:
       APP: *app

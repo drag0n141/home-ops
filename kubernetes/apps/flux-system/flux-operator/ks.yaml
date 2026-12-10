@@ -12,12 +12,9 @@ spec:
   path: ./kubernetes/apps/flux-system/flux-operator/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
-  wait: false
+    kind: ExternalArtifact
+    name: flux-operator
   interval: 1h
-  timeout: 5m
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -35,12 +32,9 @@ spec:
   path: ./kubernetes/apps/flux-system/flux-operator/instance
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
-  wait: false
+    kind: ExternalArtifact
+    name: flux-operator
   interval: 1h
-  timeout: 5m
   postBuild:
     substituteFrom:
       - name: cluster-secrets

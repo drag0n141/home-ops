@@ -15,5 +15,3 @@ spec:
     kind: ExternalArtifact
     name: ceph-csi-drivers
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m
