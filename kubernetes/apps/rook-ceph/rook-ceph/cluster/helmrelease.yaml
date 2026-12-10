@@ -81,6 +81,9 @@ spec:
     monitoring:
       enabled: true
       createPrometheusRules: true
+      prometheusRuleOverrides:
+        CephNodeNetworkPacketErrors:
+          disabled: true
     toolbox:
       enabled: true
     route:
