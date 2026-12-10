@@ -44,6 +44,9 @@ spec:
                             - kind: Secret
                               name: cluster-secrets
                               optional: false
+                    target:
+                      group: kustomize.toolkit.fluxcd.io
+                      kind: Kustomization
                   - patch: |-
                       apiVersion: kustomize.toolkit.fluxcd.io/v1
                       kind: Kustomization
