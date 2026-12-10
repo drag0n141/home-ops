@@ -82,10 +82,10 @@ releases:
         command: kubectl
         args:
           - apply
-          - --server-side
           - --field-manager=kustomize-controller
           - --namespace={{ .Release.Namespace }}
-          - --kustomize=../../kubernetes/apps/{{ .Release.Namespace }}/{{ .Release.Name }}/store
+          - --server-side
+          - --filename=../../kubernetes/apps/{{ .Release.Namespace }}/{{ .Release.Name }}/app/clustersecretstore.yaml
         events:
           - postsync
         showlogs: true

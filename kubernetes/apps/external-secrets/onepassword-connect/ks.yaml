@@ -8,36 +8,22 @@ spec:
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
+  dependsOn:
+    - name: external-secrets
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
-      name: *app
+      name: onepassword-connect
       namespace: external-secrets
-  path: ./kubernetes/apps/external-secrets/onepassword-connect/app
-  prune: true
-  sourceRef:
-    kind: ExternalArtifact
-    name: onepassword-connect
-  interval: 1h
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: &app onepassword-connect-store
-spec:
-  targetNamespace: external-secrets
-  commonMetadata:
-    labels:
-      app.kubernetes.io/name: *app
-  dependsOn:
-    - name: external-secrets
-    - name: onepassword-connect
+    - apiVersion: external-secrets.io/v1
+      kind: ClusterSecretStore
+      name: onepassword-connect
   healthCheckExprs:
     - apiVersion: external-secrets.io/v1
       kind: ClusterSecretStore
       failed: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'False')
       current: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'True')
-  path: ./kubernetes/apps/external-secrets/onepassword-connect/store
+  path: ./kubernetes/apps/external-secrets/onepassword-connect/app
   prune: true
   sourceRef:
     kind: ExternalArtifact

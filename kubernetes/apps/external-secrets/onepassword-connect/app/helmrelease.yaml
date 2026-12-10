@@ -13,6 +13,8 @@ spec:
         tag: 2.4.3
   values:
     connect:
+      annotations:
+        reloader.stakater.com/auto: "true"
       api:
         httpPort: 80
         imageRepository: ghcr.io/1password/connect-api
