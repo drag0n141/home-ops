@@ -4,12 +4,16 @@ kind: MCPServer
 metadata:
   name: prometheus-mcp
 spec:
-  image: ghcr.io/pab1it0/prometheus-mcp-server:1.6.2
+  image: ghcr.io/prometheus/prometheus-mcp:v0.19.0-rc.0
   transport: stdio
   groupRef:
     name: mcp-tools
+  args:
+    # Core tools (queries, metadata, labels, series, docs) are always loaded.
+    # This allow-list leaves out the management tools such as quit and reload.
+    - --mcp.tools=list_alerts
+    - --mcp.tools=list_rules
+    - --mcp.tools=tsdb_stats
   env:
-    - name: PROMETHEUS_URL
+    - name: PROMETHEUS_MCP_PROMETHEUS_URL
       value: http://vmsingle-victoria-metrics.monitoring.svc.cluster.local:8428
-    - name: PROMETHEUS_DISABLE_LINKS
-      value: "true"
