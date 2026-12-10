@@ -8,6 +8,8 @@ spec:
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
+  dependsOn:
+    - name: toolhive-operator
   path: ./kubernetes/apps/ai/mcp/kubectl-mcp/app
   prune: true
   sourceRef:
