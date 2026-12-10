@@ -266,7 +266,7 @@
           description: ""
           href: https://app.plex.tv/desktop
     - Silo:
-        - icon: silo.png
+        - icon: silo-server.png
           description: ""
           href: https://silo.${SECRET_DOMAIN_INTERNAL}
     - Miru:
