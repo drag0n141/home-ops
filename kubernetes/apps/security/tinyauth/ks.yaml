@@ -8,8 +8,6 @@ spec:
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
-  dependsOn:
-    - name: pocket-id-instance
   path: ./kubernetes/apps/security/tinyauth/app
   prune: true
   sourceRef:

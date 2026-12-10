@@ -8,11 +8,6 @@ spec:
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
-  dependsOn:
-    - name: kopiur-repository
-      namespace: storage
-    - name: rook-ceph-cluster
-      namespace: rook-ceph
   components:
     - ../../../../components/kopiur
   path: ./kubernetes/apps/monitoring/pve-ups/app

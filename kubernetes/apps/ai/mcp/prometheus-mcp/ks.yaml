@@ -8,8 +8,6 @@ spec:
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
-  dependsOn:
-    - name: toolhive-operator-crds
   path: ./kubernetes/apps/ai/mcp/prometheus-mcp/app
   prune: true
   sourceRef:

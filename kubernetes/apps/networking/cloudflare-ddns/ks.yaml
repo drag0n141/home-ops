@@ -8,9 +8,6 @@ spec:
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
-  dependsOn:
-    - name: onepassword-connect
-      namespace: external-secrets
   path: ./kubernetes/apps/networking/cloudflare-ddns/app
   prune: true
   sourceRef:

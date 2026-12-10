@@ -7,15 +7,6 @@ spec:
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
-  dependsOn:
-    - name: onepassword-connect
-      namespace: external-secrets
-    - name: intel-gpu-resource-driver
-      namespace: system
-    - name: rook-ceph-cluster
-      namespace: rook-ceph
-    - name: kopiur-repository
-      namespace: storage
   components:
     - ../../../../components/gpu
     - ../../../../components/kopiur

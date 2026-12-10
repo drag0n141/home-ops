@@ -8,11 +8,6 @@ spec:
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
-  dependsOn:
-    - name: dragonfly-operator
-      namespace: database
-    - name: onepassword-connect
-      namespace: external-secrets
   healthChecks:
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly
