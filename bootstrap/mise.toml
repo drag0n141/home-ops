@@ -58,7 +58,7 @@ hide = true
 depends = [":nodes-ready"]
 run = '''
 mise run //:log info "Running stage..." stage "$MISE_TASK_NAME"
-if ! op inject --in-file secrets.yaml.tpl | kubectl apply --server-side --field-manager bootstrap --force-conflicts -f -; then
+if ! kustomize build kustomize/apps | mise run //:template - | kubectl apply --server-side --field-manager bootstrap --force-conflicts -f -; then
     mise run //:log fatal "Failed to apply bootstrap secrets" stage "$MISE_TASK_NAME"
 fi
 if ! helmfile -f helmfile/crds.yaml template -q | yq ea -e 'select(.kind == "CustomResourceDefinition")' | kubectl apply --server-side --field-manager bootstrap --force-conflicts -f -; then
