@@ -27,6 +27,5 @@ spec:
         - _default
         - https://docker.io
         - https://ghcr.io
-        - https://registry.${SECRET_DOMAIN_INT}
       # Keep the Talos mirror entries and put Spegel in front of them
       prependExisting: true
