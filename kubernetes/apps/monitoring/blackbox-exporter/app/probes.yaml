@@ -39,7 +39,7 @@ metadata:
   name: printer
 spec:
   jobName: printer_probe
-  module: icp
+  module: icmp
   prober:
     url: blackbox-exporter.monitoring.svc.cluster.local:9115
   targets:
