@@ -71,8 +71,8 @@ spec:
       app.kubernetes.io/name: *app
   dependsOn:
     - name: cloudnative-pg
-    - name: cloudnative-pg-catalog
     - name: cloudnative-pg-barman-cloud
+    - name: cloudnative-pg-catalog
   healthCheckExprs:
     - apiVersion: postgresql.cnpg.io/v1
       kind: Cluster
@@ -97,8 +97,8 @@ spec:
       app.kubernetes.io/name: *app
   dependsOn:
     - name: cloudnative-pg
-    - name: cloudnative-pg-catalog
     - name: cloudnative-pg-barman-cloud
+    - name: cloudnative-pg-catalog
   healthCheckExprs:
     - apiVersion: postgresql.cnpg.io/v1
       kind: Cluster
