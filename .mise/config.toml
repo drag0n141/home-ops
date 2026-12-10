@@ -40,7 +40,7 @@ cascade = true
 shell = "bash -euo pipefail -c"
 
 [monorepo]
-config_roots = ["bootstrap", "docker", "kubernetes", "talos", "terraform"]
+config_roots = ["bootstrap", "docker", "kubernetes", "talos"]
 
 [settings]
 task.quiet = true
