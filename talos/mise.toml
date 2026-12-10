@@ -147,6 +147,8 @@ for node in controlplane/*.yaml workers/*.yaml; do
         value="$(yq -r "${field#*=}" <<<"$secrets")"
         config="${config//"op://Kubernetes/talos/${field%%=*}"/$value}"
     done
+    # Placeholder for the internal domain, validation has no 1Password access
+    config="$(sed 's#[{][{] op://Kubernetes/domains/DOMAIN_INT [}][}]#example.internal#g' <<<"$config")"
     if grep -q "op://" <<<"$config"; then
         mise run //:log fatal "Unmapped 1Password reference" node "$node"
     fi
