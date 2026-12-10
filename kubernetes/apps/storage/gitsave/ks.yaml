@@ -2,15 +2,13 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app gitsave
-  namespace: &namespace storage
 spec:
-  targetNamespace: *namespace
+  targetNamespace: storage
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
   dependsOn:
     - name: kopiur-repository
-      namespace: storage
     - name: onepassword-connect
       namespace: external-secrets
     - name: rook-ceph-cluster

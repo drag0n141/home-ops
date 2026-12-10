@@ -3,9 +3,8 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app pocket-id-operator
-  namespace: &namespace security
 spec:
-  targetNamespace: *namespace
+  targetNamespace: security
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
@@ -20,9 +19,8 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app pocket-id-instance
-  namespace: &namespace security
 spec:
-  targetNamespace: *namespace
+  targetNamespace: security
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
@@ -34,7 +32,6 @@ spec:
     - name: onepassword-connect
       namespace: external-secrets
     - name: pocket-id-operator
-      namespace: *namespace
     - name: rook-ceph-cluster
       namespace: rook-ceph
   components:
@@ -56,15 +53,13 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app pocket-id-resources
-  namespace: &namespace security
 spec:
-  targetNamespace: *namespace
+  targetNamespace: security
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
   dependsOn:
     - name: pocket-id-instance
-      namespace: *namespace
   path: ./kubernetes/apps/security/pocket-id-operator/resources
   prune: true
   sourceRef:

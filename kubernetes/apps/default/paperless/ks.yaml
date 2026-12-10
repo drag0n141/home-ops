@@ -2,9 +2,8 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app paperless
-  namespace: &namespace default
 spec:
-  targetNamespace: *namespace
+  targetNamespace: default
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
@@ -25,7 +24,7 @@ spec:
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly
       name: paperless-dragonfly
-      namespace: *namespace
+      namespace: default
   healthCheckExprs:
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly
@@ -49,9 +48,8 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app paperless-ai
-  namespace: &namespace default
 spec:
-  targetNamespace: *namespace
+  targetNamespace: default
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
@@ -61,7 +59,6 @@ spec:
     - name: onepassword-connect
       namespace: external-secrets
     - name: paperless
-      namespace: *namespace
     - name: rook-ceph-cluster
       namespace: rook-ceph
   components:
@@ -81,15 +78,13 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app paperless-scan
-  namespace: &namespace default
 spec:
-  targetNamespace: *namespace
+  targetNamespace: default
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
   dependsOn:
     - name: paperless
-      namespace: *namespace
   components:
     - ../../../../components/tinyauth
     - ../../../../components/zeroscaler

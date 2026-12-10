@@ -3,17 +3,14 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app towonel-agent
-  namespace: &namespace networking
 spec:
-  targetNamespace: *namespace
+  targetNamespace: networking
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
   dependsOn:
     - name: envoy-gateway
-      namespace: *namespace
     - name: external-dns-cloudflare
-      namespace: *namespace
     - name: onepassword-connect
       namespace: external-secrets
   path: ./kubernetes/apps/networking/towonel-agent/app
