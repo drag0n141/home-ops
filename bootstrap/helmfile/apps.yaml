@@ -45,11 +45,11 @@ releases:
         showlogs: true
 
   - name: reflector
-    namespace:  system
+    namespace: system
     needs: ['kube-system/cilium']
 
   - name: coredns
-    namespace:  kube-system
+    namespace: kube-system
     needs: ['system/reflector']
 
   - name: spegel
