@@ -25,10 +25,12 @@ spec:
   backendConfigsFrom:
     - kind: Secret
       name: terraform-backend-secret
-  path: ./garage
+  path: ./
+  runnerPodTemplate:
+    spec:
+      envFrom:
+        - secretRef:
+            name: terraform-secret
   sourceRef:
-    kind: OCIRepository
-    name: terraform
-  varsFrom:
-    - kind: Secret
-      name: terraform-secret
+    kind: ExternalArtifact
+    name: terraform-garage
