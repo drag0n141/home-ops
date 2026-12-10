@@ -10,87 +10,9 @@ spec:
       app.kubernetes.io/name: *app
   dependsOn:
     - name: prometheus-operator-crds
-    - name: victoria-metrics-vmsingle-backup
-    - name: victoria-metrics-vlsingle-backup
   path: ./kubernetes/apps/monitoring/victoria-metrics/app
   prune: true
   sourceRef:
     kind: ExternalArtifact
     name: victoria-metrics
   interval: 1h
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: &app victoria-metrics-vmsingle-backup
-spec:
-  targetNamespace: monitoring
-  commonMetadata:
-    labels:
-      app.kubernetes.io/name: victoria-metrics
-  # Backup objects only, the VictoriaMetrics operator creates the PVC itself
-  path: ./kubernetes/components/kopiur/garage
-  patches:
-    # The operator runs as nobody, so a restored volume has to be writable for it
-    - patch: |-
-        apiVersion: kopiur.home-operations.com/v1alpha1
-        kind: Restore
-        metadata:
-          name: all
-        spec:
-          mover:
-            podSecurityContext:
-              fsGroup: 65534
-      target:
-        kind: Restore
-  prune: true
-  sourceRef:
-    kind: ExternalArtifact
-    name: victoria-metrics
-  interval: 1h
-  postBuild:
-    substitute:
-      APP: vmsingle
-      KOPIUR_CAPACITY: 15Gi
-      KOPIUR_CLAIM: vmsingle-victoria-metrics
-      KOPIUR_PGID: "65534"
-      KOPIUR_PUID: "65534"
-      KOPIUR_SCHEDULE: H 2 * * *
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: &app victoria-metrics-vlsingle-backup
-spec:
-  targetNamespace: monitoring
-  commonMetadata:
-    labels:
-      app.kubernetes.io/name: victoria-metrics
-  # Backup objects only, the VictoriaMetrics operator creates the PVC itself
-  path: ./kubernetes/components/kopiur/garage
-  patches:
-    # The operator runs as nobody, so a restored volume has to be writable for it
-    - patch: |-
-        apiVersion: kopiur.home-operations.com/v1alpha1
-        kind: Restore
-        metadata:
-          name: all
-        spec:
-          mover:
-            podSecurityContext:
-              fsGroup: 65534
-      target:
-        kind: Restore
-  prune: true
-  sourceRef:
-    kind: ExternalArtifact
-    name: victoria-metrics
-  interval: 1h
-  postBuild:
-    substitute:
-      APP: vlsingle
-      KOPIUR_CAPACITY: 15Gi
-      KOPIUR_CLAIM: vlsingle-victoria-metrics
-      KOPIUR_PGID: "65534"
-      KOPIUR_PUID: "65534"
-      KOPIUR_SCHEDULE: H 2 * * *

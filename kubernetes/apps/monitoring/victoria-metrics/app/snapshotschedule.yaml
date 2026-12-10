@@ -1,0 +1,20 @@
+---
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotSchedule
+metadata:
+  name: vmsingle
+spec:
+  policyRef:
+    name: vmsingle
+  schedule:
+    cron: H 2 * * *
+---
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotSchedule
+metadata:
+  name: vlsingle
+spec:
+  policyRef:
+    name: vlsingle
+  schedule:
+    cron: H 2 * * *

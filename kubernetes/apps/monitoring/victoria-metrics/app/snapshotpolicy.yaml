@@ -1,0 +1,62 @@
+---
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotPolicy
+metadata:
+  name: vmsingle
+spec:
+  compression:
+    compressor: zstd
+  mover:
+    cache:
+      capacity: 15Gi
+      mode: Ephemeral
+      storageClassName: openebs-hostpath
+    securityContext:
+      runAsUser: 65534
+      runAsGroup: 65534
+  repository:
+    kind: ClusterRepository
+    name: garage
+  retention:
+    keepLatest: 3
+    keepDaily: 7
+    keepWeekly: 5
+  sources:
+    - pvc:
+        name: vmsingle-victoria-metrics
+  verification:
+    quick:
+      schedule:
+        cron: H 3 * * *
+  volumeSnapshotClassName: csi-ceph-blockpool
+---
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotPolicy
+metadata:
+  name: vlsingle
+spec:
+  compression:
+    compressor: zstd
+  mover:
+    cache:
+      capacity: 15Gi
+      mode: Ephemeral
+      storageClassName: openebs-hostpath
+    securityContext:
+      runAsUser: 65534
+      runAsGroup: 65534
+  repository:
+    kind: ClusterRepository
+    name: garage
+  retention:
+    keepLatest: 3
+    keepDaily: 7
+    keepWeekly: 5
+  sources:
+    - pvc:
+        name: vlsingle-victoria-metrics
+  verification:
+    quick:
+      schedule:
+        cron: H 3 * * *
+  volumeSnapshotClassName: csi-ceph-blockpool
