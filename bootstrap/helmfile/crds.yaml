@@ -2,18 +2,23 @@
 helmDefaults:
   args: ['--include-crds', '--no-hooks'] # Prevent helmfile apply or sync
 
+bases:
+  - default.yaml
+
+defaultInherit: default
+
 releases:
   - name: envoy-gateway
     namespace: networking
-    chart: oci://mirror.gcr.io/envoyproxy/gateway-helm
-    version: v1.9.2
 
   - name: grafana-operator
     namespace: monitoring
-    chart: oci://ghcr.io/grafana/helm-charts/grafana-operator
-    version: 5.26.0
+
+  - name: kopiur
+    namespace: kopiur-system
 
   - name: kube-prometheus-stack
     namespace: monitoring
-    chart: oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack
-    version: 94.5.0
+
+  - name: snapshot-controller
+    namespace: kube-system
