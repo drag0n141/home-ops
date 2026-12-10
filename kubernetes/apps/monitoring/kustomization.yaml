@@ -17,7 +17,6 @@ resources:
   - ./smartctl-exporter/ks.yaml
   - ./snmp-exporter/ks.yaml
   - ./unpoller/ks.yaml
-  - ./talos-logs-relay/ks.yaml
   - ./uptime-kuma/ks.yaml
   - ./victoria-metrics/ks.yaml
   - ./zerobyte-exporter/ks.yaml

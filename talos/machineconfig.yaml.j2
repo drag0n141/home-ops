@@ -24,11 +24,6 @@ machine:
     diskSelector:
       model: TS512GMTS430S
     image: factory.talos.dev/metal-installer/{{ ENV.TALOS_SCHEMATIC }}:{{ ENV.TALOS_VERSION }}
-  # talos-logs-relay listens here on the host network
-  logging:
-    destinations:
-      - endpoint: tcp://127.0.0.1:6050/
-        format: json_lines
   kernel:
     modules:
       - name: nbd
@@ -136,11 +131,6 @@ nodeIP:
 labels:
   node-role.kubernetes.io/control-plane: ""
 {% endif %}
----
-apiVersion: v1alpha1
-kind: KmsgLogConfig
-name: talos-logs-relay
-url: tcp://127.0.0.1:6050/
 ---
 apiVersion: v1alpha1
 kind: TimeSyncConfig
