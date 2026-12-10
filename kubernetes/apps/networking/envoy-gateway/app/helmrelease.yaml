@@ -17,6 +17,9 @@ spec:
         extensionApis:
           enableBackend: true
           enableEnvoyPatchPolicy: true
+        logging:
+          level:
+            default: warn
         provider:
           type: Kubernetes
           kubernetes:
