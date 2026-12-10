@@ -22,9 +22,8 @@ spec:
   path: ./kubernetes/apps/storage/kopiur/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: kopiur
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -45,9 +44,8 @@ spec:
   path: ./kubernetes/apps/storage/kopiur/repository
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: kopiur
   interval: 1h
   retryInterval: 2m
   timeout: 5m

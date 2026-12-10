@@ -26,9 +26,8 @@ spec:
   path: ./kubernetes/apps/storage/garage/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: garage
   wait: false
   interval: 1h
   retryInterval: 2m
@@ -56,9 +55,8 @@ spec:
   path: ./kubernetes/apps/storage/garage/ui
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: garage
   wait: false
   interval: 1h
   retryInterval: 2m

@@ -12,9 +12,8 @@ spec:
   path: ./kubernetes/apps/tools/pairdrop/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: pairdrop
   wait: false
   interval: 1h
   retryInterval: 2m

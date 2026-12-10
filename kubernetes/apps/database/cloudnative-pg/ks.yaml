@@ -20,9 +20,8 @@ spec:
   path: ./kubernetes/apps/database/cloudnative-pg/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: cloudnative-pg
   wait: true
   interval: 1h
   retryInterval: 2m
@@ -44,9 +43,8 @@ spec:
   path: ./kubernetes/apps/database/cloudnative-pg/catalog
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: cloudnative-pg
   wait: false
   interval: 1h
   retryInterval: 2m
@@ -70,9 +68,8 @@ spec:
   path: ./kubernetes/apps/database/cloudnative-pg/barman-cloud
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: cloudnative-pg
   wait: true
   interval: 1h
   retryInterval: 2m
@@ -105,9 +102,8 @@ spec:
   path: ./kubernetes/apps/database/cloudnative-pg/cluster
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: cloudnative-pg
   wait: true
   interval: 1h
   retryInterval: 2m
@@ -140,9 +136,8 @@ spec:
   path: ./kubernetes/apps/database/cloudnative-pg/cluster-vector
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: cloudnative-pg
   wait: true
   interval: 1h
   retryInterval: 2m
@@ -164,9 +159,8 @@ spec:
   path: ./kubernetes/apps/database/cloudnative-pg/backup
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: cloudnative-pg
   wait: false
   interval: 1h
   retryInterval: 2m
@@ -188,9 +182,8 @@ spec:
   path: ./kubernetes/apps/database/cloudnative-pg/backup-vector
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: cloudnative-pg
   wait: false
   interval: 1h
   retryInterval: 2m

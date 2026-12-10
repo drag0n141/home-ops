@@ -21,9 +21,8 @@ spec:
   path: ./kubernetes/apps/default/syncthing/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: syncthing
   wait: false
   interval: 1h
   retryInterval: 2m

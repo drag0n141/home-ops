@@ -33,9 +33,8 @@ spec:
   path: ./kubernetes/apps/default/immich/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: immich
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -64,9 +63,8 @@ spec:
   path: ./kubernetes/apps/default/immich/machine-learning
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: immich
   wait: false
   interval: 1h
   retryInterval: 2m
@@ -96,9 +94,8 @@ spec:
   path: ./kubernetes/apps/default/immich/microservices
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: immich
   wait: false
   interval: 1h
   retryInterval: 2m

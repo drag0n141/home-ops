@@ -12,9 +12,8 @@ spec:
   path: ./kubernetes/apps/networking/envoy-gateway/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: envoy-gateway
   wait: false
   interval: 1h
   retryInterval: 2m
@@ -38,9 +37,8 @@ spec:
   path: ./kubernetes/apps/networking/envoy-gateway/config
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: envoy-gateway
   wait: false
   interval: 1h
   retryInterval: 2m

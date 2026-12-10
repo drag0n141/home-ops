@@ -12,9 +12,8 @@ spec:
   path: ./kubernetes/apps/system/descheduler/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: descheduler
   wait: false
   interval: 1h
   retryInterval: 2m

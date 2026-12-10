@@ -39,9 +39,8 @@ spec:
   path: ./kubernetes/apps/media/silo/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: silo
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -69,9 +68,8 @@ spec:
   path: ./kubernetes/apps/media/silo/transcode
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: silo
   interval: 1h
   retryInterval: 2m
   timeout: 5m

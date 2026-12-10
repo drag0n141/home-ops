@@ -15,9 +15,8 @@ spec:
   path: ./kubernetes/apps/ai/ollama/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: ollama
   wait: false
   interval: 1h
   retryInterval: 2m

@@ -15,9 +15,8 @@ spec:
   path: ./kubernetes/apps/system/k8tz/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: k8tz
   wait: false
   interval: 1h
   retryInterval: 2m

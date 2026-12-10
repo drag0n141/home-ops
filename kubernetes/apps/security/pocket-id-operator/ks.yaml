@@ -12,9 +12,8 @@ spec:
   path: ./kubernetes/apps/security/pocket-id-operator/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: pocket-id-operator
   wait: false
   interval: 1h
   retryInterval: 2m
@@ -46,9 +45,8 @@ spec:
   path: ./kubernetes/apps/security/pocket-id-operator/instance
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: pocket-id-operator
   wait: false
   interval: 1h
   retryInterval: 2m
@@ -76,9 +74,8 @@ spec:
   path: ./kubernetes/apps/security/pocket-id-operator/resources
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: pocket-id-operator
   wait: false
   interval: 1h
   retryInterval: 2m
