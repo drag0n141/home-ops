@@ -3,6 +3,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: networking
 resources:
+  - ./namespace.yaml
   - ./cloudflare-ddns/ks.yaml
   - ./echo-server/ks.yaml
   - ./envoy-gateway/ks.yaml
@@ -13,4 +14,3 @@ resources:
   - ./wg-easy/ks.yaml
 components:
   - ../../components/alerts
-  - ../../components/namespace

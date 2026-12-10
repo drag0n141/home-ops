@@ -3,6 +3,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: monitoring
 resources:
+  - ./namespace.yaml
   - ./alertmanager/ks.yaml
   - ./blackbox-exporter/ks.yaml
   - ./checkmk/ks.yaml
@@ -22,4 +23,3 @@ resources:
   - ./zerobyte-exporter/ks.yaml
 components:
   - ../../components/alerts
-  - ../../components/namespace
