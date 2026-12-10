@@ -3,9 +3,8 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app tofu-controller
-  namespace: &namespace flux-system
 spec:
-  targetNamespace: *namespace
+  targetNamespace: flux-system
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
@@ -23,15 +22,13 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app tofu-controller-terraform
-  namespace: &namespace flux-system
 spec:
-  targetNamespace: *namespace
+  targetNamespace: flux-system
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
   dependsOn:
     - name: tofu-controller
-      namespace: *namespace
   path: ./kubernetes/apps/flux-system/tofu-controller/terraform
   prune: true
   sourceRef:

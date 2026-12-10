@@ -3,9 +3,8 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app snapotter
-  namespace: &namespace tools
 spec:
-  targetNamespace: *namespace
+  targetNamespace: tools
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
@@ -20,7 +19,7 @@ spec:
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly
       name: snapotter-dragonfly
-      namespace: *namespace
+      namespace: tools
   healthCheckExprs:
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly

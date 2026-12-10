@@ -3,9 +3,8 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app toolhive-operator-crds
-  namespace: &namespace ai
 spec:
-  targetNamespace: *namespace
+  targetNamespace: ai
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
@@ -13,7 +12,7 @@ spec:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
       name: *app
-      namespace: *namespace
+      namespace: ai
   path: ./kubernetes/apps/ai/toolhive/crds
   prune: true
   sourceRef:
@@ -26,20 +25,18 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app toolhive-operator
-  namespace: &namespace ai
 spec:
-  targetNamespace: *namespace
+  targetNamespace: ai
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
   dependsOn:
     - name: toolhive-operator-crds
-      namespace: *namespace
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
       name: *app
-      namespace: *namespace
+      namespace: ai
   path: ./kubernetes/apps/ai/toolhive/app
   prune: true
   sourceRef:
@@ -51,9 +48,8 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app toolhive-operator-config
-  namespace: &namespace ai
 spec:
-  targetNamespace: *namespace
+  targetNamespace: ai
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
@@ -65,12 +61,11 @@ spec:
     - name: pocket-id-instance
       namespace: security
     - name: toolhive-operator-crds
-      namespace: *namespace
   healthChecks:
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly
       name: mcp-gateway-dragonfly
-      namespace: *namespace
+      namespace: ai
   healthCheckExprs:
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly

@@ -3,9 +3,8 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app snapshot-controller
-  namespace: &namespace storage
 spec:
-  targetNamespace: *namespace
+  targetNamespace: storage
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
@@ -13,7 +12,7 @@ spec:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
       name: *app
-      namespace: *namespace
+      namespace: storage
   path: ./kubernetes/apps/storage/snapshot-controller/app
   prune: true
   sourceRef:

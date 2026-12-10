@@ -2,9 +2,8 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app romm
-  namespace: &namespace games
 spec:
-  targetNamespace: *namespace
+  targetNamespace: games
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
@@ -25,7 +24,7 @@ spec:
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly
       name: romm-dragonfly
-      namespace: *namespace
+      namespace: games
   healthCheckExprs:
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly

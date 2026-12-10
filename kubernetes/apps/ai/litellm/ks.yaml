@@ -3,9 +3,8 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app litellm
-  namespace: &namespace ai
 spec:
-  targetNamespace: *namespace
+  targetNamespace: ai
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
@@ -13,14 +12,13 @@ spec:
     - name: dragonfly-operator
       namespace: database
     - name: litellm-operator
-      namespace: *namespace
     - name: onepassword-connect
       namespace: external-secrets
   healthChecks:
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly
       name: litellm-dragonfly
-      namespace: *namespace
+      namespace: ai
   healthCheckExprs:
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly

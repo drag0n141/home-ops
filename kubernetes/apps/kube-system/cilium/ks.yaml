@@ -3,9 +3,8 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app cilium
-  namespace: &namespace kube-system
 spec:
-  targetNamespace: *namespace
+  targetNamespace: kube-system
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
@@ -21,15 +20,13 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app cilium-config
-  namespace: &namespace kube-system
 spec:
-  targetNamespace: *namespace
+  targetNamespace: kube-system
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
   dependsOn:
     - name: cilium
-      namespace: *namespace
   path: ./kubernetes/apps/kube-system/cilium/config
   prune: true
   sourceRef:

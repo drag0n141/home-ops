@@ -3,9 +3,8 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app forgejo
-  namespace: &namespace default
 spec:
-  targetNamespace: *namespace
+  targetNamespace: default
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
@@ -28,7 +27,7 @@ spec:
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly
       name: forgejo-dragonfly
-      namespace: *namespace
+      namespace: default
   healthCheckExprs:
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly
@@ -51,15 +50,13 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app forgejo-runner
-  namespace: &namespace default
 spec:
-  targetNamespace: *namespace
+  targetNamespace: default
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
   dependsOn:
     - name: forgejo
-      namespace: *namespace
   path: ./kubernetes/apps/default/forgejo/runner
   prune: true
   sourceRef:

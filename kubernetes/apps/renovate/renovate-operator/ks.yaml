@@ -3,9 +3,8 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app renovate-operator
-  namespace: &namespace renovate
 spec:
-  targetNamespace: *namespace
+  targetNamespace: renovate
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
@@ -13,7 +12,7 @@ spec:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
       name: *app
-      namespace: *namespace
+      namespace: renovate
   components:
     - ../../../../components/tinyauth
   path: ./kubernetes/apps/renovate/renovate-operator/app
@@ -31,9 +30,8 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app renovate-operator-jobs
-  namespace: &namespace renovate
 spec:
-  targetNamespace: *namespace
+  targetNamespace: renovate
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
@@ -43,12 +41,11 @@ spec:
     - name: onepassword-connect
       namespace: external-secrets
     - name: renovate-operator
-      namespace: *namespace
   healthChecks:
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly
       name: renovate-dragonfly
-      namespace: *namespace
+      namespace: renovate
   healthCheckExprs:
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly
