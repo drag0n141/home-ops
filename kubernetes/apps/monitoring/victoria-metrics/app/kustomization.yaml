@@ -2,10 +2,9 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - ./alerts
   - ./externalsecret.yaml
   - ./grafanadashboard.yaml
-  - ./grafanadatasource.yaml
   - ./helmrelease.yaml
-  - ./scrapeconfigs
+  - ./prometheusrule.yaml
+  - ./scrapeconfig.yaml
   - ./securitypolicy.yaml

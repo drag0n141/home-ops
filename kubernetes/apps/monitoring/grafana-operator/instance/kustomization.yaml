@@ -4,4 +4,5 @@ kind: Kustomization
 resources:
   - ./externalsecret.yaml
   - ./grafana.yaml
+  - ./grafanadatasource.yaml
   - ./pocketidoidcclient.yaml
