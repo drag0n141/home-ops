@@ -47,7 +47,7 @@ tasks:
   secrets:
     desc: Create or update the cluster-secrets secret
     cmds:
-      - kustomize build {{.BOOTSTRAP_DIR}}/kustomize/apps/system | op inject | kubectl apply --server-side --filename -
+      - kustomize build {{.BOOTSTRAP_DIR}}/kustomize/apps/system | op inject | kubectl apply --server-side --field-manager bootstrap --force-conflicts --filename -
     env:
       VAULT: kubernetes
     preconditions:
