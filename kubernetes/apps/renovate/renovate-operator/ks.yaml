@@ -19,9 +19,8 @@ spec:
   path: ./kubernetes/apps/renovate/renovate-operator/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: renovate-operator
   wait: true
   interval: 1h
   retryInterval: 2m
@@ -61,9 +60,8 @@ spec:
   path: ./kubernetes/apps/renovate/renovate-operator/jobs
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: renovate-operator
   interval: 1h
   retryInterval: 2m
   timeout: 15m

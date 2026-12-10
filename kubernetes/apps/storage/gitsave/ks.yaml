@@ -21,9 +21,8 @@ spec:
   path: ./kubernetes/apps/storage/gitsave/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: gitsave
   wait: false
   interval: 1h
   retryInterval: 2m

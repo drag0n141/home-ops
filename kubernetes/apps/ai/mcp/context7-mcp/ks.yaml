@@ -17,9 +17,8 @@ spec:
   path: ./kubernetes/apps/ai/mcp/context7-mcp/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: mcp
   wait: false
   interval: 1h
   retryInterval: 2m

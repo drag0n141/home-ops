@@ -17,9 +17,8 @@ spec:
   path: ./kubernetes/apps/monitoring/kube-prometheus-stack/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: kube-prometheus-stack
   wait: false
   interval: 1h
   retryInterval: 2m
@@ -45,9 +44,8 @@ spec:
   path: ./kubernetes/apps/monitoring/kube-prometheus-stack/addons
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: kube-prometheus-stack
   wait: false
   interval: 1h
   retryInterval: 2m

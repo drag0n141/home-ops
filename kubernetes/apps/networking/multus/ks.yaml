@@ -20,9 +20,8 @@ spec:
   path: ./kubernetes/apps/networking/multus/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: multus
   wait: true
   interval: 1h
   retryInterval: 2m
@@ -44,9 +43,8 @@ spec:
   path: ./kubernetes/apps/networking/multus/networks
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: multus
   wait: true
   interval: 1h
   retryInterval: 2m

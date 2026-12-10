@@ -35,9 +35,8 @@ spec:
   path: ./kubernetes/apps/monitoring/patchmon/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: patchmon
   wait: false
   interval: 1h
   retryInterval: 2m

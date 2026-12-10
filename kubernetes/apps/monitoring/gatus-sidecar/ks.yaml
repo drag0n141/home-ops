@@ -17,9 +17,8 @@ spec:
   path: ./kubernetes/apps/monitoring/gatus-sidecar/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: gatus-sidecar
   wait: false
   interval: 1h
   retryInterval: 2m

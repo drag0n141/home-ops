@@ -37,9 +37,8 @@ spec:
   path: ./kubernetes/apps/ai/open-webui/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: open-webui
   interval: 1h
   retryInterval: 2m
   timeout: 5m

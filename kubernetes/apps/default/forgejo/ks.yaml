@@ -39,9 +39,8 @@ spec:
   path: ./kubernetes/apps/default/forgejo/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: forgejo
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -66,9 +65,8 @@ spec:
   path: ./kubernetes/apps/default/forgejo/runner
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: forgejo
   wait: false
   interval: 1h
   retryInterval: 2m

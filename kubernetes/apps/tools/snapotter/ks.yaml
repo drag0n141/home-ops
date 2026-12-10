@@ -32,9 +32,8 @@ spec:
   path: ./kubernetes/apps/tools/snapotter/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: snapotter
   interval: 1h
   retryInterval: 2m
   timeout: 5m

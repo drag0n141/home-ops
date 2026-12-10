@@ -37,9 +37,8 @@ spec:
   path: ./kubernetes/apps/default/paperless/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: paperless
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -72,9 +71,8 @@ spec:
   path: ./kubernetes/apps/default/paperless/ai
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: paperless
   wait: false
   interval: 1h
   retryInterval: 2m
@@ -103,9 +101,8 @@ spec:
   path: ./kubernetes/apps/default/paperless/scan
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: paperless
   wait: false
   interval: 1h
   retryInterval: 2m

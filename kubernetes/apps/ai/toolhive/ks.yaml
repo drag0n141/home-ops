@@ -17,9 +17,8 @@ spec:
   path: ./kubernetes/apps/ai/toolhive/crds
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: toolhive
   wait: true
   interval: 1h
   retryInterval: 2m
@@ -46,9 +45,8 @@ spec:
   path: ./kubernetes/apps/ai/toolhive/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: toolhive
   interval: 1h
   retryInterval: 2m
   timeout: 5m
@@ -86,9 +84,8 @@ spec:
   path: ./kubernetes/apps/ai/toolhive/config
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: toolhive
   interval: 1h
   retryInterval: 2m
   timeout: 5m

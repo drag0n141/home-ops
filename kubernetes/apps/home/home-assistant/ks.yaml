@@ -15,9 +15,8 @@ spec:
   path: ./kubernetes/apps/home/home-assistant/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: home-assistant
   wait: false
   interval: 1h
   retryInterval: 2m

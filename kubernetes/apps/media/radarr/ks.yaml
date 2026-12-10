@@ -24,9 +24,8 @@ spec:
   path: ./kubernetes/apps/media/radarr/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: radarr
   wait: false
   interval: 1h
   retryInterval: 2m
@@ -62,9 +61,8 @@ spec:
   path: ./kubernetes/apps/media/radarr/app-4k
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: radarr
   wait: false
   interval: 1h
   retryInterval: 2m

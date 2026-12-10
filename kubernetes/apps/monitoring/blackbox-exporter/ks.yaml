@@ -12,9 +12,8 @@ spec:
   path: ./kubernetes/apps/monitoring/blackbox-exporter/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: blackbox-exporter
   wait: false
   interval: 1h
   retryInterval: 2m

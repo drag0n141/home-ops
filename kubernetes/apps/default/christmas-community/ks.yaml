@@ -21,9 +21,8 @@ spec:
   path: ./kubernetes/apps/default/christmas-community/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: christmas-community
   wait: false
   interval: 1h
   retryInterval: 2m
