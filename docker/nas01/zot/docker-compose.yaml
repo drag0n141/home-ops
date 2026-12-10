@@ -75,13 +75,6 @@ configs:
                 "deleteUntagged": true,
                 "keepUntagged": {"pulledWithin": "2920h"},
                 "keepTags": [{"patterns": [".*"], "pulledWithin": "4380h"}]
-                },
-                "keepTags": [
-                  {
-                    "patterns": [".*"],
-                    "pulledWithin": "4380h"
-                  }
-                ]
               },
               {
                 "repositories": ["**"],
@@ -110,7 +103,7 @@ configs:
                     "actions": ["read", "create", "update"]
                   },
                   {
-                    "groups": ["registry-ui-users"],
+                    "groups": ["ID-Admin"],
                     "actions": ["read", "delete"]
                   }
                 ],
@@ -121,7 +114,7 @@ configs:
                 "defaultPolicy": ["read"],
                 "policies": [
                   {
-                    "groups": ["registry-ui-users"],
+                    "groups": ["ID-Admin"],
                     "actions": ["read", "delete"]
                   }
                 ]
@@ -131,7 +124,7 @@ configs:
                 "defaultPolicy": ["read"],
                 "policies": [
                   {
-                    "groups": ["registry-ui-users"],
+                    "groups": ["ID-Admin"],
                     "actions": ["read", "delete"]
                   }
                 ]
@@ -159,7 +152,7 @@ configs:
             "sessionKeysFile": "/etc/zot/sessionKeys.json"
           },
           "externalUrl": "https://registry.${DOMAIN_INT}",
-          "port": "5000"
+          "port": "5000",
           "readTimeout": "30m",
           "writeTimeout": "30m"
         },
