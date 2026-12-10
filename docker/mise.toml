@@ -28,3 +28,48 @@ scp "${usage_server}/.doco-cd/docker-compose.app.yaml" "${target}:${compose_dir}
 printf '%s\n' "$secrets" | ssh "$target" "umask 077 && cat > '${compose_dir}/.env'"
 ssh "$target" "cd '${compose_dir}' && docker compose -f docker-compose.app.yaml up -d"
 '''
+
+[tasks.matchbox]
+description = "Sync the PXE boot assets and configs to Matchbox"
+confirm = { message = "Sync Matchbox and restart the container?", default = "no" }
+run = '''
+target="root@192.168.254.2"
+matchbox_dir="/mnt/nvme/appdata/matchbox"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+
+versions="../kubernetes/apps/system/tuppr/ks.yaml"
+talos_version="$(yq -r '.spec.postBuild.substitute.TALOS_VERSION | select(.)' "$versions")"
+schematic="$(mise run //talos:schematic-id)"
+
+# Download and render everything before touching the host, so a failure changes nothing
+for asset in kernel-amd64 initramfs-amd64.xz; do
+    curl -fsSL --retry 5 -o "${tmp}/${asset}" \
+        "https://factory.talos.dev/image/${schematic}/${talos_version}/${asset}"
+done
+
+shopt -s nullglob
+declare -A configs
+for file in ../talos/controlplane/*.yaml ../talos/workers/*.yaml; do
+    node="$(basename -s .yaml "$file")"
+    configs[$node]="$(mise run //talos:render-config "$node")"
+done
+
+for kind in groups profiles; do
+    mkdir "${tmp}/${kind}"
+    for template in ../bootstrap/matchbox/"${kind}"/*.json.j2; do
+        minijinja-cli "$template" >"${tmp}/${kind}/$(basename -s .j2 "$template")"
+    done
+done
+
+ssh "$target" "mkdir -p '${matchbox_dir}'/{assets,groups,profiles}"
+scp "${tmp}/kernel-amd64" "${tmp}/initramfs-amd64.xz" "${target}:${matchbox_dir}/assets/"
+for node in "${!configs[@]}"; do
+    # Stream the machine config, it contains secrets and stays off the local disk
+    printf '%s\n' "${configs[$node]}" | ssh "$target" "cat > '${matchbox_dir}/assets/${node}.yaml'"
+done
+for kind in groups profiles; do
+    scp "${tmp}/${kind}"/*.json "${target}:${matchbox_dir}/${kind}/"
+done
+ssh "$target" "docker restart matchbox"
+'''
