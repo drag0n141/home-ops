@@ -8,7 +8,7 @@ spec:
     name: alertmanager
   eventSeverity: error
   eventSources:
-    - kind: FluxInstance
+    - kind: ArtifactGenerator
       name: "*"
     - kind: GitRepository
       name: "*"
