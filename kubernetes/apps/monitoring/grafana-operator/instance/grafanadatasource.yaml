@@ -15,7 +15,7 @@ spec:
     isDefault: true
     url: http://vmsingle-victoria-metrics.monitoring.svc.cluster.local:8428
     jsonData:
-      timeInterval: 1m
+      timeInterval: 20s
 ---
 apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDatasource
