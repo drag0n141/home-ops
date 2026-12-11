@@ -11,3 +11,7 @@ spec:
       url: oci://ghcr.io/aclerici38/charts/pocket-id-operator
       ref:
         tag: 1.0.0
+  values:
+    operator:
+      defaultLogoUrl: "https://cdn.jsdelivr.net/gh/selfhst/icons/webp/{{name}}.webp"
+      defaultDarkLogoUrl: "https://cdn.jsdelivr.net/gh/selfhst/icons/webp/{{name}}-light.webp"
