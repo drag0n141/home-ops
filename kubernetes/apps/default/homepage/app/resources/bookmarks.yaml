@@ -204,7 +204,7 @@
           description: ""
           href: https://shlink.${SECRET_DOMAIN_INTERNAL}/
     - Zipline:
-        - icon: zipline-light.png
+        - icon: https://cdn.jsdelivr.net/gh/selfhst/icons/png/zipline.png
           description: ""
           href: https://zl.${SECRET_DOMAIN_SHORT}/
     - Home-Assistant:
