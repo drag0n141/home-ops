@@ -52,7 +52,7 @@
           description: ""
           href: https://tarnkappe.info/
     - F1 TV:
-        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/f1.png
+        - icon: f1tv.png
           description: ""
           href: https://f1tv.formula1.com/
     - Proton-Mail:
@@ -64,7 +64,7 @@
           description: ""
           href: https://app.simplelogin.io/
     - Migadu:
-        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/migadu.png
+        - icon: migadu.png
           description: ""
           href: https://admin.migadu.com/
     - Google Mail:
@@ -86,7 +86,7 @@
 
 - Finanzen:
     - DKB Bank:
-        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/dkb.png
+        - icon: dkb.png
           description: ""
           href: https://dkb.de/banking/
     - Bank Norwegian:
@@ -164,7 +164,7 @@
           description: ""
           href: https://lidarr.${SECRET_DOMAIN_INTERNAL}/
     - Grimmory:
-        - icon: grimmory.png
+        - icon: https://cdn.jsdelivr.net/gh/selfhst/icons/png/grimmory.png
           description: ""
           href: https://grimmory.${SECRET_DOMAIN_INTERNAL}/
     - Anchor:
@@ -328,7 +328,7 @@
           description: ""
           href: https://www.hetzner.de/
     - Netcup:
-        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/netcup.png
+        - icon: netcup.png
           description: ""
           href: https://netcup.eu/
 
@@ -342,7 +342,7 @@
           description: ""
           href: https://www.hardwareluxx.de/community/forum.php
     - XDA-Developers:
-        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/xda.png
+        - icon: xdadevelopers.png
           description: ""
           href: https://forum.xda-developers.com/
     - Kabeluser-Forum:
@@ -422,7 +422,7 @@
           description: ""
           href: http://mediamarkt.de/
     - Kleinanzeigen:
-        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/kleinanzeigen.png
+        - icon: kleinanzeigen.png
           description: ""
           href: https://kleinanzeigen.de/
     - eBay:
@@ -434,7 +434,7 @@
           description: ""
           href: http://mmoga.de/
     - Idealo:
-        - icon: https://raw.githubusercontent.com/drag0n141/icons/master/png/idealo.png
+        - icon: idealo.png
           description: ""
           href: https://idealo.de/
     - MyDealz:
@@ -489,7 +489,7 @@
           href: https://dozzle-home.${SECRET_DOMAIN_INT}
 
 - Other Devices:
-    - Modem Telekom:
+    - Modem DSL:
         - icon: mdi-router-network
           description: ""
           href: http://192.168.107.1
