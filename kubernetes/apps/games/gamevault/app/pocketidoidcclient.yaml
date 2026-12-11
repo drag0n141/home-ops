@@ -8,10 +8,8 @@ spec:
   callbackUrls:
     - "https://gamevault.${SECRET_DOMAIN_INTERNAL}/api/auth/oauth2/login"
   allowedUserGroups:
-    - name: id-admin
-      namespace: security
-    - name: id-gamevault
-      namespace: security
+    - groupName: "ID-Admin"
+    - groupName: "ID-Gamevault"
   secret:
     keys:
       clientID: AUTH_OAUTH2_CLIENT_ID

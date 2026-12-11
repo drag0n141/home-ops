@@ -10,5 +10,4 @@ spec:
   isPublic: true
   pkceEnabled: true
   allowedUserGroups:
-    - name: id-admin
-      namespace: security
+    - groupName: "ID-Admin"

@@ -8,5 +8,4 @@ spec:
   callbackUrls:
     - "https://semaphore.${SECRET_DOMAIN_INTERNAL}/api/auth/oidc/pocketid/redirect/"
   allowedUserGroups:
-    - name: id-admin
-      namespace: security
+    - groupName: "ID-Admin"

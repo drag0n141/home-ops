@@ -8,5 +8,4 @@ spec:
   callbackUrls:
     - "https://recipes.${SECRET_DOMAIN}/accounts/oidc/pocket-id/login/callback/"
   allowedUserGroups:
-    - name: id-tandoor
-      namespace: security
+    - groupName: "ID-Tandoor"

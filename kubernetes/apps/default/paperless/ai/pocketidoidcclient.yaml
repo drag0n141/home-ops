@@ -8,8 +8,7 @@ spec:
   callbackUrls:
     - "https://paperless-ai.${SECRET_DOMAIN_INTERNAL}/api/auth/oidc/callback"
   allowedUserGroups:
-    - name: id-paperless
-      namespace: security
+    - groupName: "ID-Paperless"
   secret:
     keys:
       clientID: OIDC_CLIENT_ID

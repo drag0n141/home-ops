@@ -8,8 +8,7 @@ spec:
   callbackUrls:
     - "https://ganymede.${SECRET_DOMAIN_INTERNAL}/api/v1/auth/oauth/callback"
   allowedUserGroups:
-    - name: id-admin
-      namespace: security
+    - groupName: "ID-Admin"
   secret:
     keys:
       clientID: OAUTH_CLIENT_ID

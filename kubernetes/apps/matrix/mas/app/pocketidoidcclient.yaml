@@ -8,5 +8,4 @@ spec:
   callbackUrls:
     - "https://mas.${SECRET_DOMAIN}/upstream/callback/01KBJ70YK8D4THFTF932Z7B9ZJ"
   allowedUserGroups:
-    - name: id-users
-      namespace: security
+    - groupName: "ID-Users"
