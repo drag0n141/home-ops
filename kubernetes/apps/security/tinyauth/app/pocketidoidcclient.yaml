@@ -8,8 +8,7 @@ spec:
   callbackUrls:
     - "https://tinyauth.${SECRET_DOMAIN}/api/oauth/callback/pocketid"
   allowedUserGroups:
-    - name: id-home
-      namespace: security
+    - groupName: "ID-Home"
   secret:
     keys:
       clientID: TINYAUTH_OAUTH_PROVIDERS_POCKETID_CLIENTID

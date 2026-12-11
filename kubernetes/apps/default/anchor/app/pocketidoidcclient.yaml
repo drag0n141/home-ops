@@ -11,8 +11,7 @@ spec:
   isPublic: true
   pkceEnabled: true
   allowedUserGroups:
-    - name: id-home
-      namespace: security
+    - groupName: "ID-Home"
   secret:
     keys:
       clientID: OIDC_CLIENT_ID

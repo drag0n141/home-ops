@@ -8,5 +8,4 @@ spec:
   callbackUrls:
     - "https://filebrowser.${SECRET_DOMAIN}/api/auth/oidc/callback"
   allowedUserGroups:
-    - name: id-nextcloud
-      namespace: security
+    - groupName: "ID-Nextcloud"

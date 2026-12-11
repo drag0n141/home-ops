@@ -9,5 +9,4 @@ spec:
     - "https://nextcloud.${SECRET_DOMAIN}/apps/user_oidc/code"
   pkceEnabled: true
   allowedUserGroups:
-    - name: id-nextcloud
-      namespace: security
+    - groupName: "ID-Nextcloud"

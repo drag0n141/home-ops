@@ -8,10 +8,8 @@ spec:
   callbackUrls:
     - "https://grafana.${SECRET_DOMAIN_INTERNAL}/login/generic_oauth"
   allowedUserGroups:
-    - name: id-admin
-      namespace: security
-    - name: id-home
-      namespace: security
+    - groupName: "ID-Admin"
+    - groupName: "ID-Home"
   secret:
     keys:
       clientID: GF_AUTH_GENERIC_OAUTH_CLIENT_ID

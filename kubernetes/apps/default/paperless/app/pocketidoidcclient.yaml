@@ -8,5 +8,4 @@ spec:
   callbackUrls:
     - "https://paperless.${SECRET_DOMAIN_INTERNAL}/accounts/oidc/pocket-id/login/callback/"
   allowedUserGroups:
-    - name: id-paperless
-      namespace: security
+    - groupName: "ID-Paperless"

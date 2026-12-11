@@ -8,8 +8,7 @@ spec:
   callbackUrls:
     - "https://forgejo.${SECRET_DOMAIN_INTERNAL}/user/oauth2/PocketID/callback"
   allowedUserGroups:
-    - name: id-admin
-      namespace: security
+    - groupName: "ID-Admin"
   secret:
     keys:
       clientID: key

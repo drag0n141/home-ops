@@ -8,8 +8,7 @@ spec:
   callbackUrls:
     - "https://homepage.${SECRET_DOMAIN}/api/auth/callback/homepage-oidc"
   allowedUserGroups:
-    - name: id-admin
-      namespace: security
+    - groupName: "ID-Admin"
   secret:
     keys:
       clientID: HOMEPAGE_OIDC_CLIENT_ID

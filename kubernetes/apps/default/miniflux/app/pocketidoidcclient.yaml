@@ -8,8 +8,7 @@ spec:
   callbackUrls:
     - "https://miniflux.${SECRET_DOMAIN}/oauth2/oidc/callback"
   allowedUserGroups:
-    - name: id-rss
-      namespace: security
+    - groupName: "ID-RSS"
   secret:
     keys:
       clientID: OAUTH2_CLIENT_ID

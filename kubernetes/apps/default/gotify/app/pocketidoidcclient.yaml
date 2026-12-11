@@ -10,8 +10,7 @@ spec:
     - "gotify://oidc/callback"
   pkceEnabled: true
   allowedUserGroups:
-    - name: id-admin
-      namespace: security
+    - groupName: "ID-Admin"
   secret:
     keys:
       clientID: GOTIFY_OIDC_CLIENTID
