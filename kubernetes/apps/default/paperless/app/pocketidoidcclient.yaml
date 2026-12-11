@@ -9,3 +9,5 @@ spec:
     - "https://paperless.${SECRET_DOMAIN_INTERNAL}/accounts/oidc/pocket-id/login/callback/"
   allowedUserGroups:
     - groupName: "ID-Paperless"
+  logo:
+    nameOverride: paperless-ngx

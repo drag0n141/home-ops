@@ -9,8 +9,6 @@ spec:
     - "https://zl.${SECRET_DOMAIN_SHORT}/api/auth/oauth/oidc"
   allowedUserGroups:
     - groupName: "ID-Admin"
-  logo:
-    nameOverride: zipline-diced
   secret:
     keys:
       clientID: OAUTH_OIDC_CLIENT_ID
