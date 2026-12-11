@@ -82,6 +82,9 @@ spec:
       enabled: true
       createPrometheusRules: true
       prometheusRuleOverrides:
+        CephNodeNetworkPacketDrops:
+          # Ignore short drop spikes, only alert on sustained packet loss
+          for: 5m
         CephNodeNetworkPacketErrors:
           # Thunderbolt NICs (enx*, en05/en06 on Proxmox) are covered by ThunderboltReceiveErrors
           expr: |
