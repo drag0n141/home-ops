@@ -64,7 +64,7 @@
           description: ""
           href: https://app.simplelogin.io/
     - Migadu:
-        - icon: migadu.png
+        - icon: https://dashboardicons.com/api/icons/external/simpleicons/migadu/brand.png
           description: ""
           href: https://admin.migadu.com/
     - Google Mail:
@@ -328,7 +328,7 @@
           description: ""
           href: https://www.hetzner.de/
     - Netcup:
-        - icon: netcup.png
+        - icon: https://dashboardicons.com/api/icons/external/simpleicons/netcup/brand.png
           description: ""
           href: https://netcup.eu/
 
@@ -342,7 +342,7 @@
           description: ""
           href: https://www.hardwareluxx.de/community/forum.php
     - XDA-Developers:
-        - icon: xdadevelopers.png
+        - icon: https://dashboardicons.com/api/icons/external/simpleicons/xdadevelopers/brand.png
           description: ""
           href: https://forum.xda-developers.com/
     - Kabeluser-Forum:
