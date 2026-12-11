@@ -15,7 +15,6 @@ spec:
   image: ghcr.io/pocket-id/pocket-id:v3.0.0@sha256:1245337d448f53626d7dad60babd8971360ffc1feef7950a49664b6ba69d7002
   timezone: "Europe/Berlin"
   appUrl: "https://id.${SECRET_DOMAIN}"
-  # Keep the UI configuration locked, operator v1 no longer sets this automatically
   uiConfigDisabled: true
   databaseUrl:
     valueFrom:
