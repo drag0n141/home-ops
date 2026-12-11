@@ -8,7 +8,7 @@ GOTIFY_URL = os.environ["GOTIFY_URL"]
 GOTIFY_USER = os.environ["GOTIFY_USERNAME"]
 GOTIFY_PASS = os.environ["GOTIFY_PASSWORD"]
 
-CDN_BASE = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png"
+CDN_BASE = "https://cdn.jsdelivr.net/gh/selfhst/icons/png"
 
 ICON_MAPPING = {
     "Change-Detection":  "changedetection",
