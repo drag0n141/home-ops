@@ -161,6 +161,7 @@ configs:
                 - "1.0.0.1:53"
               propagation:
                 disableANSChecks: true
+                delayBeforeChecks: 60s
 
       serversTransport:
         insecureSkipVerify: true
