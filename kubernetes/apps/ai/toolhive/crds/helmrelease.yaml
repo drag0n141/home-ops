@@ -10,4 +10,4 @@ spec:
     spec:
       url: oci://ghcr.io/stacklok/toolhive/toolhive-operator-crds
       ref:
-        tag: 0.78.1
+        tag: 0.79.1
