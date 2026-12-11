@@ -9,6 +9,8 @@ spec:
     - "https://garage.${SECRET_DOMAIN_INTERNAL}/auth/oidc/callback"
   allowedUserGroups:
     - groupName: "ID-Admin"
+  logo:
+    nameOverride: garage
   secret:
     keys:
       clientID: GARAGE_UI_AUTH_OIDC_CLIENT_ID
