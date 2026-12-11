@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: ghcr.io/maziggy/bambuddy
-              tag: 1.3.2@sha256:16be075c5517b5ceab201d0105938c1a890f5b315bf185fdfa98d47f12f6bd03
+              tag: 1.4.0@sha256:46ca7dc339a21f1863fb35d94a6dd5bff75aa3910bae8e68ff3004069b1232aa
             env:
               TZ: Europe/Berlin
               LOG_LEVEL: INFO
