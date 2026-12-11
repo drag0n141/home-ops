@@ -10,6 +10,8 @@ spec:
   pkceEnabled: false
   allowedUserGroups:
     - groupName: "ID-Admin"
+  logo:
+    logoUrl: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/{{name}}.webp"
   secret:
     keys:
       clientID: OIDC_CLIENT_ID
