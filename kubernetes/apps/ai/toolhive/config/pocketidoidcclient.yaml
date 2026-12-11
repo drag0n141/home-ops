@@ -10,4 +10,4 @@ spec:
   allowedUserGroups:
     - groupName: "ID-Admin"
   logo:
-    autoGenerate: false
+    logoUrl: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/{{name}}.webp"

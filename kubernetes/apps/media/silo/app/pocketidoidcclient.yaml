@@ -12,3 +12,4 @@ spec:
     - groupName: "ID-Silo"
   logo:
     nameOverride: silo-server
+    logoUrl: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/{{name}}.webp"

@@ -27,3 +27,6 @@ spec:
     - "https://registry.${SECRET_DOMAIN_INT}/zot/auth/callback/oidc"
   allowedUserGroups:
     - groupName: "ID-Admin"
+  logo:
+    nameOverride: zot-registry
+    logoUrl: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/{{name}}.webp"

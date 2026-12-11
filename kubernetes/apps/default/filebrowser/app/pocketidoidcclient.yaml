@@ -9,3 +9,5 @@ spec:
     - "https://filebrowser.${SECRET_DOMAIN}/api/auth/oidc/callback"
   allowedUserGroups:
     - groupName: "ID-Nextcloud"
+  logo:
+    logoUrl: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/{{name}}.webp"
