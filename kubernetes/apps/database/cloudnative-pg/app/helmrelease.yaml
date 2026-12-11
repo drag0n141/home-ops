@@ -10,10 +10,10 @@ spec:
     spec:
       url: oci://ghcr.io/cloudnative-pg/charts/cloudnative-pg
       ref:
-        tag: 0.29.2
+        tag: 0.30.0
   values:
-    crds:
-      create: true
-    replicaCount: 2
     monitoring:
-      podMonitorEnabled: false
+      podMonitorEnabled: true
+    podDisruptionBudget:
+      enabled: true
+    replicaCount: 2
