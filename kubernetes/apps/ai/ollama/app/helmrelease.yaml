@@ -20,7 +20,7 @@ spec:
           pull-models:
             image:
               repository: docker.io/ollama/ollama
-              tag: 0.40.21
+              tag: 0.40.22
             command:
               - /bin/sh
               - -c
@@ -52,7 +52,7 @@ spec:
           app:
             image:
               repository: docker.io/ollama/ollama
-              tag: 0.40.21
+              tag: 0.40.22
             env:
               TZ: Europe/Berlin
               OLLAMA_HOST: 0.0.0.0
