@@ -12,6 +12,9 @@ spec:
           envFrom:
             - secretRef:
                 name: &secret pocket-id-secret
+  podDisruptionBudget:
+    enabled: true
+  replicas: 2
   image: ghcr.io/pocket-id/pocket-id:v3.0.0@sha256:1245337d448f53626d7dad60babd8971360ffc1feef7950a49664b6ba69d7002
   timezone: "Europe/Berlin"
   appUrl: "https://id.${SECRET_DOMAIN}"
@@ -58,7 +61,6 @@ spec:
     port: 2525
     from: "pocket-id@${SECRET_DOMAIN}"
   geoip:
-    dbPath: "/app/data/GeoLite2-City.mmdb"
     maxmindLicenseKey:
       valueFrom:
         secretKeyRef:
@@ -74,6 +76,11 @@ spec:
     enabled: true
   analyticsDisabled: true
   versionCheckDisabled: true
+  fileBackend: database
+  trustedProxies:
+    enabled: true
+    cidrs:
+      - "10.42.0.0/16"
   route:
     enabled: true
     parentRefs:
@@ -82,8 +89,7 @@ spec:
     hostnames:
       - "id.${SECRET_DOMAIN}"
   persistence:
-    enabled: true
-    existingClaim: *app
+    enabled: false
   resources:
     requests:
       cpu: 10m

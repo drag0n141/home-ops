@@ -28,8 +28,6 @@ spec:
     - name: cloudnative-pg-cluster
       namespace: database
     - name: pocket-id-operator
-  components:
-    - ../../../../components/kopiur
   path: ./kubernetes/apps/security/pocket-id-operator/instance
   prune: true
   sourceRef:
