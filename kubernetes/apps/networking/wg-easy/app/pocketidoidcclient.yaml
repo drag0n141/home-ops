@@ -11,6 +11,8 @@ spec:
   pkceEnabled: true
   allowedUserGroups:
     - groupName: "ID-Admin"
+  logo:
+    nameOverride: wireguard
   secret:
     keys:
       clientID: OAUTH_OIDC_CLIENT_ID

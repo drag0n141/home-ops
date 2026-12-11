@@ -9,3 +9,5 @@ spec:
     - "https://recipes.${SECRET_DOMAIN}/accounts/oidc/pocket-id/login/callback/"
   allowedUserGroups:
     - groupName: "ID-Tandoor"
+  logo:
+    nameOverride: tandoor-recipes
