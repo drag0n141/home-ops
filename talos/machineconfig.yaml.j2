@@ -172,6 +172,17 @@ contents: |
   rsize=1048576
   wsize=1048576
 ---
+# Power off the node when the UPS signals a forced shutdown (NUT server runs on NAS01)
+apiVersion: v1alpha1
+kind: ExtensionServiceConfig
+name: nut-client
+configFiles:
+  - content: |-
+      MONITOR USV01@192.168.254.2 1 talos {% raw %}{{ op://Kubernetes/nut/NUT_PASSWORD }}{% endraw %} secondary
+      SHUTDOWNCMD "/sbin/poweroff"
+      SHUTDOWNEXIT no
+    mountPath: /usr/local/etc/nut/upsmon.conf
+---
 apiVersion: v1alpha1
 kind: CRICustomizationConfig
 name: containerd
