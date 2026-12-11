@@ -8,8 +8,7 @@ spec:
   callbackUrls:
     - "https://outline.${SECRET_DOMAIN_INTERNAL}/auth/oidc.callback"
   allowedUserGroups:
-    - name: id-admin
-      namespace: security
+    - groupName: "ID-Admin"
   secret:
     keys:
       clientID: OIDC_CLIENT_ID

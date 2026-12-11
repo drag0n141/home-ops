@@ -9,8 +9,7 @@ spec:
     - "https://bitwarden.${SECRET_DOMAIN_INTERNAL}/identity/connect/oidc-signin"
   pkceEnabled: true
   allowedUserGroups:
-    - name: id-admin
-      namespace: security
+    - groupName: "ID-Admin"
   secret:
     keys:
       clientID: SSO_CLIENT_ID

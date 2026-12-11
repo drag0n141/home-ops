@@ -8,10 +8,8 @@ spec:
   callbackUrls:
     - "https://netbox.${SECRET_DOMAIN_INTERNAL}/oauth/complete/oidc/"
   allowedUserGroups:
-    - name: id-admin
-      namespace: security
-    - name: id-netbox
-      namespace: security
+    - groupName: "ID-Admin"
+    - groupName: "ID-Netbox"
   secret:
     keys:
       clientID: SOCIAL_AUTH_OIDC_KEY

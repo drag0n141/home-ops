@@ -10,8 +10,7 @@ spec:
     - "https://wireguard.${SECRET_DOMAIN_INTERNAL}/api/auth/oidc/link"
   pkceEnabled: true
   allowedUserGroups:
-    - name: id-admin
-      namespace: security
+    - groupName: "ID-Admin"
   secret:
     keys:
       clientID: OAUTH_OIDC_CLIENT_ID

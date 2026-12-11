@@ -8,8 +8,7 @@ spec:
   callbackUrls:
     - "https://garage.${SECRET_DOMAIN_INTERNAL}/auth/oidc/callback"
   allowedUserGroups:
-    - name: id-admin
-      namespace: security
+    - groupName: "ID-Admin"
   secret:
     keys:
       clientID: GARAGE_UI_AUTH_OIDC_CLIENT_ID

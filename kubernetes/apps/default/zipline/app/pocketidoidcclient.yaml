@@ -8,8 +8,7 @@ spec:
   callbackUrls:
     - "https://zl.${SECRET_DOMAIN_SHORT}/api/auth/oauth/oidc"
   allowedUserGroups:
-    - name: id-admin
-      namespace: security
+    - groupName: "ID-Admin"
   logo:
     nameOverride: zipline-diced
   secret:

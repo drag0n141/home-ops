@@ -13,8 +13,7 @@ spec:
   isPublic: true
   pkceEnabled: true
   allowedUserGroups:
-    - name: id-admin
-      namespace: security
+    - groupName: "ID-Admin"
   logo:
     nameOverride: sshwifty
 ---
@@ -27,5 +26,4 @@ spec:
   callbackUrls:
     - "https://registry.${SECRET_DOMAIN_INT}/zot/auth/callback/oidc"
   allowedUserGroups:
-    - name: id-admin
-      namespace: security
+    - groupName: "ID-Admin"
