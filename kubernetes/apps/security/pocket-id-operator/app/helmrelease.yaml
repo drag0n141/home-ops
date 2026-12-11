@@ -11,6 +11,3 @@ spec:
       url: oci://ghcr.io/aclerici38/charts/pocket-id-operator
       ref:
         tag: 1.0.0
-  values:
-    instance:
-      enabled: false
