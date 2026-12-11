@@ -14,4 +14,4 @@ spec:
   values:
     operator:
       defaultLogoUrl: "https://cdn.jsdelivr.net/gh/selfhst/icons/webp/{{name}}.webp"
-      defaultDarkLogoUrl: "https://cdn.jsdelivr.net/gh/selfhst/icons/webp/{{name}}-light.webp"
+      defaultDarkLogoUrl: ""
