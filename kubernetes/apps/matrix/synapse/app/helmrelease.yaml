@@ -10,7 +10,7 @@ spec:
     spec:
       url: oci://ghcr.io/home-operations/charts-mirror/matrix-synapse
       ref:
-        tag: 3.12.43
+        tag: 3.12.45
   values:
     serverName: "${SECRET_DOMAIN:=example.com}"
     publicServerName: "matrix.${SECRET_DOMAIN}"
