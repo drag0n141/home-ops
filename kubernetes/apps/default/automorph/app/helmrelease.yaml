@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: ghcr.io/holjab/automorph
-              tag: latest@sha256:40633506ceecc329502eaf45541e25ee33c8061f455ef44b1feb60fdc4143836
+              tag: latest@sha256:b878a6cc33e27e9a18523ae3ed86d641bc7ad1e3ab465cbb95b803c0a51756ee
             env:
               TZ: Europe/Berlin
               HOME: /tmp
