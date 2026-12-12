@@ -10,7 +10,7 @@ spec:
     spec:
       url: oci://ghcr.io/aclerici38/charts/pocket-id-operator
       ref:
-        tag: 1.0.0
+        tag: 1.0.1
   values:
     operator:
       defaultLogoUrl: "https://cdn.jsdelivr.net/gh/selfhst/icons/webp/{{name}}.webp"
