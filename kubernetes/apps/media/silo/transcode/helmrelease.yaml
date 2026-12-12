@@ -22,7 +22,7 @@ spec:
           app:
             image:
               repository: ghcr.io/silo-server/silo-server
-              tag: build-3447@sha256:c4a9b34f5d48fb382fa39d6ac4070a636a985c0fad0ec20fb22c4934874eb5f5
+              tag: build-3480@sha256:12bfd6e5a3f9029b7bff59bbda7cdbef8f608b4481d2d42a822de845c5d02f27
             command: ["silo"]
             env:
               TZ: Europe/Berlin
