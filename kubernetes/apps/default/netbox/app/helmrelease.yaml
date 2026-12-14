@@ -10,7 +10,7 @@ spec:
     spec:
       url: oci://ghcr.io/netbox-community/netbox-chart/netbox
       ref:
-        tag: 8.4.4
+        tag: 8.4.7
   values:
     commonLabels:
       postgres: "true"
