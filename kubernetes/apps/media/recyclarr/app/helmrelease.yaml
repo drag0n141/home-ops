@@ -8,13 +8,10 @@ spec:
   chart:
     kind: OCIRepository
     spec:
-      url: oci://ghcr.io/recyclarr/charts-dev/recyclarr
+      url: oci://ghcr.io/recyclarr/charts/recyclarr
       ref:
-        tag: 0.0.0-master
+        tag: 9.1.0
   values:
-    image:
-      repository: ghcr.io/recyclarr/recyclarr
-      tag: 9.1.0@sha256:65ddc1e37d3c85c19ac2fc0aacffe02595c805264014754060c418c1bf431691
     apiKey:
       existingSecret: recyclarr-secret
       existingSecretKey: RECYCLARR_API_KEY
