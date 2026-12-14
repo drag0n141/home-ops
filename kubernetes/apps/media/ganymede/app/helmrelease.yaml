@@ -33,7 +33,7 @@ spec:
           app:
             image:
               repository: ghcr.io/zibbp/ganymede
-              tag: 5.1.0@sha256:85432c42676610a52fab2938e7319f3babdf1a81f2462055635c0c57a59a6a88
+              tag: 5.1.1@sha256:325cbb1f72d257c3e5690283d5068743f91350603893aebb174abba6e8835a3e
             env:
               TZ: Europe/Berlin
               # CDN_URL: https://ganymede-cdn.${SECRET_DOMAIN_INTERNAL}
