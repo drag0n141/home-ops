@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: docker.io/checkmk/check-mk-raw
-              tag: 2.4.0p43@sha256:b8e97077ec117ab5edf0bec52f7f891032dacabb624eb83c227a199f00e299bf
+              tag: 2.4.0p44@sha256:71c34ec1ee627cf0ba41baf3895fedc564eb3ba8cdc1b4fd78a49410123cf206
             env:
               TZ: Europe/Berlin
               CMK_SITE_ID: checkmk
