@@ -41,11 +41,12 @@ provisioning:
   maxSize: 512GiB
 ---
 apiVersion: v1alpha1
-kind: UserVolumeConfig
-name: local-hostpath
+kind: RawVolumeConfig
+name: miroir
 provisioning:
   diskSelector:
     match: disk.model == "SAMSUNG MZ7LH1T9" && !system_disk
+  grow: true
   minSize: 1TB
 ---
 apiVersion: v1alpha1
