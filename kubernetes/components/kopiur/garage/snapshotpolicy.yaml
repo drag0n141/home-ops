@@ -9,8 +9,8 @@ spec:
   mover:
     cache:
       capacity: ${KOPIUR_CAPACITY:-1Gi}
-      mode: Ephemeral
-      storageClassName: miroir-local
+      mode: Persistent
+      storageClassName: miroir-replicated
     securityContext:
       runAsUser: ${KOPIUR_PUID:=1000}
       runAsGroup: ${KOPIUR_PGID:=1000}

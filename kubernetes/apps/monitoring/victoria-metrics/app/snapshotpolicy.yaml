@@ -9,8 +9,8 @@ spec:
   mover:
     cache:
       capacity: 15Gi
-      mode: Ephemeral
-      storageClassName: miroir-local
+      mode: Persistent
+      storageClassName: miroir-replicated
     securityContext:
       runAsUser: 65534
       runAsGroup: 65534
@@ -40,8 +40,8 @@ spec:
   mover:
     cache:
       capacity: 15Gi
-      mode: Ephemeral
-      storageClassName: miroir-local
+      mode: Persistent
+      storageClassName: miroir-replicated
     securityContext:
       runAsUser: 65534
       runAsGroup: 65534
