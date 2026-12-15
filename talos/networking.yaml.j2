@@ -8,7 +8,8 @@ apiVersion: v1alpha1
 kind: ResolverConfig
 hostDNS:
   enabled: true
-  forwardKubeDNSToHost: false
+  forwardKubeDNSToHost: true # Requires Cilium socketLB features
+  logLevel: info
   resolveMemberNames: true
 nameservers:
   - address: 192.168.254.1

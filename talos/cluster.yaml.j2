@@ -49,6 +49,14 @@ provisioning:
   minSize: 1TB
 ---
 apiVersion: v1alpha1
+kind: FilesystemTrimConfig
+interval: 168h0m0s
+---
+apiVersion: v1alpha1
+kind: FilesystemScrubConfig
+interval: 168h0m0s
+---
+apiVersion: v1alpha1
 kind: TimeSyncConfig
 ntp:
   servers:
@@ -57,13 +65,7 @@ ntp:
 apiVersion: v1alpha1
 kind: WatchdogTimerConfig
 device: /dev/watchdog0
-timeout: 10m
----
-apiVersion: v1alpha1
-kind: OOMConfig
-triggerExpression: "false"
-cgroupRankingExpression: "0.0"
-sampleInterval: 5s
+timeout: 5m
 ---
 apiVersion: v1alpha1
 kind: KernelModuleConfig
@@ -99,6 +101,15 @@ params:
 ---
 apiVersion: v1alpha1
 kind: EtcFileConfig
+name: nfs.conf
+mode: 0o644
+contents: |
+  [nfsrahead]
+  nfs4=16384
+  default=128
+---
+apiVersion: v1alpha1
+kind: EtcFileConfig
 name: nfsmount.conf
 mode: 0o644
 contents: |
@@ -107,6 +118,7 @@ contents: |
   hard=True
   nconnect=16
   noatime=True
+  noresvport=True
   rsize=1048576
   wsize=1048576
 ---
@@ -158,9 +170,14 @@ nodeIP:
 apiVersion: v1alpha1
 kind: KubeletConfig
 config:
-  imageMaximumGCAge: 60m
+  crashLoopBackOff:
+    maxContainerRestartPeriod: 60s
+  imageMaximumGCAge: 168h
+  maxParallelImagePulls: 3
   maxPods: 250
   serializeImagePulls: false
+  shutdownGracePeriod: 90s
+  shutdownGracePeriodCriticalPods: 60s
 defaultRuntimeSeccompProfileEnabled: true
 image: ghcr.io/siderolabs/kubelet:v1.37.4
 ---
@@ -175,3 +192,4 @@ serviceSubnets:
 apiVersion: v1alpha1
 kind: KubePrismConfig
 port: 7445
+readinessCheck: true
