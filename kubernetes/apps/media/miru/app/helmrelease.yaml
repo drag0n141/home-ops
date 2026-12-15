@@ -5,12 +5,25 @@ metadata:
   name: miru
 spec:
   interval: 1h
+  # Schema migration 64 runs on startup and takes longer than the default 5m
+  # Helm wait timeout. Without this, Helm rolls back and kills the pod mid-migration.
+  timeout: 30m
   chart:
     kind: OCIRepository
     spec:
       url: oci://ghcr.io/hononeko/charts/miru
       ref:
         tag: 2.6.0
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: miru
+            patch: |
+              - op: add
+                path: /spec/progressDeadlineSeconds
+                value: 1800
   values:
     workload:
       annotations:
