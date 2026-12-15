@@ -32,9 +32,3 @@ spec:
     kind: ExternalArtifact
     name: tuppr
   interval: 1h
-  postBuild:
-    substitute:
-      # renovate: datasource=custom.talos-factory depName=siderolabs/talos
-      TALOS_VERSION: v1.14.8
-      # renovate: datasource=docker depName=ghcr.io/siderolabs/kubelet
-      KUBERNETES_VERSION: v1.37.4
