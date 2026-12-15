@@ -95,11 +95,6 @@ params:
   vm.nr_hugepages: 2048                    # PostgreSQL
 ---
 apiVersion: v1alpha1
-kind: SysfsConfig
-params:
-  devices.system.cpu.intel_pstate.hwp_dynamic_boost: 1
----
-apiVersion: v1alpha1
 kind: EtcFileConfig
 name: nfs.conf
 mode: 0o644
