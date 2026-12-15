@@ -2,7 +2,7 @@
 log:
   streams: error
 api:
-  listen: :80
+  listen: :1984
   origin: "*"
 rtsp:
   listen: :554
