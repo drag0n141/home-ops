@@ -114,13 +114,9 @@ talosctl -n "$usage_node" upgrade -i "$image" -m powercycle --timeout=10m "${arg
 description = "Validate every node's config with a generated secrets bundle"
 run = '''
 secrets="$(talosctl gen secrets -o -)"
-# Placeholders for the 1Password references, validation has no 1Password access
+# Validation parses the registry mirror URLs, so this 1Password reference needs a placeholder
 cluster="$(minijinja-cli cluster.yaml.j2 - -D schematic=validate <<<"$secrets" |
-    sed -e 's#[{][{] op://Kubernetes/domains/DOMAIN_INT [}][}]#example.internal#g' \
-        -e 's#[{][{] op://Kubernetes/nut/NUT_PASSWORD [}][}]#validate#g')"
-if grep -q "op://" <<<"$cluster"; then
-    mise run //:log fatal "Unmapped 1Password reference"
-fi
+    sed -e 's#[{][{] op://Kubernetes/domains/DOMAIN_INT [}][}]#example.internal#g')"
 networking="$(minijinja-cli networking.yaml.j2)"
 for node in nodes/*/*.yaml.j2; do
     role_patch="$(minijinja-cli "$(basename "$(dirname "$node")").yaml.j2" - <<<"$secrets")"
@@ -139,6 +135,7 @@ schematic="$(minijinja-cli schematic.yaml.j2)"
 printf '%s\n' "$schematic" | curl -fsSX POST --data-binary @- "https://factory.talos.dev/schematics" | jq -er '.id'
 '''
 
+# The secrets bundle is the output of talosctl gen secrets, stored as a 1Password document
 [tasks.secrets]
 hide = true
-run = 'op document get talos --vault Kubernetes'
+run = 'op document get talos-secrets --vault Kubernetes'
