@@ -24,7 +24,7 @@ mise run //:log info "Downloaded Talos" version "$usage_version" schematic "$sch
 '''
 
 [tasks.gen-talosconfig]
-description = "Write a talosconfig from the Talos secrets in 1Password"
+description = "Write a talosconfig from the Talos secrets bundle"
 run = '''
 secrets="$(mise run //talos:secrets)"
 talosctl gen config main https://192.168.254.250:6443 --with-secrets /dev/stdin \
@@ -139,32 +139,7 @@ schematic="$(minijinja-cli schematic.yaml.j2)"
 printf '%s\n' "$schematic" | curl -fsSX POST --data-binary @- "https://factory.talos.dev/schematics" | jq -er '.id'
 '''
 
+# The secrets bundle is the output of talosctl gen secrets, stored as a 1Password document
 [tasks.secrets]
 hide = true
-run = '''
-op inject <<'EOF'
-cluster:
-  id: op://Kubernetes/talos/CLUSTER_ID
-  secret: op://Kubernetes/talos/CLUSTER_SECRET
-secrets:
-  bootstraptoken: op://Kubernetes/talos/CLUSTER_TOKEN
-  secretboxencryptionsecret: op://Kubernetes/talos/CLUSTER_SECRETBOXENCRYPTIONSECRET
-trustdinfo:
-  token: op://Kubernetes/talos/MACHINE_TOKEN
-certs:
-  etcd:
-    crt: op://Kubernetes/talos/CLUSTER_ETCD_CA_CRT
-    key: op://Kubernetes/talos/CLUSTER_ETCD_CA_KEY
-  k8s:
-    crt: op://Kubernetes/talos/CLUSTER_CA_CRT
-    key: op://Kubernetes/talos/CLUSTER_CA_KEY
-  k8saggregator:
-    crt: op://Kubernetes/talos/CLUSTER_AGGREGATORCA_CRT
-    key: op://Kubernetes/talos/CLUSTER_AGGREGATORCA_KEY
-  k8sserviceaccount:
-    key: op://Kubernetes/talos/CLUSTER_SERVICEACCOUNT_KEY
-  os:
-    crt: op://Kubernetes/talos/MACHINE_CA_CRT
-    key: op://Kubernetes/talos/MACHINE_CA_KEY
-EOF
-'''
+run = 'op document get talos-secrets --vault Kubernetes'
