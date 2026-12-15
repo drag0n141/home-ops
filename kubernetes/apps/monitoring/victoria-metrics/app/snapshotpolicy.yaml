@@ -10,7 +10,7 @@ spec:
     cache:
       capacity: 15Gi
       mode: Ephemeral
-      storageClassName: openebs-hostpath
+      storageClassName: miroir-local
     securityContext:
       runAsUser: 65534
       runAsGroup: 65534
@@ -41,7 +41,7 @@ spec:
     cache:
       capacity: 15Gi
       mode: Ephemeral
-      storageClassName: openebs-hostpath
+      storageClassName: miroir-local
     securityContext:
       runAsUser: 65534
       runAsGroup: 65534
