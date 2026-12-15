@@ -1,0 +1,13 @@
+---
+customization:
+  extraKernelArgs:
+    - intel_iommu=on                      # PCI Passthrough
+    - iommu=pt                            # PCI Passthrough
+    - thunderbolt.host_reset=0            # Thunderbolt NICs
+  systemExtensions:
+    officialExtensions:
+      - siderolabs/i915
+      - siderolabs/intel-ucode
+      - siderolabs/mei
+      - siderolabs/nut-client
+      - siderolabs/thunderbolt

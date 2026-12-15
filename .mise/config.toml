@@ -15,7 +15,7 @@ postinstall = "lefthook install"
 # Shell completion runs this outside the task environment, from the caller's directory.
 [task_templates.node]
 usage = '''
-complete "node" run="basename -s .yaml \"$(git rev-parse --show-toplevel)\"/talos/controlplane/*.yaml"
+complete "node" run="basename -s .yaml.j2 \"$(git rev-parse --show-toplevel)\"/talos/nodes/*/*.yaml.j2"
 '''
 
 [tasks.log]
