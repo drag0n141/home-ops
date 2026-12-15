@@ -26,7 +26,7 @@ clusterSecret: {{ cluster.secret }}
 apiVersion: v1alpha1
 kind: UnattendedInstallConfig
 installer:
-  image: factory.talos.dev/metal-installer/{{ schematic }}:{{ talos_version }}
+  image: factory.talos.dev/metal-installer/{{ schematic }}:v1.15.0-rc.0
 provisioning:
   diskSelector:
     match: disk.model == "TS512GMTS430S"
@@ -162,7 +162,7 @@ config:
   maxPods: 250
   serializeImagePulls: false
 defaultRuntimeSeccompProfileEnabled: true
-image: ghcr.io/siderolabs/kubelet:{{ kubernetes_version }}
+image: ghcr.io/siderolabs/kubelet:v1.37.4
 ---
 apiVersion: v1alpha1
 kind: KubeNetworkConfig
