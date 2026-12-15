@@ -3,9 +3,8 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: &app go2rtc
-  namespace: &namespace home
 spec:
-  targetNamespace: *namespace
+  targetNamespace: home
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
@@ -14,13 +13,9 @@ spec:
   path: ./kubernetes/apps/home/go2rtc/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
-  wait: false
+    kind: ExternalArtifact
+    name: go2rtc
   interval: 1h
-  retryInterval: 2m
-  timeout: 5m
   postBuild:
     substitute:
       APP: *app

@@ -5,9 +5,12 @@ metadata:
   name: go2rtc
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: app-template
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.4.0
   values:
     controllers:
       go2rtc:
@@ -17,7 +20,7 @@ spec:
           app:
             image:
               repository: ghcr.io/alexxit/go2rtc
-              tag: 1.9.14@sha256:675c318b23c06fd862a61d262240c9a63436b4050d177ffc68a32710d9e05bae
+              tag: 1.10.0@sha256:1908d097d1747e52abc5d17b337869d8bc7c3929938b7d26606550b23287752f
             probes:
               liveness: &probes
                 enabled: true
@@ -56,7 +59,7 @@ spec:
         type: LoadBalancer
         annotations:
           external-dns.kubernetes.io/hostname: "go2rtc-streams.${SECRET_DOMAIN_INTERNAL}"
-          lbipam.cilium.io/ips: 192.168.222.91
+          lbipam.cilium.io/ips: 192.168.222.111
         ports:
           rtsp:
             port: 554

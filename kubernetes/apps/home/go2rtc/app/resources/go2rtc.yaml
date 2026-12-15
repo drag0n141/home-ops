@@ -1,6 +1,6 @@
 ---
 log:
-  streams: error # Prevent log spam from UniFi Protect
+  streams: error
 api:
   listen: :80
   origin: "*"
@@ -9,7 +9,7 @@ rtsp:
 webrtc:
   listen: :8555
   candidates:
-    - 192.168.222.91:8555
+    - 192.168.222.111:8555
     - stun:8555
   ice_servers:
     - urls:
@@ -17,6 +17,8 @@ webrtc:
 streams:
   bedroom_hq:
     - rtspx://192.168.1.1:7441/vMpsO93lM41iH2qN
+  bedroom_lq:
+    - rtspx://192.168.1.1:7441/9mFG5asAIa3jh7BE
   door_hq:
     - rtspx://192.168.1.1:7441/Zr32xZCa0Y01m6ZW
   door_lq:
@@ -29,7 +31,13 @@ streams:
     - rtspx://192.168.1.1:7441/eZ9I0xQeGhPw7kpm
   kids_hq:
     - rtspx://192.168.1.1:7441/CAWz7CN9pbXivviu
+  kids_lq:
+    - rtspx://192.168.1.1:7441/EUCNhwPiGDTEaNp6
   yard_hq:
     - rtspx://192.168.1.1:7441/GQaihGTnFde5Byyi
   yard_lq:
     - rtspx://192.168.1.1:7441/ZxgpdiYy9KHV0qqv
+  garage_hq:
+    - rtspx://192.168.1.1:7441/qBZxrDrvfIVmj9yR
+  garage_lq:
+    - rtspx://192.168.1.1:7441/7Pow9iOZQiGupvwS
