@@ -14,9 +14,13 @@ printf '%s\n' "$config" | talosctl -n "$usage_node" apply-config -f /dev/stdin "
 
 [tasks.download-image]
 description = "Download Talos machine image"
-usage = 'arg "<version>" help="Talos version"'
+extends = "node"
+usage = '''
+arg "<version>" help="Talos version"
+arg "[node]" help="Node whose schematic to use, instead of the shared schematic"
+'''
 run = '''
-schematic="$(mise run //talos:schematic-id)"
+schematic="$(mise run //talos:schematic-id "${usage_node:-}")"
 curl -fL --remove-on-error --retry 5 --retry-delay 5 --retry-all-errors --progress-bar \
     -o "talos-${usage_version}-${schematic:0:8}.iso" \
     "https://factory.talos.dev/image/${schematic}/${usage_version}/metal-amd64.iso"
@@ -49,7 +53,7 @@ role="controlplane"
 if [[ -f "nodes/workers/${usage_node}.yaml.j2" ]]; then
     role="workers"
 fi
-schematic="$(mise run //talos:schematic-id)"
+schematic="$(mise run //talos:schematic-id "$usage_node")"
 secrets="$(mise run //talos:secrets)"
 cluster="$(mise run //:template cluster.yaml.j2 - -D "schematic=${schematic}" <<<"$secrets")"
 networking="$(mise run //:template networking.yaml.j2)"
@@ -127,11 +131,15 @@ for node in nodes/*/*.yaml.j2; do
 done
 '''
 
+# Uses schematics/<node>.yaml.j2 when it exists, otherwise the shared schematic.yaml.j2
 [tasks.schematic-id]
 description = "Generate a Talos schematic"
 hide = true
+usage = 'arg "[node]"'
 run = '''
-schematic="$(minijinja-cli schematic.yaml.j2)"
+file="schematics/${usage_node:-}.yaml.j2"
+[[ -f "$file" ]] || file="schematic.yaml.j2"
+schematic="$(minijinja-cli "$file")"
 printf '%s\n' "$schematic" | curl -fsSX POST --data-binary @- "https://factory.talos.dev/schematics" | jq -er '.id'
 '''
 
