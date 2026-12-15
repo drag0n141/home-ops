@@ -16,7 +16,7 @@ webrtc:
        - stun:stun.cloudflare.com:3478
 streams:
   bedroom_hq:
-    - rtspx://192.168.1.1:7441/vMpsO93lM41iH2qN
+    - rtspx://192.168.1.1:7441/5dsAECSYs9aMB01q
   bedroom_lq:
     - rtspx://192.168.1.1:7441/9mFG5asAIa3jh7BE
   door_hq:
