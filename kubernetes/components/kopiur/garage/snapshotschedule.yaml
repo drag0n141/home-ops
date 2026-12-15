@@ -7,4 +7,5 @@ spec:
   policyRef:
     name: ${APP}
   schedule:
-    cron: H * * * *
+    # Every 3 hours, minute is hash-staggered per app
+    cron: H */3 * * *
