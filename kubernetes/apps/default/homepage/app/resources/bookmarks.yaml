@@ -281,10 +281,10 @@
         - icon: twitch.png
           description: ""
           href: https://ganymede.${SECRET_DOMAIN_INTERNAL}/
-    - ErsatzTV:
-        - icon: ersatztv.png
+    - Dispatcharr:
+        - icon: dispatcharr.png
           description: ""
-          href: https://ersatztv.${SECRET_DOMAIN_INTERNAL}/
+          href: https://dispatcharr.${SECRET_DOMAIN_INTERNAL}/
     - Paperless-NGX:
         - icon: paperless-ngx.png
           description: ""
@@ -293,10 +293,6 @@
         - icon: paperless-ngx.png
           description: ""
           href: https://paperless-ai.${SECRET_DOMAIN_INTERNAL}
-    - Frigate:
-        - icon: frigate.png
-          description: ""
-          href: https://frigate.${SECRET_DOMAIN_INTERNAL}
     - Go2RTC:
         - icon: go2rtc.png
           description: ""
