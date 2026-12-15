@@ -67,7 +67,7 @@ spec:
       hostnames:
         - miru.${SECRET_DOMAIN_INTERNAL}
     startupProbe:
-      periodSeconds: 10
+      periodSeconds: 60
       failureThreshold: 60
     metrics:
       enabled: true
