@@ -50,17 +50,13 @@ spec:
         runAsGroup: 1000
     service:
       app:
-        forceRename: "{{ .Release.Name }}"
-        primary: true
-        ports:
-          http:
-            port: *port
-      streams:
         type: LoadBalancer
         annotations:
           external-dns.kubernetes.io/hostname: "go2rtc-streams.${SECRET_DOMAIN_INTERNAL}"
           lbipam.cilium.io/ips: 192.168.222.111
         ports:
+          http:
+            port: *port
           rtsp:
             port: 554
           webrtc-tcp:
