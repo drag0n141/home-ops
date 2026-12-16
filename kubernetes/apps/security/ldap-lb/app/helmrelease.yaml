@@ -22,7 +22,7 @@ spec:
           app:
             image:
               repository: public.ecr.aws/docker/library/haproxy
-              tag: 3.5.0-alpine@sha256:45bbee22246376af242011d3ff4c9167151edc78fdb7b620beabcb8e150fd0f1
+              tag: 3.5.0-alpine@sha256:e2f143f24f03c0139b94fb8a5bc833e8921c895baec9eb598b643924d51c2e68
             env:
               TZ: Europe/Berlin
             securityContext:
