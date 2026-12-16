@@ -11,4 +11,5 @@ resources:
   - searxng-mcp/ks.yaml
   - sidero-mcp/ks.yaml
   - unifi-mcp/ks.yaml
+  - unifi-protect-mcp/ks.yaml
   - victoria-logs-mcp/ks.yaml
