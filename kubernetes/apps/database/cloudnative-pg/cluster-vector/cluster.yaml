@@ -44,6 +44,8 @@ spec:
   bootstrap:
     recovery:
       source: source
+      recoveryTarget:
+        backupID: 20261217T230000
   externalClusters:
     - name: source
       plugin:
