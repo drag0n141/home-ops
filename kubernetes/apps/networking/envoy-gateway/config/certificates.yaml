@@ -14,11 +14,8 @@ spec:
     name: letsencrypt-production
   privateKey:
     algorithm: ECDSA
-    size: 384
     rotationPolicy: Always
   secretName: "${SECRET_DOMAIN/./-}-production-tls"
-  usages:
-    - digital signature
 ---
 apiVersion: cert-manager.io/v1
 kind: Certificate
@@ -34,11 +31,8 @@ spec:
     name: letsencrypt-production
   privateKey:
     algorithm: ECDSA
-    size: 384
     rotationPolicy: Always
   secretName: "${SECRET_DOMAIN_SHORT/./-}-production-tls"
-  usages:
-    - digital signature
 ---
 apiVersion: cert-manager.io/v1
 kind: Certificate
@@ -54,8 +48,5 @@ spec:
     name: letsencrypt-production
   privateKey:
     algorithm: ECDSA
-    size: 384
     rotationPolicy: Always
   secretName: "${SECRET_DOMAIN_PBFA/./-}-production-tls"
-  usages:
-    - digital signature
