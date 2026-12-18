@@ -10,7 +10,7 @@ spec:
     spec:
       url: oci://ghcr.io/nextcloud/helm/nextcloud
       ref:
-        tag: 9.4.6
+        tag: 9.4.7
   values:
     deploymentLabels:
       nfsMount: "true"
