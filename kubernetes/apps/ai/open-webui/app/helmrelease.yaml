@@ -32,7 +32,7 @@ spec:
           app:
             image:
               repository: ghcr.io/open-webui/open-webui
-              tag: v0.14.2@sha256:61c582c36a63cc69b43787a596a026882df69a110bb3d0a51ce34a707f62ab2e
+              tag: v0.14.3@sha256:2d24491fbd95f0a331d7e24ea1a12d9e88f50eaa0bc6fbe1f02d35d599367b7d
             env:
               TZ: Europe/Berlin
               # App
