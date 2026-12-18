@@ -45,22 +45,6 @@ spec:
       plugin:
         name: barman-cloud.cloudnative-pg.io
         parameters: *parameters
-#    - name: &oldCluster postgres17
-#      connectionParameters:
-#        host: postgres17-rw.database.svc.cluster.local
-#        user: postgres
-#        dbname: postgres
-#        sslmode: require
-#      password:
-#        name: cloudnative-pg-secret
-#        key: password
-#  bootstrap:
-#    recovery:
-#      source: source
-#    initdb:
-#      import:
-#        type: monolith
-#        databases: ["*"]
-#        roles: ["*"]
-#        source:
-#          externalCluster: *oldCluster
+  bootstrap:
+    recovery:
+      source: source

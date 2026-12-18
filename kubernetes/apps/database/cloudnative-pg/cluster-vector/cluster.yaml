@@ -41,9 +41,9 @@ spec:
       parameters: &parameters
         barmanObjectName: garage-vector
         serverName: postgres-vector
-#  bootstrap:
-#    recovery:
-#      source: source
+  bootstrap:
+    recovery:
+      source: source
   externalClusters:
     - name: source
       plugin:
