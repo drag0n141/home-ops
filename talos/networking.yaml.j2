@@ -6,15 +6,15 @@ link: bond0
 ---
 apiVersion: v1alpha1
 kind: ResolverConfig
+hostDNS:
+  enabled: true
+  forwardKubeDNSToHost: true # Requires Cilium socketLB features
+  logLevel: info
+  resolveMemberNames: true
 nameservers:
-    - address: 192.168.254.1
+  - address: 192.168.254.1
 searchDomains:
-    disableDefault: true
----
-apiVersion: v1alpha1
-kind: DiscoveryServiceConfig
-name: default
-endpoint: https://discovery.talos.dev/
+  disableDefault: true
 ---
 apiVersion: v1alpha1
 kind: VLANConfig

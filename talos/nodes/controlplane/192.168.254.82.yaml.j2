@@ -24,13 +24,13 @@ apiVersion: v1alpha1
 kind: LinkAliasConfig
 name: net0
 selector:
-    match: link.driver == "igc" && mac(link.permanent_addr).startsWith("48:21:0b:59:")
+  match: link.driver == "igc" && mac(link.permanent_addr).startsWith("48:21:0b:59:")
 ---
 apiVersion: v1alpha1
 kind: LinkAliasConfig
 name: m02-m01
 selector:
-    match: link.driver == "thunderbolt-net" && link.bus_path == "1-1.0"
+  match: link.driver == "thunderbolt-net" && link.bus_path == "1-1.0"
 ---
 apiVersion: v1alpha1
 kind: LinkConfig
@@ -47,7 +47,7 @@ apiVersion: v1alpha1
 kind: LinkAliasConfig
 name: m02-m03
 selector:
-    match: link.driver == "thunderbolt-net" && link.bus_path == "0-1.0"
+  match: link.driver == "thunderbolt-net" && link.bus_path == "0-1.0"
 ---
 apiVersion: v1alpha1
 kind: LinkConfig

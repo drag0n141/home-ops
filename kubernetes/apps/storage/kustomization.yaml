@@ -7,7 +7,7 @@ resources:
   - ./garage/ks.yaml
   - ./gitsave/ks.yaml
   - ./kopiur/ks.yaml
-  - ./openebs/ks.yaml
+  - ./miroir/ks.yaml
   - ./snapshot-controller/ks.yaml
 components:
   - ../../components/alerts

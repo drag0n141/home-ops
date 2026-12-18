@@ -38,21 +38,27 @@ matchbox_dir="/mnt/nvme/appdata/matchbox"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
-versions="../kubernetes/apps/system/tuppr/ks.yaml"
-talos_version="$(yq -r '.spec.postBuild.substitute.TALOS_VERSION | select(.)' "$versions")"
 schematic="$(mise run //talos:schematic-id)"
 
-# Download and render everything before touching the host, so a failure changes nothing
+# Render every node config first, so a failure changes nothing on the host
+shopt -s nullglob
+declare -A configs
+talos_version=""
+for file in ../talos/nodes/*/*.yaml.j2; do
+    node="$(basename -s .yaml.j2 "$file")"
+    configs[$node]="$(mise run //talos:render-config "$node")"
+    # Boot assets must match the config they boot with, so the version comes from the rendered installer image
+    image="$(yq -r -e 'select(.kind == "UnattendedInstallConfig") | .installer.image' <<<"${configs[$node]}")"
+    if [[ -n "$talos_version" && "${image##*:}" != "$talos_version" ]]; then
+        mise run //:log fatal "Nodes disagree on the Talos version" node "$node" version "${image##*:}"
+    fi
+    talos_version="${image##*:}"
+done
+
+# Download everything before touching the host as well
 for asset in kernel-amd64 initramfs-amd64.xz; do
     curl -fsSL --retry 5 -o "${tmp}/${asset}" \
         "https://factory.talos.dev/image/${schematic}/${talos_version}/${asset}"
-done
-
-shopt -s nullglob
-declare -A configs
-for file in ../talos/controlplane/*.yaml ../talos/workers/*.yaml; do
-    node="$(basename -s .yaml "$file")"
-    configs[$node]="$(mise run //talos:render-config "$node")"
 done
 
 for kind in groups profiles; do

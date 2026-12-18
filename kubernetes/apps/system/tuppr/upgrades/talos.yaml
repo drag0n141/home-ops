@@ -5,7 +5,8 @@ metadata:
   name: talos
 spec:
   talos:
-    version: ${TALOS_VERSION}
+    # renovate: datasource=custom.talos-factory depName=siderolabs/talos
+    version: v1.15.0-rc.0
   policy:
     rebootMode: powercycle
   healthChecks:
@@ -26,6 +27,10 @@ spec:
       expr: |-
         has(status.readyInstances) && status.readyInstances == object.spec.instances &&
         has(status.conditions) && status.conditions.exists(e, e.type == 'Ready' && e.status == 'True')
+    - apiVersion: miroir.home-operations.com/v1alpha1
+      kind: MiroirVolume
+      expr: |-
+        status.phase == 'Ready'
   silences:
     - matchers:
         - name: alertname

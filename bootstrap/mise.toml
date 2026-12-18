@@ -10,6 +10,18 @@ run = [
   { task = ":kubeconfig" },
 ]
 
+[tasks.gen-secrets]
+description = "Write a new Talos secrets bundle to 1Password"
+confirm = { message = "Write a new Talos secrets bundle to 1Password? An existing one no longer matches the running cluster afterwards.", default = "no" }
+run = '''
+secrets="$(talosctl gen secrets -o -)"
+if op document get talos-secrets --vault Kubernetes &>/dev/null; then
+    op document edit talos-secrets - --vault Kubernetes <<<"$secrets"
+else
+    op document create - --vault Kubernetes --title talos-secrets --file-name talos-secrets.yaml <<<"$secrets"
+fi
+'''
+
 [tasks.secrets]
 description = "Create or update the cluster-secrets secret"
 run = 'kustomize build kustomize/apps/system | mise run //:template - | kubectl apply --server-side --field-manager bootstrap --force-conflicts -f -'
