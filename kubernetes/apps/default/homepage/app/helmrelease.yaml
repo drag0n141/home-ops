@@ -93,10 +93,3 @@ spec:
           - path: /app/config/custom.css
             subPath: custom.css
             readOnly: true
-      homepage-secret:
-        type: secret
-        name: homepage-files-secret
-        globalMounts:
-          - path: /app/config/bookmarks.yaml
-            subPath: bookmarks.yaml
-            readOnly: true
