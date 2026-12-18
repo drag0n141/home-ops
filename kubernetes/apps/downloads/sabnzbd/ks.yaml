@@ -20,4 +20,4 @@ spec:
   postBuild:
     substitute:
       APP: *app
-      KOPIUR_CAPACITY: 512Mi
+      KOPIUR_CAPACITY: 1Gi
