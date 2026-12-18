@@ -5,9 +5,3 @@ resources:
   - ./externalsecret.yaml
   - ./helmrelease.yaml
   - ./pocketidoidcclient.yaml
-configMapGenerator:
-  - name: ganymede-configmap
-    files:
-      - ./resources/nginx-config
-generatorOptions:
-  disableNameSuffixHash: true

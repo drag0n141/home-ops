@@ -36,7 +36,6 @@ spec:
               tag: 5.1.1@sha256:325cbb1f72d257c3e5690283d5068743f91350603893aebb174abba6e8835a3e
             env:
               TZ: Europe/Berlin
-              # CDN_URL: https://ganymede-cdn.${SECRET_DOMAIN_INTERNAL}
               PUID: 1000
               PGID: 1000
               DEBUG: false
@@ -80,36 +79,11 @@ spec:
                 cpu: 100m
               limits:
                 memory: 8Gi
-          nginx:
-            image:
-              repository: ghcr.io/nginxinc/nginx-unprivileged
-              tag: 1.27.4-alpine@sha256:e234d4f7e346c098f7b22245690372382aded5be988611eb2c53ae62231eece7
-            env:
-              TZ: Europe/Berlin
-            securityContext:
-              allowPrivilegeEscalation: false
-              readOnlyRootFilesystem: true
-              capabilities: { drop: ["ALL"] }
-            resources:
-              requests:
-                cpu: 10m
-                memory: 50Mi
-              limits:
-                memory: 1024Mi
     service:
       app:
-        forceRename: "{{ .Release.Name }}"
         ports:
           http:
             port: *port
-      nginx:
-        type: LoadBalancer
-        annotations:
-          external-dns.kubernetes.io/hostname: "ganymede-cdn.${SECRET_DOMAIN_INTERNAL}"
-          lbipam.cilium.io/ips: 192.168.222.87
-        ports:
-          https:
-            port: 443
     serviceMonitor:
       app:
         service:
@@ -136,27 +110,6 @@ spec:
         existingClaim: "{{ .Release.Name }}"
         globalMounts:
           - path: /data/config
-      nginx-config:
-        type: configMap
-        name: "{{ .Release.Name }}-configmap"
-        advancedMounts:
-          ganymede:
-            nginx:
-              - path: /etc/nginx/nginx.conf
-                subPath: nginx-config
-                readOnly: true
-      nginx-tls:
-        type: secret
-        name: "${SECRET_DOMAIN/./-}-production-tls"
-        advancedMounts:
-          ganymede:
-            nginx:
-              - path: /etc/nginx/tls/tls.crt
-                subPath: tls.crt
-                readOnly: true
-              - path: /etc/nginx/tls/tls.key
-                subPath: tls.key
-                readOnly: true
       media:
         type: nfs
         server: nas01.${SECRET_DOMAIN_INT}
@@ -179,8 +132,5 @@ spec:
                 subPath: cache
               - path: /data/logs
                 subPath: logs
-              - path: /tmp
-                subPath: tmp
-            nginx:
               - path: /tmp
                 subPath: tmp
