@@ -37,9 +37,6 @@ spec:
   postBuild:
     substitute:
       APP: pocket-id
-      KOPIUR_CAPACITY: 1Gi
-      KOPIUR_PUID: "65534"
-      KOPIUR_PGID: "65534"
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization

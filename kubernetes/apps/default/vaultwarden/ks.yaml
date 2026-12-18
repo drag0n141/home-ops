@@ -26,4 +26,3 @@ spec:
     substitute:
       APP: *app
       HTTP_ROUTE_TARGET: vaultwarden-admin
-      KOPIUR_CAPACITY: 1Gi
