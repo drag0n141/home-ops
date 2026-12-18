@@ -33,6 +33,7 @@ spec:
                 sabnzbd.default.svc.cluster,
                 sabnzbd.default.svc.cluster.local,
                 sabnzbd.${SECRET_DOMAIN_INTERNAL}
+              SABNZBD__VERIFY_XFF_HEADER: "1"
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
