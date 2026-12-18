@@ -24,7 +24,7 @@ spec:
           app:
             image:
               repository: docker.io/library/alpine
-              tag: 3.25.0
+              tag: 3.25.1
             command: ["/bin/sh", "-c"]
             args:
               - |
