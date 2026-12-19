@@ -20,7 +20,7 @@ spec:
     image:
       registry: docker.io
       repository: library/nextcloud
-      tag: 35.0.4-apache@sha256:e39047109e78009b451d8ae45a4a37502e5d85cc80a87732ec4a2c93a8ec347b
+      tag: 35.0.4-apache@sha256:044e69b7758f478c7498e4a584e3c9e1c852f7a64d337e57613d79642cf81a50
     nextcloud:
       host: &host nextcloud.${SECRET_DOMAIN}
       extraInitContainers:
