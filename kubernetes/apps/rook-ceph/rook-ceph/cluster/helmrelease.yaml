@@ -36,7 +36,7 @@ spec:
             - kubernetes.io/hostname
       dashboard:
         enabled: true
-        port: 7080
+        port: 7000
         urlPrefix: /
         ssl: false
         prometheusEndpoint: http://vmsingle-victoria-metrics.monitoring.svc.cluster.local:8428
