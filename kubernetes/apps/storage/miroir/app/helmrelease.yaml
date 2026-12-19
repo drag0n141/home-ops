@@ -15,6 +15,7 @@ spec:
     autoEvictAfter: 1h
     drbd:
       alExtents: 6007
+      portBase: 17000
     groupSnapshots:
       enabled: true
     monitoring:
