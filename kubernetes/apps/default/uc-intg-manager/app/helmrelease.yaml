@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: ghcr.io/jackjpowell/uc-intg-manager
-              tag: v3.5.0@sha256:69c38f981c22882b940eb44ae57c30dd36c3b766ade7625e3558a13a8ff27c22
+              tag: v3.5.1@sha256:4f4120e5d2909dfe52795c8894ca46d711a41f0b00af979d6e4ca122dcd0f4a4
             env:
               TZ: Europe/Berlin
               UC_INTG_MANAGER_HTTP_PORT: &port 9999
