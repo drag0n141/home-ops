@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: ghcr.io/clusterzx/paperless-ai
-              tag: 4.11.0@sha256:f864b2e214fe2afa216fe249f6b90f8beb39536c5775be508048b9774dbfabce
+              tag: 4.12.0@sha256:7b2e0ebbcb908eeaf8565786fba6ed6490c440bdfdb5845ff5e1a527285fb9cd
             env:
               TZ: Europe/Berlin
               ACTIVATE_TAGGING: no
