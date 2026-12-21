@@ -119,3 +119,9 @@ spec:
         path: /mnt/data/photos
         globalMounts:
           - path: /usr/src/app/upload
+      cache:
+        type: emptyDir
+        medium: Memory
+        sizeLimit: 5Gi
+        globalMounts:
+          - path: /cache
