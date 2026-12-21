@@ -290,7 +290,7 @@
           description: ""
           href: https://paperless.${SECRET_DOMAIN_INTERNAL}
     - Paperless-AI:
-        - icon: paperless-ngx.png
+        - icon: paperless-ai.png
           description: ""
           href: https://paperless-ai.${SECRET_DOMAIN_INTERNAL}
     - Go2RTC:
