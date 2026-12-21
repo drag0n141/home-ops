@@ -36,6 +36,13 @@ spec:
               RESTRICT_TO_EXISTING_DOCUMENT_TYPES: yes
               SCAN_INTERVAL: "*/30 * * * *"
               TAGS: AI
+              OCR_ENABLED: yes
+              OCR_MODE: poor
+              OCR_WRITE_BACK: yes
+              OCR_ENGINE: vision
+              OCR_VISION_PROVIDER: openai
+              OCR_VISION_URL: http://litellm.ai.svc.cluster.local:4000/v1
+              OCR_VISION_MODEL: mistral/mistral-5-nano
               OIDC_ENABLED: true
               OIDC_ISSUER: https://id.${SECRET_DOMAIN}
               OIDC_ADMIN_GROUPS: ID-Admin
