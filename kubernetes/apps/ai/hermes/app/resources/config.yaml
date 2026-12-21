@@ -11,17 +11,6 @@ webapp:
   host: 0.0.0.0
   port: 9120
   public_url: ${HERMES_WEBAPP_PUBLIC_URL}
-model:
-  provider: custom:kubernetes
-  base_url: http://litellm.ai.svc.cluster.local:4000/v1
-  api_key: ${LITELLM_API_KEY}
-fallback_providers:
-  - provider: custom:kubernetes
-    model: anthropic/qwen3.6-plus
-  - provider: custom:kubernetes
-    model: anthropic/minimax-m3
-  - provider: custom:kubernetes
-    model: openai/qwen3.5-4b
 providers:
   kubernetes:
     base_url: http://litellm.ai.svc.cluster.local:4000/v1
