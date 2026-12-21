@@ -20,3 +20,5 @@ spec:
     substitute:
       APP: *app
       KOPIUR_CAPACITY: 10Gi
+      KOPIUR_PGID: "10000"
+      KOPIUR_PUID: "10000"

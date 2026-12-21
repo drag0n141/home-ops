@@ -7,7 +7,9 @@ spec:
   name: Hermes
   pkceEnabled: true
   callbackUrls:
+    - "https://hermes.${SECRET_DOMAIN_INTERNAL}/api/auth/oidc/callback"
     - "https://hermes.${SECRET_DOMAIN_INTERNAL}/auth/callback"
+    - "https://hermes-dash.${SECRET_DOMAIN_INTERNAL}/auth/callback"
   allowedUserGroups:
     - groupName: "ID-Admin"
   secret:

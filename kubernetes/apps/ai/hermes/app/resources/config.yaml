@@ -6,6 +6,11 @@ dashboard:
       issuer: ${HERMES_DASHBOARD_OIDC_ISSUER}
       scopes: openid profile email
   public_url: ${HERMES_DASHBOARD_PUBLIC_URL}
+webapp:
+  enabled: true
+  host: 0.0.0.0
+  port: 9120
+  public_url: ${HERMES_WEBAPP_PUBLIC_URL}
 model:
   provider: custom:kubernetes
   base_url: http://litellm.ai.svc.cluster.local:4000/v1
