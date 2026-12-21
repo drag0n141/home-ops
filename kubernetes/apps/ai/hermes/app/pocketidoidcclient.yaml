@@ -5,6 +5,8 @@ metadata:
   name: hermes
 spec:
   name: Hermes
+  isPublic: true
+  pkceEnabled: true
   callbackUrls:
     - "https://hermes.${SECRET_DOMAIN_INTERNAL}/auth/callback"
   allowedUserGroups:
@@ -12,4 +14,3 @@ spec:
   secret:
     keys:
       clientID: HERMES_DASHBOARD_OIDC_CLIENT_ID
-      clientSecret: HERMES_DASHBOARD_OIDC_CLIENT_SECRET
