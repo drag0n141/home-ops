@@ -48,6 +48,7 @@ spec:
               PAPERLESS_PUBLIC_URL: https://paperless.${SECRET_DOMAIN_INTERNAL}
               PASSWORD_LOGIN: false
               PROCESS_PREDEFINED_DOCUMENTS: yes
+              PROCESSING_CONCURRENCY: 2
               RAG_CHAT_LLM_ENABLED: false
               REMOVE_TRIGGER_TAGS: yes
               RESTRICT_TO_EXISTING_DOCUMENT_TYPES: yes
