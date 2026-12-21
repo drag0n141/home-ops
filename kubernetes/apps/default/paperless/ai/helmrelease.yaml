@@ -50,7 +50,8 @@ spec:
               OIDC_USERNAME_CLAIM: preferred_username
               OIDC_AUTO_CREATE: true
               OIDC_BUTTON_LABEL: Pocket ID
-              PASSWORD_LOGIN: true
+              PASSWORD_LOGIN: false
+              RAG_CHAT_LLM_ENABLED: false
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}-secret"
