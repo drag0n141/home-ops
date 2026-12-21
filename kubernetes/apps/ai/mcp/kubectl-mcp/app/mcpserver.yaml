@@ -28,7 +28,7 @@ spec:
       value: http
     - name: MCP_TOOL_SEARCH
       value: "true"
-  serviceAccount: kubectl-mcp-sa
+  serviceAccount: kubectl-mcp
   podTemplateSpec:
     spec:
       containers:
