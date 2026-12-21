@@ -10,7 +10,6 @@ spec:
       app.kubernetes.io/name: *app
   components:
     - ../../../../components/kopiur
-    - ../../../../components/tinyauth
   path: ./kubernetes/apps/ai/hermes/app
   prune: true
   sourceRef:
@@ -21,3 +20,5 @@ spec:
     substitute:
       APP: *app
       KOPIUR_CAPACITY: 10Gi
+      KOPIUR_PGID: "10000"
+      KOPIUR_PUID: "10000"

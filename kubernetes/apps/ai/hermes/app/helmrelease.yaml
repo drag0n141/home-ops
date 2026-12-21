@@ -19,86 +19,27 @@ spec:
         annotations:
           reloader.stakater.com/auto: "true"
         initContainers:
-          copy-agent-source:
+          config-migrate:
             image:
               repository: docker.io/nousresearch/hermes-agent
               tag: v1.0.8@sha256:9e2becbb852d515be0261ae813bffbfc5bd0389446e90e7518f93b4d58be90a0
             command:
               - /bin/sh
               - -c
-              - |
-                set -e
-                # hermes-agent >= v2026.7.x ships root-only playwright .deps files;
-                # tolerate those but still fail on any other copy error.
-                cp -r /opt/hermes/. /agent-src/ 2>/tmp/cp.err || true
-                if grep -v 'Permission denied' /tmp/cp.err; then exit 1; fi
-                test -e /agent-src/.venv
+              - >-
+                [ ! -f /opt/data/config.yaml ] ||
+                exec /opt/hermes/.venv/bin/python /opt/hermes/scripts/docker_config_migrate.py
+            env:
+              HOME: /opt/data
+            resources:
+              requests:
+                cpu: 10m
+              limits:
+                memory: 512Mi
             securityContext:
               allowPrivilegeEscalation: false
-              capabilities:
-                drop:
-                  - ALL
-              runAsGroup: 1000
-              runAsUser: 1000
-          init:
-            image:
-              repository: docker.io/library/alpine
-              tag: "3.25"
-            command:
-              - sh
-              - -c
-              - |
-                set -euo pipefail
-                mkdir -p /opt/data
-                cp /run/config/config.yaml /opt/data/config.yaml
-            securityContext:
-              allowPrivilegeEscalation: false
-              capabilities:
-                drop:
-                  - ALL
-              runAsGroup: 1000
-              runAsUser: 1000
-          install-tools:
-            image:
-              repository: docker.io/nousresearch/hermes-agent
-              tag: v1.0.8@sha256:9e2becbb852d515be0261ae813bffbfc5bd0389446e90e7518f93b4d58be90a0
-            command:
-              - /bin/sh
-              - -c
-              - |
-                set -e
-                mkdir -p /opt/data/.local/bin /opt/data/.local/go
-
-                rm -f /opt/data/.local/bin/hermes /opt/data/.local/bin/docker
-
-                if [ ! -f /opt/data/.local/bin/gh ]; then
-                  cd /tmp
-                  curl -fsSL https://github.com/cli/cli/releases/download/v2.61.0/gh_2.61.0_linux_amd64.tar.gz -o gh.tar.gz
-                  tar xzf gh.tar.gz
-                  cp gh_2.61.0_linux_amd64/bin/gh /opt/data/.local/bin/
-                  rm -rf gh.tar.gz gh_2.61.0_linux_amd64
-                fi
-
-                if [ ! -f /opt/data/.local/go/bin/go ]; then
-                  cd /tmp
-                  curl -fsSL https://go.dev/dl/go1.23.5.linux-amd64.tar.gz -o go.tar.gz
-                  tar xzf go.tar.gz
-                  mv go /opt/data/.local/
-                  rm -rf go.tar.gz
-                fi
-
-                if [ ! -f /opt/data/.local/homebrew/bin/brew ]; then
-                  export HOMEBREW_PREFIX=/opt/data/.local/homebrew
-                  mkdir -p $HOMEBREW_PREFIX
-                  git clone --depth 1 https://github.com/Homebrew/brew $HOMEBREW_PREFIX
-                fi
-            securityContext:
-              allowPrivilegeEscalation: false
-              capabilities:
-                drop:
-                  - ALL
-              runAsGroup: 1000
-              runAsUser: 1000
+              readOnlyRootFilesystem: true
+              capabilities: { drop: ["ALL"] }
         containers:
           app:
             image:
@@ -109,41 +50,64 @@ spec:
               TZ: Europe/Berlin
               API_SERVER_ENABLED: true
               API_SERVER_HOST: 0.0.0.0
-              API_SERVER_PORT: &port 8642
-              GOPATH: /opt/data/go
-              HERMES_GID: "1000"
+              API_SERVER_PORT: 8642
+              HERMES_DASHBOARD: true
+              HERMES_DASHBOARD_HOST: 0.0.0.0
+              HERMES_DASHBOARD_PORT: 9119
+              HERMES_DASHBOARD_PUBLIC_URL: "https://{{ .Release.Name }}-dash.${SECRET_DOMAIN_INTERNAL}"
+              HERMES_DASHBOARD_OIDC_ISSUER: "https://id.${SECRET_DOMAIN}"
               HERMES_HOME: /opt/data
-              HERMES_UID: "1000"
+              HERMES_WEBAPP_PUBLIC_URL: "https://{{ .Release.Name }}.${SECRET_DOMAIN_INTERNAL}"
               HOME: /opt/data
-              HOMEBREW_CELLAR: /opt/data/.local/homebrew/Cellar
-              HOMEBREW_PREFIX: /opt/data/.local/homebrew
-              HOMEBREW_REPOSITORY: /opt/data/.local/homebrew
-              PATH: /opt/hermes/.venv/bin:/opt/data/.local/bin:/opt/data/.local/go/bin:/opt/data/.local/homebrew/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-              PIP_BREAK_SYSTEM_PACKAGES: "1"
+              MISE_CACHE_DIR: /opt/data/.cache/mise
+              MISE_CONFIG_DIR: /opt/data/.config/mise
+              MISE_DATA_DIR: /opt/data/.local/share/mise
+              MISE_STATE_DIR: /opt/data/.local/state/mise
+              S6_YES_I_WANT_A_WORLD_WRITABLE_RUN_BECAUSE_KUBERNETES: "1"
+              PATH: /opt/hermes/.venv/bin:/opt/data/.local/bin:/opt/data/.local/share/mise/shims:/opt/mise:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
               SEARXNG_URL: http://searxng.default.svc.cluster.local:8080
-              TERM: xterm-256color
-              TERMINAL_MAX_FOREGROUND_TIMEOUT: "1800"
-              WHATSAPP_ENABLED: true
-              WHATSAPP_MODE: bot
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}-secret"
+              - secretRef:
+                  name: "{{ .Release.Name }}-oidc-credentials"
+            probes:
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  exec:
+                    command: &healthcheck
+                      - /bin/sh
+                      - -c
+                      - >-
+                        hb=$(cut -d. -f1 /opt/data/cron/ticker_heartbeat) &&
+                        [ $(( $(date +%s) - hb )) -lt 300 ]
+                  failureThreshold: 3
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  exec:
+                    command: *healthcheck
+                  failureThreshold: 3
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  exec:
+                    command: *healthcheck
+                  failureThreshold: 30
+                  periodSeconds: 10
+                  timeoutSeconds: 5
             securityContext:
               allowPrivilegeEscalation: false
-              readOnlyRootFilesystem: false
-              capabilities:
-                add:
-                  - CHOWN
-                  - DAC_OVERRIDE
-                  - FOWNER
-                  - FSETID
-                  - SETGID
-                  - SETUID
-                drop:
-                  - ALL
-              runAsGroup: 0
-              runAsNonRoot: false
-              runAsUser: 0
+              readOnlyRootFilesystem: true
+              capabilities: { drop: ["ALL"] }
             resources:
               requests:
                 cpu: 50m
@@ -152,21 +116,24 @@ spec:
                 memory: 4Gi
     defaultPodOptions:
       securityContext:
-        fsGroup: 1000
+        fsGroup: 10000
         fsGroupChangePolicy: OnRootMismatch
-        runAsGroup: 1000
-        runAsUser: 1000
+        runAsGroup: 10000
+        runAsNonRoot: true
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault
     service:
       app:
         ports:
-          http:
+          webapp:
+            port: 9120
+          dashboard:
             port: 9119
           agent:
-            port: *port
+            port: 8642
     route:
-      app:
-        annotations:
-          gatus.home-operations.com/enabled: "false"
+      webapp:
         hostnames:
           - "{{ .Release.Name }}.${SECRET_DOMAIN_INTERNAL}"
         parentRefs:
@@ -175,31 +142,41 @@ spec:
         rules:
           - backendRefs:
               - identifier: app
-                port: http
+                port: webapp
+            timeouts:
+              request: 0s
+      dashboard:
+        hostnames:
+          - "{{ .Release.Name }}-dash.${SECRET_DOMAIN_INTERNAL}"
+        parentRefs:
+          - name: envoy-internal
+            namespace: networking
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: dashboard
     persistence:
       data:
         existingClaim: "{{ .Release.Name }}"
         globalMounts:
           - path: /opt/data
-      agent-source:
-        type: emptyDir
-        advancedMounts:
-          hermes:
-            copy-agent-source:
-              - path: /agent-src
-            install-tools:
-              - path: /opt/hermes
-            app:
-              - path: /opt/hermes
       config:
         type: configMap
         name: hermes-configmap
-        defaultMode: 0o755
         advancedMounts:
           hermes:
-            init:
-              - path: /run/config/config.yaml
-                subPath: config.yaml
+            app:
+              - path: /etc/hermes
+                readOnly: true
+      mise:
+        type: image
+        image: ghcr.io/jdx/mise:2026.12.14
+        advancedMounts:
+          hermes:
+            app:
+              - path: /opt/mise
+                subPath: usr/local/bin
+                readOnly: true
       nfs:
         type: nfs
         server: nas01.${SECRET_DOMAIN_INT}

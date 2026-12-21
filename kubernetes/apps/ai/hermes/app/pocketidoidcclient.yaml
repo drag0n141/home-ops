@@ -1,0 +1,18 @@
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: hermes
+spec:
+  name: Hermes
+  pkceEnabled: true
+  callbackUrls:
+    - "https://hermes.${SECRET_DOMAIN_INTERNAL}/api/auth/oidc/callback"
+    - "https://hermes.${SECRET_DOMAIN_INTERNAL}/auth/callback"
+    - "https://hermes-dash.${SECRET_DOMAIN_INTERNAL}/auth/callback"
+  allowedUserGroups:
+    - groupName: "ID-Admin"
+  secret:
+    keys:
+      clientID: HERMES_DASHBOARD_OIDC_CLIENT_ID
+      clientSecret: HERMES_DASHBOARD_OIDC_CLIENT_SECRET
