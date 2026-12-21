@@ -19,28 +19,6 @@ spec:
         annotations:
           reloader.stakater.com/auto: "true"
         initContainers:
-          fix-permissions:
-            image:
-              repository: docker.io/nousresearch/hermes-agent
-              tag: v1.0.8@sha256:9e2becbb852d515be0261ae813bffbfc5bd0389446e90e7518f93b4d58be90a0
-            command:
-              - /bin/sh
-              - -c
-              - >-
-                [ "$(stat -c %u /opt/data)" = 10000 ] ||
-                chown -R 10000:10000 /opt/data
-            securityContext:
-              allowPrivilegeEscalation: false
-              readOnlyRootFilesystem: true
-              capabilities:
-                add:
-                  - CHOWN
-                  - DAC_OVERRIDE
-                drop:
-                  - ALL
-              runAsGroup: 0
-              runAsNonRoot: false
-              runAsUser: 0
           config-migrate:
             dependsOn: fix-permissions
             image:
@@ -53,7 +31,6 @@ spec:
                 [ ! -f /opt/data/config.yaml ] ||
                 exec /opt/hermes/.venv/bin/python /opt/hermes/scripts/docker_config_migrate.py
             env:
-              HERMES_HOME: /opt/data
               HOME: /opt/data
             resources:
               requests:
@@ -63,9 +40,7 @@ spec:
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
-              capabilities:
-                drop:
-                  - ALL
+              capabilities: { drop: ["ALL"] }
         containers:
           app:
             image:
@@ -135,9 +110,7 @@ spec:
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
-              capabilities:
-                drop:
-                  - ALL
+              capabilities: { drop: ["ALL"] }
             resources:
               requests:
                 cpu: 50m
