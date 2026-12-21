@@ -20,7 +20,6 @@ spec:
           reloader.stakater.com/auto: "true"
         initContainers:
           config-migrate:
-            dependsOn: fix-permissions
             image:
               repository: docker.io/nousresearch/hermes-agent
               tag: v1.0.8@sha256:9e2becbb852d515be0261ae813bffbfc5bd0389446e90e7518f93b4d58be90a0
