@@ -41,8 +41,6 @@ telemetry:
   shared_metrics:
     enabled: false
     send: false
-privacy:
-  redact_pii: true
 mcp_servers:
   homelab:
     url: http://vmcp-mcp-gateway-internal.ai.svc.cluster.local:4483/mcp
