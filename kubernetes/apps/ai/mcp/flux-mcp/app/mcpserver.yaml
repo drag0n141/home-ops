@@ -1,0 +1,12 @@
+---
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPServer
+metadata:
+  name: flux-mcp
+spec:
+  image: ghcr.io/controlplaneio-fluxcd/flux-operator-mcp:v0.65.0
+  transport: streamable-http
+  groupRef:
+    name: mcp-tools
+  args: [serve, --transport=http, --port=8080]
+  serviceAccount: flux-mcp
