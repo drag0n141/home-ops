@@ -26,7 +26,7 @@ spec:
               ACTIVATE_TAGGING: no
               AI_PROVIDER: custom
               CUSTOM_BASE_URL: http://litellm.ai.svc.cluster.local:4000/v1
-              CUSTOM_MODEL: openai/mistral-5-nano
+              CUSTOM_MODEL: mistral/mistral-5-nano
               PAPERLESS_API_URL: http://paperless.default.svc.cluster.local:8000/api
               PAPERLESS_PUBLIC_URL: https://paperless.${SECRET_DOMAIN_INTERNAL}
               PAPERLESS_AI_URL: https://{{ .Release.Name }}.${SECRET_DOMAIN_INTERNAL}
