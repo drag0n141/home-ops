@@ -40,65 +40,6 @@ spec:
                   - ALL
               runAsGroup: 1000
               runAsUser: 1000
-          init:
-            image:
-              repository: docker.io/library/alpine
-              tag: "3.25"
-            command:
-              - sh
-              - -c
-              - |
-                set -euo pipefail
-                mkdir -p /opt/data
-                cp /run/config/config.yaml /opt/data/config.yaml
-            securityContext:
-              allowPrivilegeEscalation: false
-              capabilities:
-                drop:
-                  - ALL
-              runAsGroup: 1000
-              runAsUser: 1000
-          install-tools:
-            image:
-              repository: docker.io/nousresearch/hermes-agent
-              tag: v1.0.8@sha256:9e2becbb852d515be0261ae813bffbfc5bd0389446e90e7518f93b4d58be90a0
-            command:
-              - /bin/sh
-              - -c
-              - |
-                set -e
-                mkdir -p /opt/data/.local/bin /opt/data/.local/go
-
-                rm -f /opt/data/.local/bin/hermes /opt/data/.local/bin/docker
-
-                if [ ! -f /opt/data/.local/bin/gh ]; then
-                  cd /tmp
-                  curl -fsSL https://github.com/cli/cli/releases/download/v2.61.0/gh_2.61.0_linux_amd64.tar.gz -o gh.tar.gz
-                  tar xzf gh.tar.gz
-                  cp gh_2.61.0_linux_amd64/bin/gh /opt/data/.local/bin/
-                  rm -rf gh.tar.gz gh_2.61.0_linux_amd64
-                fi
-
-                if [ ! -f /opt/data/.local/go/bin/go ]; then
-                  cd /tmp
-                  curl -fsSL https://go.dev/dl/go1.23.5.linux-amd64.tar.gz -o go.tar.gz
-                  tar xzf go.tar.gz
-                  mv go /opt/data/.local/
-                  rm -rf go.tar.gz
-                fi
-
-                if [ ! -f /opt/data/.local/homebrew/bin/brew ]; then
-                  export HOMEBREW_PREFIX=/opt/data/.local/homebrew
-                  mkdir -p $HOMEBREW_PREFIX
-                  git clone --depth 1 https://github.com/Homebrew/brew $HOMEBREW_PREFIX
-                fi
-            securityContext:
-              allowPrivilegeEscalation: false
-              capabilities:
-                drop:
-                  - ALL
-              runAsGroup: 1000
-              runAsUser: 1000
         containers:
           app:
             image:
@@ -110,15 +51,20 @@ spec:
               API_SERVER_ENABLED: true
               API_SERVER_HOST: 0.0.0.0
               API_SERVER_PORT: &port 8642
-              GOPATH: /opt/data/go
+              HERMES_DASHBOARD: "true"
+              HERMES_DASHBOARD_HOST: 0.0.0.0
+              HERMES_DASHBOARD_PORT: "9119"
+              HERMES_DASHBOARD_PUBLIC_URL: "https://{{ .Release.Name }}.${SECRET_DOMAIN_INTERNAL}"
+              HERMES_DASHBOARD_OIDC_ISSUER: "https://id.${SECRET_DOMAIN}"
               HERMES_GID: "1000"
               HERMES_HOME: /opt/data
               HERMES_UID: "1000"
               HOME: /opt/data
-              HOMEBREW_CELLAR: /opt/data/.local/homebrew/Cellar
-              HOMEBREW_PREFIX: /opt/data/.local/homebrew
-              HOMEBREW_REPOSITORY: /opt/data/.local/homebrew
-              PATH: /opt/hermes/.venv/bin:/opt/data/.local/bin:/opt/data/.local/go/bin:/opt/data/.local/homebrew/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+              MISE_CACHE_DIR: /opt/data/.cache/mise
+              MISE_CONFIG_DIR: /opt/data/.config/mise
+              MISE_DATA_DIR: /opt/data/.local/share/mise
+              MISE_STATE_DIR: /opt/data/.local/state/mise
+              PATH: /opt/hermes/.venv/bin:/opt/data/.local/bin:/opt/data/.local/share/mise/shims:/opt/mise:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
               PIP_BREAK_SYSTEM_PACKAGES: "1"
               SEARXNG_URL: http://searxng.default.svc.cluster.local:8080
               TERM: xterm-256color
@@ -128,6 +74,8 @@ spec:
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}-secret"
+              - secretRef:
+                  name: "{{ .Release.Name }}-oidc-credentials"
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: false
@@ -187,19 +135,25 @@ spec:
           hermes:
             copy-agent-source:
               - path: /agent-src
-            install-tools:
-              - path: /opt/hermes
             app:
               - path: /opt/hermes
       config:
         type: configMap
         name: hermes-configmap
-        defaultMode: 0o755
         advancedMounts:
           hermes:
-            init:
-              - path: /run/config/config.yaml
-                subPath: config.yaml
+            app:
+              - path: /etc/hermes
+                readOnly: true
+      mise:
+        type: image
+        image: ghcr.io/jdx/mise:2026.12.14
+        advancedMounts:
+          hermes:
+            app:
+              - path: /opt/mise
+                subPath: usr/local/bin
+                readOnly: true
       nfs:
         type: nfs
         server: nas01.${SECRET_DOMAIN_INT}
