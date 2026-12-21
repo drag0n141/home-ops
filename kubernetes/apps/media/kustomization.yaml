@@ -18,6 +18,5 @@ resources:
   - ./silo/ks.yaml
   - ./sonarr/ks.yaml
   - ./teddycloud/ks.yaml
-  - ./wizarr/ks.yaml
 components:
   - ../../components/alerts
