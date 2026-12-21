@@ -32,10 +32,15 @@ terminal:
   env_passthrough:
     - PLEX_TOKEN
     - PLEX_URL
+gateway:
+  multiplex_profiles: true
 security:
+  allow_private_urls: true
   redact_secrets: true
-  tirith_enabled: true
-  tirith_fail_open: true
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false
 privacy:
   redact_pii: true
 mcp_servers:
@@ -43,5 +48,3 @@ mcp_servers:
     url: http://vmcp-mcp-gateway-internal.ai.svc.cluster.local:4483/mcp
 web:
   search_backend: searxng
-whatsapp:
-  unauthorized_dm_behavior: ignore

@@ -67,8 +67,6 @@ spec:
               S6_YES_I_WANT_A_WORLD_WRITABLE_RUN_BECAUSE_KUBERNETES: "1"
               PATH: /opt/hermes/.venv/bin:/opt/data/.local/bin:/opt/data/.local/share/mise/shims:/opt/mise:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
               SEARXNG_URL: http://searxng.default.svc.cluster.local:8080
-              WHATSAPP_ENABLED: true
-              WHATSAPP_MODE: bot
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}-secret"
