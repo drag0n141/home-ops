@@ -166,8 +166,6 @@ spec:
             port: *port
     route:
       webapp:
-        annotations:
-          gatus.home-operations.com/enabled: "false"
         hostnames:
           - "{{ .Release.Name }}.${SECRET_DOMAIN_INTERNAL}"
         parentRefs:
@@ -180,8 +178,6 @@ spec:
             timeouts:
               request: 0s
       dashboard:
-        annotations:
-          gatus.home-operations.com/enabled: "false"
         hostnames:
           - "{{ .Release.Name }}-dash.${SECRET_DOMAIN_INTERNAL}"
         parentRefs:
