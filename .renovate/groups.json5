@@ -25,11 +25,11 @@
       description: "Flux Operator Group",
       groupName: "Flux Operator",
       matchDatasources: ["docker"],
-      matchPackagePatterns: ["flux-operator", "flux-instance"],
+      matchPackagePatterns: ["flux-operator", "flux-instance", "flux-operator-manifests"],
       group: {
         commitMessageTopic: "{{{groupName}}} group",
       },
-      minimumGroupSize: 2,
+      minimumGroupSize: 3,
     },
     {
       description: "Geopulse Group",
