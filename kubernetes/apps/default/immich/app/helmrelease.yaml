@@ -37,7 +37,6 @@ spec:
               TZ: Europe/Berlin
               IMMICH_WORKERS_INCLUDE: api
               IMMICH_METRICS_INCLUDE: all
-              IMMICH_HELMET_FILE: true
               REDIS_PASSWORD:
                 valueFrom:
                   secretKeyRef:

@@ -6,10 +6,9 @@ metadata:
 data:
   # URLS
   IMMICH_SERVER_URL: http://immich-server.default.svc.cluster.local:2283
-  IMMICH_MACHINE_LEARNING_URL: http://immich-machine-learning.default.svc.cluster.local:3003
+  IMMICH_CONFIG_MACHINE_LEARNING_URLS: http://immich-machine-learning.default.svc.cluster.local:3003
   PUBLIC_IMMICH_SERVER_URL: https://immich.${SECRET_DOMAIN}
   # SETTINGS
-  IMMICH_LOG_LEVEL: log
   UPLOAD_LOCATION: /usr/src/app/upload
   # REDIS
   REDIS_HOSTNAME: immich-server-dragonfly
