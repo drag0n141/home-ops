@@ -3,10 +3,5 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ./local-qwen-3-5-4b.yaml
-  - ./opencode-go-deepseek-v4-1-flash.yaml
-  - ./opencode-go-glm-5-3-flash.yaml
-  - ./opencode-go-glm-5-3.yaml
-  - ./opencode-go-mimo-v2-6-flash.yaml
-  - ./opencode-go-minimax-m3.yaml
-  - ./opencode-go-qwen3-6-plus.yaml
-  - ./opencode-go-qwen3-7-max.yaml
+  - ./mistral-5-flash.yaml
+  - ./mistral-5-nano.yaml

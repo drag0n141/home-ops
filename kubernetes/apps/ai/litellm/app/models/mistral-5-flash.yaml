@@ -1,0 +1,27 @@
+---
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMModel
+metadata:
+  name: mistral-5-flash
+spec:
+  modelName: mistral/mistral-5-flash
+  params:
+    model: openai/mistral-5-flash
+    apiBase: https://api.mistral.ai/v1
+    apiKeyRef:
+      name: litellm-secret
+      key: MISTRAL_API_KEY
+    dropParams: true
+    additional:
+      allowed_openai_params:
+        - reasoning_effort
+  info:
+    maxTokens: 262144
+    maxInputTokens: 1048576
+    maxOutputTokens: 262144
+    supportsFunctionCalling: true
+    supportsPromptCaching: true
+    supportsVision: true
+    extra:
+      supports_reasoning: true
+      supports_response_schema: true
