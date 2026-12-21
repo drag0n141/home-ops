@@ -6,7 +6,7 @@ metadata:
 spec:
   modelName: mistral/mistral-5-nano
   params:
-    model: openai/mistral-5-nano
+    model: mistral/mistral-5-nano
     apiBase: https://api.mistral.ai/v1
     apiKeyRef:
       name: litellm-secret

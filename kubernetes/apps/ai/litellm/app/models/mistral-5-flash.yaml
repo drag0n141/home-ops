@@ -6,7 +6,7 @@ metadata:
 spec:
   modelName: mistral/mistral-5-flash
   params:
-    model: openai/mistral-5-flash
+    model: mistral/mistral-5-flash
     apiBase: https://api.mistral.ai/v1
     apiKeyRef:
       name: litellm-secret
