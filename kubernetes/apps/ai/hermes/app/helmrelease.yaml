@@ -19,27 +19,6 @@ spec:
         annotations:
           reloader.stakater.com/auto: "true"
         initContainers:
-          copy-agent-source:
-            image:
-              repository: docker.io/nousresearch/hermes-agent
-              tag: v1.0.8@sha256:9e2becbb852d515be0261ae813bffbfc5bd0389446e90e7518f93b4d58be90a0
-            command:
-              - /bin/sh
-              - -c
-              - |
-                set -e
-                # hermes-agent >= v2026.7.x ships root-only playwright .deps files;
-                # tolerate those but still fail on any other copy error.
-                cp -r /opt/hermes/. /agent-src/ 2>/tmp/cp.err || true
-                if grep -v 'Permission denied' /tmp/cp.err; then exit 1; fi
-                test -e /agent-src/.venv
-            securityContext:
-              allowPrivilegeEscalation: false
-              capabilities:
-                drop:
-                  - ALL
-              runAsGroup: 1000
-              runAsUser: 1000
           config-migrate:
             image:
               repository: docker.io/nousresearch/hermes-agent
@@ -91,7 +70,6 @@ spec:
               MISE_DATA_DIR: /opt/data/.local/share/mise
               MISE_STATE_DIR: /opt/data/.local/state/mise
               PATH: /opt/hermes/.venv/bin:/opt/data/.local/bin:/opt/data/.local/share/mise/shims:/opt/mise:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-              PIP_BREAK_SYSTEM_PACKAGES: "1"
               SEARXNG_URL: http://searxng.default.svc.cluster.local:8080
               TERM: xterm-256color
               TERMINAL_MAX_FOREGROUND_TIMEOUT: "1800"
@@ -155,14 +133,6 @@ spec:
         existingClaim: "{{ .Release.Name }}"
         globalMounts:
           - path: /opt/data
-      agent-source:
-        type: emptyDir
-        advancedMounts:
-          hermes:
-            copy-agent-source:
-              - path: /agent-src
-            app:
-              - path: /opt/hermes
       config:
         type: configMap
         name: hermes-configmap
