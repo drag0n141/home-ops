@@ -4,6 +4,7 @@ namespace: ai
 resources:
   - ./namespace.yaml
   - ./hermes/ks.yaml
+  - ./hermes-webui/ks.yaml
   - ./litellm/ks.yaml
   - ./litellm-operator/ks.yaml
   - ./mcp

@@ -1,0 +1,15 @@
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: hermes-webui
+spec:
+  name: Hermes WebUI
+  callbackUrls:
+    - "https://hermes-ui.${SECRET_DOMAIN_INTERNAL}/oauth2/callback"
+  allowedUserGroups:
+    - groupName: "ID-Admin"
+  secret:
+    keys:
+      clientID: client-id
+      clientSecret: client-secret

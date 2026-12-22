@@ -1,0 +1,26 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: &app hermes-webui
+spec:
+  targetNamespace: ai
+  commonMetadata:
+    labels:
+      app.kubernetes.io/name: *app
+  components:
+    - ../../../../components/kopiur
+  dependsOn:
+    - name: hermes
+  path: ./kubernetes/apps/ai/hermes-webui/app
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: hermes-webui
+  interval: 1h
+  postBuild:
+    substitute:
+      APP: *app
+      KOPIUR_CAPACITY: 5Gi
+      KOPIUR_PGID: "1024"
+      KOPIUR_PUID: "1024"
