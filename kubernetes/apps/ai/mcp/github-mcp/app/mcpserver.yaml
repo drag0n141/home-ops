@@ -8,6 +8,10 @@ spec:
   transport: stdio
   groupRef:
     name: mcp-tools
+  env:
+    - name: GITHUB_TOOLSETS
+      value: default,actions
   secrets:
     - name: github-mcp-secret
       key: GITHUB_PERSONAL_ACCESS_TOKEN
+
