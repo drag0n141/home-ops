@@ -5,10 +5,9 @@ metadata:
   name: github-mcp
 spec:
   image: ghcr.io/github/github-mcp-server:v2.4.1
-  transport: streamable-http
+  transport: stdio
   groupRef:
     name: mcp-tools
-  args: [http, --port=8080]
   secrets:
     - name: github-mcp-secret
       key: GITHUB_PERSONAL_ACCESS_TOKEN
