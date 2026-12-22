@@ -131,6 +131,12 @@ spec:
         parentRefs:
           - name: envoy-external
             namespace: networking
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: http
+            timeouts:
+              request: 0s
     persistence:
       data:
         existingClaim: "{{ .Release.Name }}"
