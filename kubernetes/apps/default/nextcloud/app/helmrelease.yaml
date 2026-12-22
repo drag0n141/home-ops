@@ -34,9 +34,15 @@ spec:
         nfs:
           server: "nas01.${SECRET_DOMAIN_INT}"
           path: "/mnt/data/home"
+      - name: nfs-hermes
+        nfs:
+          server: "nas01.${SECRET_DOMAIN_INT}"
+          path: "/mnt/data/openclaw"
       extraVolumeMounts:
       - name: nfs-home
         mountPath: "/mnt/data/home"
+      - name: nfs-hermes
+        mountPath: "/mnt/data/openclaw"
       extraEnv:
         - name: OIDC_CLIENT_ID
           valueFrom:
