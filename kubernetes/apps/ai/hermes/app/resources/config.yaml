@@ -5,7 +5,6 @@ dashboard:
       client_id: ${HERMES_DASHBOARD_OIDC_CLIENT_ID}
       issuer: ${HERMES_DASHBOARD_OIDC_ISSUER}
       scopes: openid profile email
-  public_url: ${HERMES_DASHBOARD_PUBLIC_URL}
 webapp:
   enabled: true
   host: 0.0.0.0

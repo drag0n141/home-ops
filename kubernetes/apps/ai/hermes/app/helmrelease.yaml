@@ -51,13 +51,9 @@ spec:
               API_SERVER_ENABLED: true
               API_SERVER_HOST: 0.0.0.0
               API_SERVER_PORT: 8642
-              HERMES_DASHBOARD: true
-              HERMES_DASHBOARD_HOST: 0.0.0.0
-              HERMES_DASHBOARD_PORT: 9119
-              HERMES_DASHBOARD_PUBLIC_URL: "https://{{ .Release.Name }}-dash.${SECRET_DOMAIN_INTERNAL}"
               HERMES_DASHBOARD_OIDC_ISSUER: "https://id.${SECRET_DOMAIN}"
               HERMES_HOME: /opt/data
-              HERMES_WEBAPP_PUBLIC_URL: "https://{{ .Release.Name }}.${SECRET_DOMAIN_INTERNAL}"
+              HERMES_WEBAPP_PUBLIC_URL: "https://{{ .Release.Name }}.${SECRET_DOMAIN}"
               HOME: /opt/data
               MISE_CACHE_DIR: /opt/data/.cache/mise
               MISE_CONFIG_DIR: /opt/data/.config/mise
@@ -121,40 +117,20 @@ spec:
         runAsGroup: 10000
         runAsNonRoot: true
         runAsUser: 10000
-        seccompProfile:
-          type: RuntimeDefault
     service:
       app:
         ports:
-          webapp:
+          http:
             port: 9120
-          dashboard:
-            port: 9119
           agent:
             port: 8642
     route:
       webapp:
         hostnames:
-          - "{{ .Release.Name }}.${SECRET_DOMAIN_INTERNAL}"
+          - "{{ .Release.Name }}.${SECRET_DOMAIN}"
         parentRefs:
-          - name: envoy-internal
+          - name: envoy-external
             namespace: networking
-        rules:
-          - backendRefs:
-              - identifier: app
-                port: webapp
-            timeouts:
-              request: 0s
-      dashboard:
-        hostnames:
-          - "{{ .Release.Name }}-dash.${SECRET_DOMAIN_INTERNAL}"
-        parentRefs:
-          - name: envoy-internal
-            namespace: networking
-        rules:
-          - backendRefs:
-              - identifier: app
-                port: dashboard
     persistence:
       data:
         existingClaim: "{{ .Release.Name }}"
