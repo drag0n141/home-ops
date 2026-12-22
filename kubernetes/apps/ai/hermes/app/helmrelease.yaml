@@ -140,12 +140,6 @@ spec:
               HERMES_WEBUI_STATE_DIR: /opt/data/webui
               HERMES_WEBUI_DEFAULT_WORKSPACE: /opt/data/workspace
               HERMES_WEBUI_ALLOWED_ORIGINS: "https://{{ .Release.Name }}-ui.${SECRET_DOMAIN_INTERNAL}"
-              HERMES_WEBUI_PASSKEY: "1"
-              HERMES_WEBUI_PASSWORD:
-                valueFrom:
-                  secretKeyRef:
-                    name: "{{ .Release.Name }}-secret"
-                    key: HERMES_WEBUI_PASSWORD
               HERMES_WEBUI_CHAT_BACKEND: gateway
               HERMES_WEBUI_GATEWAY_BASE_URL: http://localhost:8642
               HERMES_WEBUI_GATEWAY_USE_RUNS_API: "true"
