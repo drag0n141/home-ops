@@ -18,7 +18,6 @@ terminal:
   backend: local
   cwd: /opt/data/workspace
   env_passthrough:
-    - GH_TOKEN
     - PLEX_TOKEN
     - PLEX_URL
 gateway:
