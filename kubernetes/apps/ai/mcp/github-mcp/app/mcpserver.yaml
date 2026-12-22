@@ -1,13 +1,14 @@
 ---
 apiVersion: toolhive.stacklok.dev/v1beta1
-kind: MCPServerEntry
+kind: MCPServer
 metadata:
   name: github-mcp
 spec:
-  remoteUrl: https://api.githubcopilot.com/mcp/
+  image: ghcr.io/github/github-mcp-server:v2.4.1
   transport: streamable-http
   groupRef:
     name: mcp-tools
+  args: [http, --port=8080]
   headerForward:
     addHeadersFromSecret:
       - headerName: Authorization
