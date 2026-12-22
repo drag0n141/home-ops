@@ -40,6 +40,20 @@ spec:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
               capabilities: { drop: ["ALL"] }
+          webui-prepare:
+            image: &webuiImage
+              repository: ghcr.io/nesquena/hermes-webui
+              tag: 0.52.797
+            command: ["/bin/sh", "-c", "mkdir -p /scratch/app /scratch/uv-cache"]
+            resources:
+              requests:
+                cpu: 10m
+              limits:
+                memory: 64Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: ["ALL"] }
         containers:
           app:
             image:
@@ -114,6 +128,69 @@ spec:
                 memory: 512Mi
               limits:
                 memory: 4Gi
+          webui:
+            image: *webuiImage
+            env:
+              TZ: Europe/Berlin
+              HOME: /app/home
+              HERMES_HOME: /opt/data
+              HERMES_SKIP_CHMOD: "1"
+              HERMES_WEBUI_HOST: 0.0.0.0
+              HERMES_WEBUI_PORT: 8787
+              HERMES_WEBUI_STATE_DIR: /opt/data/webui
+              HERMES_WEBUI_DEFAULT_WORKSPACE: /opt/data/workspace
+              HERMES_WEBUI_ALLOWED_ORIGINS: "https://{{ .Release.Name }}-ui.${SECRET_DOMAIN_INTERNAL}"
+              HERMES_WEBUI_PASSKEY: "1"
+              HERMES_WEBUI_PASSWORD:
+                valueFrom:
+                  secretKeyRef:
+                    name: "{{ .Release.Name }}-secret"
+                    key: HERMES_WEBUI_PASSWORD
+              HERMES_WEBUI_CHAT_BACKEND: gateway
+              HERMES_WEBUI_GATEWAY_BASE_URL: http://localhost:8642
+              HERMES_WEBUI_GATEWAY_USE_RUNS_API: "true"
+              HERMES_WEBUI_GATEWAY_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: "{{ .Release.Name }}-secret"
+                    key: API_SERVER_KEY
+              WANTED_UID: "10000"
+              WANTED_GID: "10000"
+            envFrom:
+              - secretRef:
+                  name: "{{ .Release.Name }}-secret"
+            probes:
+              liveness: &webuiProbe
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /health
+                    port: 8787
+                  failureThreshold: 3
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+              readiness: *webuiProbe
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /health
+                    port: 8787
+                  failureThreshold: 90
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: ["ALL"] }
+            resources:
+              requests:
+                cpu: 20m
+                memory: 256Mi
+              limits:
+                memory: 2Gi
     defaultPodOptions:
       securityContext:
         fsGroup: 10000
@@ -132,6 +209,8 @@ spec:
             port: 9119
           agent:
             port: 8642
+          webui:
+            port: 8787
     route:
       webapp:
         hostnames:
@@ -155,6 +234,18 @@ spec:
           - backendRefs:
               - identifier: app
                 port: dashboard
+      webui:
+        hostnames:
+          - "{{ .Release.Name }}-ui.${SECRET_DOMAIN_INTERNAL}"
+        parentRefs:
+          - name: envoy-internal
+            namespace: networking
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: webui
+            timeouts:
+              request: 0s
     persistence:
       data:
         existingClaim: "{{ .Release.Name }}"
@@ -168,6 +259,9 @@ spec:
             app:
               - path: /etc/hermes
                 readOnly: true
+            webui:
+              - path: /etc/hermes
+                readOnly: true
       mise:
         type: image
         image: ghcr.io/jdx/mise:2026.12.15
@@ -177,6 +271,26 @@ spec:
               - path: /opt/mise
                 subPath: usr/local/bin
                 readOnly: true
+      agent-source:
+        type: image
+        image: docker.io/nousresearch/hermes-agent:v1.0.8@sha256:9e2becbb852d515be0261ae813bffbfc5bd0389446e90e7518f93b4d58be90a0
+        advancedMounts:
+          hermes:
+            webui:
+              - path: /opt/hermes
+                subPath: opt/hermes
+                readOnly: true
+      webui-scratch:
+        type: emptyDir
+        advancedMounts:
+          hermes:
+            webui-prepare:
+              - path: /scratch
+            webui:
+              - path: /app
+                subPath: app
+              - path: /uv_cache
+                subPath: uv-cache
       nfs:
         type: nfs
         server: nas01.${SECRET_DOMAIN_INT}
@@ -191,6 +305,14 @@ spec:
               - path: /run
       tmpfs:
         type: emptyDir
-        globalMounts:
-          - path: /tmp
-            subPath: tmp
+        advancedMounts:
+          hermes:
+            config-migrate:
+              - path: /tmp
+                subPath: tmp
+            app:
+              - path: /tmp
+                subPath: tmp
+            webui:
+              - path: /tmp
+                subPath: webui-tmp
