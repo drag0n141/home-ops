@@ -10,7 +10,7 @@ spec:
     spec:
       url: oci://ghcr.io/cloudhippie/charts/ansible-semaphore
       ref:
-        tag: 15.10.2
+        tag: 15.10.3
   values:
     fullnameOverride: *app
     annotations:
