@@ -23,7 +23,7 @@ spec:
               tag: latest@sha256:ef5435417b8728a9270a92641aa547853ada591f9c63ec37ee27f9b7cb3e9dd8
             env:
               TZ: Europe/Berlin
-              PAYMENT_METHODS: sepa
+              PUBLIC_URL: hhtps://flohmarkt.${SECRET_DOMAIN_INTERNAL}
               CURRENCY: EUR
               DB_PATH: /data/flohmarkt.db
               # SMTP_HOST: smtp.strato.de
