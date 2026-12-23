@@ -36,7 +36,7 @@ spec:
   resources:
     gpu: 1
     cpu: 100m
-    memory: 2Gi
+    memory: 4Gi
   extraArgs:
     - --flash-attn
     - "on"
