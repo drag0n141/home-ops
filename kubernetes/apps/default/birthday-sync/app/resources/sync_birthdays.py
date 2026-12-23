@@ -36,12 +36,14 @@ CURRENT_YEAR = date.today().year
 
 # ─── Hilfsfunktion ────────────────────────────────────────────────────────────
 
-def build_key(name: str, day: int, month: int, birth_year: int | None) -> str:
+def build_key(
+    name: str, day: int, month: int, birth_year: int | None, year: int
+) -> str:
     """Eindeutiger Key für den Diff-Abgleich."""
     if birth_year:
-        return f"{name}_{day:02d}.{month:02d}.{birth_year}_{CURRENT_YEAR}"
+        return f"{name}_{day:02d}.{month:02d}.{birth_year}_{year}"
     else:
-        return f"{name}_{day:02d}.{month:02d}_{CURRENT_YEAR}"
+        return f"{name}_{day:02d}.{month:02d}_{year}"
 
 
 # ─── Google Auth ──────────────────────────────────────────────────────────────
@@ -134,22 +136,24 @@ def get_birthdays(people_service, excluded_ids: set) -> dict[str, dict]:
                 birth_year = bday_date.get("year")  # kann None sein
 
                 if month and day:
-                    age = CURRENT_YEAR - birth_year if birth_year else None
-                    key = build_key(display_name, day, month, birth_year)
-                    birthdays[key] = {
-                        "name": display_name,
-                        "month": month,
-                        "day": day,
-                        "birth_year": birth_year,
-                        "age": age,
-                        "key": key,
-                    }
+                    for year in (CURRENT_YEAR, CURRENT_YEAR + 1):
+                        age = year - birth_year if birth_year else None
+                        key = build_key(display_name, day, month, birth_year, year)
+                        birthdays[key] = {
+                            "name": display_name,
+                            "month": month,
+                            "day": day,
+                            "birth_year": birth_year,
+                            "age": age,
+                            "year": year,
+                            "key": key,
+                        }
 
         page_token = result.get("nextPageToken")
         if not page_token:
             break
 
-    log.info(f"{len(birthdays)} Geburtstage aus Google Contacts geladen.")
+    log.info(f"{len(birthdays)} Geburtstags-Events aus Google Contacts geladen.")
     return birthdays
 
 
@@ -212,12 +216,13 @@ def create_event(calendar_service, birthday: dict, dry_run: bool) -> bool:
     day = birthday["day"]
     age = birthday.get("age")
     birth_year = birthday.get("birth_year")
+    year = birthday["year"]
 
     try:
-        event_date = date(CURRENT_YEAR, month, day)
+        event_date = date(year, month, day)
     except ValueError:
-        event_date = date(CURRENT_YEAR, month, 28)
-        log.warning(f"{name}: 29. Feb → 28. Feb angepasst")
+        event_date = date(year, month, 28)
+        log.warning(f"{name}: 29. Feb {year} → 28. Feb {year} angepasst")
 
     date_str = event_date.strftime("%Y-%m-%d")
     next_day_str = (event_date + timedelta(days=1)).strftime("%Y-%m-%d")
@@ -248,7 +253,7 @@ def create_event(calendar_service, birthday: dict, dry_run: bool) -> bool:
     }
 
     if dry_run:
-        log.info(f"[DRY-RUN] Würde erstellen: {summary} ({day:02d}.{month:02d}.)")
+        log.info(f"[DRY-RUN] Würde erstellen: {summary} ({day:02d}.{month:02d}.{year})")
         return True
 
     try:
@@ -256,7 +261,7 @@ def create_event(calendar_service, birthday: dict, dry_run: bool) -> bool:
             calendarId=CONFIG["calendar_id"],
             body=event_body,
         ).execute()
-        log.info(f"✓ Erstellt: {summary} ({day:02d}.{month:02d}.)")
+        log.info(f"✓ Erstellt: {summary} ({day:02d}.{month:02d}.{year})")
         return True
     except HttpError as e:
         log.error(f"✗ Fehler bei {name}: {e}")
@@ -286,9 +291,12 @@ def main():
 
     if args.list_contacts:
         print("\n📋 Kontakte mit Geburtstag:")
-        for b in sorted(contacts_birthdays.values(), key=lambda x: (x["month"], x["day"])):
+        for b in sorted(
+            contacts_birthdays.values(),
+            key=lambda x: (x["year"], x["month"], x["day"], x["name"]),
+        ):
             age_str = f" → wird {b['age']}" if b.get("age") else ""
-            print(f"  {b['day']:02d}.{b['month']:02d}  {b['name']}{age_str}")
+            print(f"  {b['day']:02d}.{b['month']:02d}.{b['year']}  {b['name']}{age_str}")
         return
 
     calendar_events = get_existing_birthday_events(calendar_service)
