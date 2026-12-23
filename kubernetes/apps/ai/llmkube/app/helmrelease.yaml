@@ -1,0 +1,22 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: llmkube
+spec:
+  interval: 1h
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/defilantech/charts/llmkube
+      ref:
+        tag: 0.11.3
+  values:
+    modelCache:
+      enabled: true
+      mode: perService
+      size: 20Gi
+      storageClass: miroir-local
+    prometheus:
+      inferencePodMonitor:
+        enabled: false

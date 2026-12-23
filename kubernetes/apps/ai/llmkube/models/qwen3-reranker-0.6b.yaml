@@ -1,0 +1,75 @@
+---
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: Model
+metadata:
+  name: qwen3-reranker-0.6b
+spec:
+  format: gguf
+  hardware:
+    accelerator: vulkan
+    gpu:
+      count: 1
+      enabled: true
+      layers: 99
+      vendor: intel
+      resourceClaims:
+        - name: gpu
+          resourceClaimTemplateName: llmkube-models-gpu
+  quantization: Q4_K_M
+  source: https://huggingface.co/Voodisss/Qwen3-Reranker-0.6B-GGUF-llama_cpp/resolve/main/Qwen3-Reranker-0.6B-Q4_K_M.gguf
+---
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: InferenceService
+metadata:
+  name: qwen3-reranker-0.6b
+spec:
+  modelRef: qwen3-reranker-0.6b
+  runtime: llamacpp
+  image: ghcr.io/ggml-org/llama.cpp:server-vulkan-b13499@sha256:0c0197ce4c7f9fdf6f5fb75dd5092d9826e052fa935c4e2bb6f335ef819baf5b
+  replicas: 1
+  podSecurityContext:
+    fsGroup: 102
+  contextSize: 8192
+  parallelSlots: 2
+  batchSize: 8192
+  uBatchSize: 4096
+  resources:
+    gpu: 1
+    cpu: 100m
+    memory: 2Gi
+  extraArgs:
+    - --flash-attn
+    - "on"
+    - --reranking
+    - --pooling
+    - rank
+    - --embedding
+    - --cache-ram
+    - "0"
+    - --load-mode
+    - none
+    - --sleep-idle-seconds
+    - "300"
+    - --alias
+    - qwen3-reranker-0.6b
+    - --metrics
+  endpoint:
+    port: 8080
+    type: ClusterIP
+  probeOverrides:
+    startup:
+      httpGet:
+        path: /health
+        port: 8080
+      failureThreshold: 60
+    liveness:
+      httpGet:
+        path: /health
+        port: 8080
+      periodSeconds: 30
+      failureThreshold: 3
+    readiness:
+      httpGet:
+        path: /health
+        port: 8080
+      failureThreshold: 3
