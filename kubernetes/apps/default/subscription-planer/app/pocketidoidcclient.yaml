@@ -1,0 +1,15 @@
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: subscription-planer
+spec:
+  name: Subscription-Planer
+  callbackUrls:
+    - "https://subscription-planer.${SECRET_DOMAIN_INTERNAL}/api/auth/oidc/callback"
+  allowedUserGroups:
+    - groupName: "ID-Admin"
+  secret:
+    keys:
+      clientID: OIDC_CLIENT_ID
+      clientSecret: OIDC_CLIENT_SECRET

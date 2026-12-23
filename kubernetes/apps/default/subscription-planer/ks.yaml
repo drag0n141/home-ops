@@ -1,0 +1,24 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: &app subscription-planer
+spec:
+  targetNamespace: default
+  commonMetadata:
+    labels:
+      app.kubernetes.io/name: *app
+  dependsOn:
+    - name: pocket-id-instance
+      namespace: security
+  components:
+    - ../../../../components/kopiur
+  path: ./kubernetes/apps/default/subscription-planer/app
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: subscription-planer
+  interval: 1h
+  postBuild:
+    substitute:
+      APP: *app
