@@ -6,7 +6,6 @@ resources:
   - ./hermes/ks.yaml
   - ./litellm/ks.yaml
   - ./litellm-operator/ks.yaml
-  - ./llmkube/ks.yaml
   - ./mcp
   - ./toolhive/ks.yaml
 components:
