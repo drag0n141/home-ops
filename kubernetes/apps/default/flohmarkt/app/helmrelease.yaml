@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: ghcr.io/drag0n141/flohmarkt
-              tag: latest@sha256:b93aa6efbeff67407a1f78fa2e648da9bf0b1b8e8268b769aef2cb2022723f3f
+              tag: latest@sha256:ef5435417b8728a9270a92641aa547853ada591f9c63ec37ee27f9b7cb3e9dd8
             env:
               TZ: Europe/Berlin
               PAYMENT_METHODS: sepa
