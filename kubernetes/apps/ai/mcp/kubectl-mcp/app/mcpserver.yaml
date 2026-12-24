@@ -28,11 +28,19 @@ spec:
       value: http
     - name: MCP_TOOL_SEARCH
       value: "true"
+    - name: TMPDIR
+      value: /tmp
   serviceAccount: kubectl-mcp
   podTemplateSpec:
     spec:
+      volumes:
+        - name: tmp
+          emptyDir: {}
       containers:
         - name: mcp
           securityContext:
             runAsUser: 10001
             runAsGroup: 10001
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
