@@ -190,7 +190,7 @@ rules:
     verbs: ["delete"]
   - apiGroups: ["batch"]
     resources: ["jobs"]
-    verbs: ["delete"]
+    verbs: ["create", "delete", "patch"]
   - apiGroups: [""]
     resources: ["pods/exec"]
     verbs: ["create"]
