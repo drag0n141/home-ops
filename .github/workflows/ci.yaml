@@ -16,6 +16,8 @@ permissions:
 env:
   FLATE_PATH: ./kubernetes/apps
   FLATE_ALLOW_MISSING_KINDS: "Secret"
+  # renovate: datasource=github-releases depName=kubernetes-sigs/cri-tools
+  CRICTL_VERSION: "1.38.0"
   # renovate: datasource=github-releases depName=home-operations/flate
   FLATE_VERSION: "0.8.3"
   # renovate: datasource=github-releases depName=mitsuhiko/minijinja
@@ -81,7 +83,7 @@ jobs:
         env:
           IMAGE: ${{ matrix.image }}
           MISE_GITHUB_TOKEN: ${{ github.token }}
-        run: mise exec "talosctl@${TALOS_VERSION}" -- talosctl --nodes "$NODE" image pull "$IMAGE"
+        run: mise exec "crictl@${CRICTL_VERSION}" -- crictl pull "$IMAGE"
 
   flate:
     name: Flate

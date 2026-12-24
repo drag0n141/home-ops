@@ -154,8 +154,15 @@ content: |
 ---
 apiVersion: v1alpha1
 kind: RegistryMirrorConfig
+name: "*"
+endpoints:
+  - url: http://127.0.0.1:30020
+---
+apiVersion: v1alpha1
+kind: RegistryMirrorConfig
 name: docker.io
 endpoints:
+  - url: http://127.0.0.1:30020
   - url: https://registry.{% raw %}{{ op://Kubernetes/domains/DOMAIN_INT }}{% endraw %}/v2/docker-hub
     overridePath: true
 ---
@@ -163,6 +170,7 @@ apiVersion: v1alpha1
 kind: RegistryMirrorConfig
 name: ghcr.io
 endpoints:
+  - url: http://127.0.0.1:30020
   - url: https://registry.{% raw %}{{ op://Kubernetes/domains/DOMAIN_INT }}{% endraw %}/v2/ghcr
     overridePath: true
 ---

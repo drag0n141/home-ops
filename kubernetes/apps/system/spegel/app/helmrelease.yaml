@@ -18,14 +18,12 @@ spec:
       grafanaOperator:
         matchLabels:
           dashboards: grafana
+    service:
+      registry:
+        nodePort: 30020
     serviceMonitor:
       enabled: true
     spegel:
+      containerdMirrorAdd: false
       containerdSock: /run/containerd/containerd.sock
       containerdRegistryConfigPath: /etc/cri/conf.d/hosts
-      mirroredRegistries:
-        - _default
-        - https://docker.io
-        - https://ghcr.io
-      # Keep the Talos mirror entries and put Spegel in front of them
-      prependExisting: true
