@@ -1,0 +1,27 @@
+---
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMModel
+metadata:
+  name: antigravity-gemini-helium
+spec:
+  modelName: antigravity/gemini-helium
+  params:
+    model: openai/gemini-helium
+    apiBase: http://cliproxyapi.ai.svc.cluster.local:8317/v1
+    apiKeyRef:
+      name: litellm-secret
+      key: CLIPROXY_API_KEY
+    dropParams: true
+    additional:
+      allowed_openai_params:
+        - reasoning_effort
+  info:
+    maxTokens: 1048576
+    maxInputTokens: 1048576
+    maxOutputTokens: 1048576
+    supportsFunctionCalling: true
+    supportsPromptCaching: true
+    supportsVision: true
+    extra:
+      supports_reasoning: true
+      supports_response_schema: true
