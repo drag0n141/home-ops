@@ -1,0 +1,23 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: &app cliproxyapi
+spec:
+  targetNamespace: ai
+  commonMetadata:
+    labels:
+      app.kubernetes.io/name: *app
+  components:
+    - ../../../../components/kopiur
+  path: ./kubernetes/apps/ai/cliproxyapi/app
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: cliproxyapi
+  interval: 1h
+  postBuild:
+    substitute:
+      APP: *app
+      KOPIUR_PGID: "10000"
+      KOPIUR_PUID: "10000"
