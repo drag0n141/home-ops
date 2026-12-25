@@ -1,7 +1,7 @@
 ---
 services:
   llama-cpp:
-    image: 'ghcr.io/ggml-org/llama.cpp:server-cuda-b13681'
+    image: 'ghcr.io/ggml-org/llama.cpp:server-cuda-b13709'
     hostname: 'llama-cpp'
     container_name: 'llama-cpp'
     restart: 'always'
