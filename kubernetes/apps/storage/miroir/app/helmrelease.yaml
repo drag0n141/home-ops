@@ -10,7 +10,7 @@ spec:
     spec:
       url: oci://ghcr.io/home-operations/charts/miroir
       ref:
-        tag: 0.12.16
+        tag: 0.12.17
   values:
     autoEvictAfter: 1h
     drbd:
