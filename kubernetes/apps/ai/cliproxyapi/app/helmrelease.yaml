@@ -16,6 +16,70 @@ spec:
       cliproxyapi:
         annotations:
           reloader.stakater.com/auto: "true"
+        initContainers:
+          cliproxy-antigravity:
+            image:
+              repository: ghcr.io/agentexecutor/agy-cli
+              tag: v0.1.0
+            command:
+              - /bin/sh
+              - -ec
+            args:
+              - |
+                plugin_dir="${PLUGIN_DIR:-/data/.cli-proxy-api/plugins}"
+                data_dir="${DATA_DIR:-/data/.cli-proxy-api}"
+                arch="$(uname -m)"
+                case "${arch}" in
+                  x86_64)
+                    arch=amd64
+                    archive_sha256=104114e9b4fcfd3c9703fa31cb01c9bc5912fdf64f96f4cf40f16c04ff282ff9
+                    binary_sha256=0881d2c6d0ee948a9d6dfe5f3786bb8e5d261bffd093b5ae26780472ee5ce224
+                    ;;
+                  aarch64)
+                    arch=arm64
+                    archive_sha256=d515497f939ab85a6e8399ceff08547ff4f819a9ec245fc2a9ec165eb5f5ef28
+                    binary_sha256=d780fbd31f143c423bf5d8b89a25c77a68630486f0bf65388796a095ac6aa03b
+                    ;;
+                  *)
+                    echo "unsupported architecture: ${arch}" >&2
+                    exit 1
+                    ;;
+                esac
+                plugin="${plugin_dir}/cliproxy-antigravity.so"
+                stamp="${plugin_dir}/.cliproxy-antigravity.version"
+                expected="0.17.0:${arch}:${binary_sha256}"
+                mkdir -p "${plugin_dir}" "${data_dir}/work" "${data_dir}/agy-accounts"
+                current=""
+                if [ -f "${stamp}" ]; then
+                  current="$(cat "${stamp}")"
+                fi
+                if [ "${current}" = "${expected}" ] && [ -f "${plugin}" ] && [ -f "${plugin_dir}/THIRD_PARTY_NOTICES.md" ]; then
+                  if echo "${binary_sha256}  ${plugin}" | sha256sum -c - >/dev/null 2>&1; then
+                    exit 0
+                  fi
+                fi
+                tmp_dir="$(mktemp -d "${plugin_dir}/.cliproxy-antigravity.XXXXXX")"
+                trap 'rm -rf -- "${tmp_dir}"' EXIT
+                archive="${tmp_dir}/cliproxy-antigravity.zip"
+                release="cliproxy-antigravity_0.17.0_linux_${arch}.zip"
+                curl -fsSL "https://github.com/adeebahmad01/cliproxy-antigravity/releases/download/v0.17.0/${release}" -o "${archive}"
+                echo "${archive_sha256}  ${archive}" | sha256sum -c -
+                python3 -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "${archive}" "${tmp_dir}"
+                echo "${binary_sha256}  ${tmp_dir}/cliproxy-antigravity.so" | sha256sum -c -
+                mv "${tmp_dir}/THIRD_PARTY_NOTICES.md" "${plugin_dir}/THIRD_PARTY_NOTICES.md"
+                mv "${tmp_dir}/cliproxy-antigravity.so" "${plugin}"
+                printf '%s\n' "${expected}" > "${tmp_dir}/version"
+                mv "${tmp_dir}/version" "${stamp}"
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: ["ALL"] }
+            resources:
+              requests:
+                cpu: 10m
+                memory: 64Mi
+              limits:
+                memory: 512Mi
         containers:
           app:
             image:
@@ -27,6 +91,7 @@ spec:
             env:
               TZ: Europe/Berlin
               HOME: /data
+              AGY_CLI_DISABLE_AUTO_UPDATE: "true"
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -34,9 +99,9 @@ spec:
             resources:
               requests:
                 cpu: 50m
-                memory: 128Mi
+                memory: 512Mi
               limits:
-                memory: 1Gi
+                memory: 4Gi
     defaultPodOptions:
       securityContext:
         fsGroup: 10000
@@ -60,6 +125,15 @@ spec:
         globalMounts:
           - path: /etc/cliproxyapi
             readOnly: true
+      agy:
+        type: image
+        image: ghcr.io/agentexecutor/agy-cli:v0.1.0
+        advancedMounts:
+          cliproxyapi:
+            app:
+              - path: /opt/agy
+                subPath: usr/local/bin
+                readOnly: true
       tmpfs:
         type: emptyDir
         globalMounts:
