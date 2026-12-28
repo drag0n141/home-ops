@@ -21,6 +21,8 @@ spec:
             image:
               repository: ghcr.io/agentexecutor/agy-cli
               tag: v0.1.0
+            env:
+              CLIPROXY_ANTIGRAVITY_VERSION: "v0.18.0"
             command:
               - /bin/sh
               - -ec
@@ -28,17 +30,14 @@ spec:
               - |
                 plugin_dir="$${PLUGIN_DIR:-/data/.cli-proxy-api/plugins}"
                 data_dir="$${DATA_DIR:-/data/.cli-proxy-api}"
+                version="$${CLIPROXY_ANTIGRAVITY_VERSION}"
                 arch="$$(uname -m)"
                 case "$${arch}" in
                   x86_64)
                     arch=amd64
-                    archive_sha256=104114e9b4fcfd3c9703fa31cb01c9bc5912fdf64f96f4cf40f16c04ff282ff9
-                    binary_sha256=0881d2c6d0ee948a9d6dfe5f3786bb8e5d261bffd093b5ae26780472ee5ce224
                     ;;
                   aarch64)
                     arch=arm64
-                    archive_sha256=d515497f939ab85a6e8399ceff08547ff4f819a9ec245fc2a9ec165eb5f5ef28
-                    binary_sha256=d780fbd31f143c423bf5d8b89a25c77a68630486f0bf65388796a095ac6aa03b
                     ;;
                   *)
                     echo "unsupported architecture: $${arch}" >&2
@@ -47,28 +46,27 @@ spec:
                 esac
                 plugin="$${plugin_dir}/cliproxy-antigravity.so"
                 stamp="$${plugin_dir}/.cliproxy-antigravity.version"
-                expected="0.17.0:$${arch}:$${binary_sha256}"
+                expected_version="$${version}:$${arch}"
                 mkdir -p "$${plugin_dir}" "$${data_dir}/work" "$${data_dir}/agy-accounts"
                 current=""
                 if [ -f "$${stamp}" ]; then
                   current="$$(cat "$${stamp}")"
                 fi
-                if [ "$${current}" = "$${expected}" ] && [ -f "$${plugin}" ] && [ -f "$${plugin_dir}/THIRD_PARTY_NOTICES.md" ]; then
-                  if echo "$${binary_sha256}  $${plugin}" | sha256sum -c - >/dev/null 2>&1; then
-                    exit 0
-                  fi
+                if [ "$${current}" = "$${expected_version}" ] && [ -f "$${plugin}" ] && [ -f "$${plugin_dir}/THIRD_PARTY_NOTICES.md" ]; then
+                  exit 0
                 fi
                 tmp_dir="$$(mktemp -d "$${plugin_dir}/.cliproxy-antigravity.XXXXXX")"
                 trap 'rm -rf -- "$${tmp_dir}"' EXIT
-                archive="$${tmp_dir}/cliproxy-antigravity.zip"
-                release="cliproxy-antigravity_0.17.0_linux_$${arch}.zip"
-                curl -fsSL "https://github.com/adeebahmad01/cliproxy-antigravity/releases/download/v0.17.0/$${release}" -o "$${archive}"
-                echo "$${archive_sha256}  $${archive}" | sha256sum -c -
+                release="cliproxy-antigravity_$${version#v}_linux_$${arch}.zip"
+                archive="$${tmp_dir}/$${release}"
+                base_url="https://github.com/adeebahmad01/cliproxy-antigravity/releases/download/$${version}"
+                curl -fsSL "$${base_url}/checksums.txt" -o "$${tmp_dir}/checksums.txt"
+                curl -fsSL "$${base_url}/$${release}" -o "$${archive}"
+                (cd "$${tmp_dir}" && sha256sum --ignore-missing -c checksums.txt)
                 python3 -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$${archive}" "$${tmp_dir}"
-                echo "$${binary_sha256}  $${tmp_dir}/cliproxy-antigravity.so" | sha256sum -c -
                 mv "$${tmp_dir}/THIRD_PARTY_NOTICES.md" "$${plugin_dir}/THIRD_PARTY_NOTICES.md"
                 mv "$${tmp_dir}/cliproxy-antigravity.so" "$${plugin}"
-                printf '%s\n' "$${expected}" > "$${tmp_dir}/version"
+                printf '%s\n' "$${expected_version}" > "$${tmp_dir}/version"
                 mv "$${tmp_dir}/version" "$${stamp}"
             securityContext:
               allowPrivilegeEscalation: false

@@ -19,4 +19,19 @@
     "**/.archive/**",
     "**/resources/**",
   ],
+  customManagers: [
+    {
+      customType: "regex",
+      description: "CLIProxy Antigravity plugin version",
+      managerFilePatterns: ["/(^|/)kubernetes/apps/ai/cliproxyapi/app/helmrelease\\.yaml$/"],
+      matchStrings: [
+        "CLIPROXY_ANTIGRAVITY_VERSION: \"(?<currentValue>v[^\"]+)\"",
+      ],
+      depNameTemplate: "adeebahmad01/cliproxy-antigravity",
+      packageNameTemplate: "adeebahmad01/cliproxy-antigravity",
+      datasourceTemplate: "github-releases",
+      versioningTemplate: "semver-coerced",
+      autoReplaceStringTemplate: "CLIPROXY_ANTIGRAVITY_VERSION: \"{{{newValue}}}\"",
+    },
+  ],
 }
