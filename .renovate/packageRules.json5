@@ -41,12 +41,6 @@
       matchPackagePatterns: ["miniflux"]
     },
     {
-      description: ["Custom versioning for silo"],
-      matchDatasources: ["docker"],
-      versioning: "regex:^build-(?<patch>\\d+)$",
-      matchPackageNames: ["ghcr.io/silo-server/silo-server"],
-    },
-    {
       description: "Review CLIProxy Antigravity plugin updates manually",
       matchDatasources: ["github-releases"],
       matchPackageNames: ["adeebahmad01/cliproxy-antigravity"],
