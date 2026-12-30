@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: ghcr.io/louislam/uptime-kuma
-              tag: 2.5.13-slim-rootless@sha256:fcd08ebd043fbd3ab05a5d58d908d64fe72d05afab67aa0616aa7e623c4bd227
+              tag: 2.5.14-slim-rootless@sha256:ce95bc850984678ef0b622154b7393bdca0bdaa90a21e1171ce37fe41af637e2
             env:
               TZ: Europe/Berlin
               DATA_DIR: /app/data
