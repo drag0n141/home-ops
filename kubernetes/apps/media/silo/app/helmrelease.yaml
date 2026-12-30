@@ -37,9 +37,8 @@ spec:
         containers:
           app:
             image:
-              repository: ghcr.io/silo-server/silo-server
-              tag: build-4006@sha256:bb493e4bc0cbead257898e0a53b5ef0eb4b27b6143895e58c7fe62fc4ce090ff
-            command: ["silo"]
+              repository: ghcr.io/home-operations/silo-server
+              tag: 0.24.1@sha256:17f0e85edd071426707c45acc9e7c76c410c45022ae9a1956cdfa6d698675ef6
             env:
               TZ: Europe/Berlin
               REDIS_URL:
