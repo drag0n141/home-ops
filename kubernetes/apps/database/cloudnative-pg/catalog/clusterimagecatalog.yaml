@@ -21,7 +21,7 @@ spec:
       extensions:
         - name: postgis
           image:
-            reference: ghcr.io/cloudnative-pg/postgis-extension:3.7.0-19-trixie
+            reference: ghcr.io/cloudnative-pg/postgis-extension:3.7.1-19-trixie
           ld_library_path:
             - system
         - name: vchord
