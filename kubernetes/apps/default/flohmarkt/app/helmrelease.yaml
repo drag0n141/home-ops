@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: ghcr.io/drag0n141/flohmarkt
-              tag: latest@sha256:1519e44752d63a564e8058e42dbea13c69c34cacafb094491cf0eab7eb2b2401
+              tag: latest@sha256:ea4c6d53d21383575f513ef367151be2f1f9b88c58ad24a62f7a037d4568d6ae
             env:
               TZ: Europe/Berlin
               PUBLIC_URL: https://flohmarkt.${SECRET_DOMAIN_INTERNAL}
