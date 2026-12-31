@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: ghcr.io/drag0n141/subscription_planer
-              tag: latest@sha256:d58629a1d5ff06c8728de77bc87c30a4f8fa1c22718e8068f2fbd480534c5b50
+              tag: latest@sha256:92e28f641b0994931acfedde5e931a026b0309de54b5c34f0080ff415636bb8c
             env:
               TZ: Europe/Berlin
               PORT: &port 8080
