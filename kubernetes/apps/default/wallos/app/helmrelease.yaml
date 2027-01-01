@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: ghcr.io/ellite/wallos
-              tag: 6.3.0@sha256:7631e24810dde35deccc5ab95629c9b264de59a1c97e1c28ae36dc07df854c72
+              tag: 6.3.2@sha256:74520ea42c501c31122ad7a99a4f466f036e6659c2d6e7acd7aecea30a24dc89
             env:
               TZ: Europe/Berlin
               OIDC_ENABLED: true
