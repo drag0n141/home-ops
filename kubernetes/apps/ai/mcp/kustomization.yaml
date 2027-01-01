@@ -5,6 +5,7 @@ resources:
   - flux-mcp/ks.yaml
   - github-mcp/ks.yaml
   - ha-mcp/ks.yaml
+  - hv-planer-mcp/ks.yaml
   - kubectl-mcp/ks.yaml
   - n8n-mcp/ks.yaml
   - prometheus-mcp/ks.yaml

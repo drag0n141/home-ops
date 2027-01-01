@@ -1,0 +1,17 @@
+---
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPServerEntry
+metadata:
+  name: hv-planer-mcp
+spec:
+  remoteUrl: http://hv-planer.default.svc.cluster.local:8080/mcp
+  transport: streamable-http
+  allowPrivateEndpoint: true
+  groupRef:
+    name: mcp-tools
+  headerForward:
+    addHeadersFromSecret:
+      - headerName: X-API-Key
+        valueSecretRef:
+          name: hv-planer-mcp-secret
+          key: API_KEY
