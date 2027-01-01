@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: ghcr.io/drag0n141/hv-planer
-              tag: latest@sha256:92bb03e6ef3a64f975ae17ca90baeacec8078dc87255590d4b361e2c74d680ff
+              tag: latest@sha256:07dc05f1f256e4205d74fdfa8ae84130ea1b88c6a4efa163f1f3008aa7e7bbea
             env:
               TZ: Europe/Berlin
               PORT: &port 8080
