@@ -11,9 +11,6 @@ external_secrets:
   DOMAIN_SHORT: "op://Kubernetes/domains/DOMAIN_SHORT"
   DOMAIN_PBFA: "op://Kubernetes/domains/DOMAIN_PBFA"
   TOWONEL_INVITE_HASH_KEY: op://Kubernetes/towonel-hub/TOWONEL_INVITE_HASH_KEY
-  WG_PRESHARED_KEY: op://Kubernetes/wireguard/WG_PRESHARED_KEY
-  WG_PANGOLIN01_PRIVATE_KEY: op://Kubernetes/wireguard/WG_PANGOLIN01_PRIVATE_KEY
-  WG_UNIFI_EXT_PUBLIC_KEY: op://Kubernetes/wireguard/WG_UNIFI_EXT_PUBLIC_KEY
 force_recreate: false
 reconciliation:
   enabled: true
