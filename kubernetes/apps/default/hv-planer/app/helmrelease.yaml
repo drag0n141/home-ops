@@ -30,6 +30,7 @@ spec:
               OIDC_ADMIN_GROUP: ID-Admin
               OIDC_SCOPES: "openid profile email groups"
               OIDC_ISSUER_URL: https://id.${SECRET_DOMAIN}
+              MCP_ENABLED: true
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}-secret"
