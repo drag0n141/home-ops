@@ -32,7 +32,7 @@ spec:
           app:
             image:
               repository: ghcr.io/zhfahim/anchor
-              tag: 0.18.1@sha256:83121433fcbc60f1491f1d5c761d2bac59519884ad31d0c464b7fce931d75d8e
+              tag: 0.19.0@sha256:455d7173a5e6d917057b8245271698ae12c2bcd560a43eb69f892efd28a0ff46
             env:
               TZ: Europe/Berlin
               APP_URL: https://{{ .Release.Name }}.${SECRET_DOMAIN}
