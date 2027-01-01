@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: ghcr.io/gibz104/spoolmansync
-              tag: 2.4.2@sha256:99e3e6e90604dddc2c7e733d964fd0e86caa1ca5fbb90489158461585ba0da37
+              tag: 2.4.3@sha256:c5ef2acc8c83dd72bf671f73ecdc68092bd633b182b45908e96f05a498913933
             env:
               TZ: Europe/Berlin
               HA_MODE: external
