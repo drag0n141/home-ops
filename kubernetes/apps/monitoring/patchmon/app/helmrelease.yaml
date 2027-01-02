@@ -32,7 +32,7 @@ spec:
           app:
             image:
               repository: ghcr.io/patchmon/patchmon-server
-              tag: 2.1.8@sha256:bee093a3ad55925aad5efa9874c5075020b65c9adb8fa412958e211aac9cd094
+              tag: 2.2.0@sha256:4e414372477d824f117547a07994f6c8d2d61347f0cde342f886a3f2effe1e03
             env:
               TZ: Europe/Berlin
               CORS_ORIGIN: https://patchmon.${SECRET_DOMAIN_INTERNAL}
