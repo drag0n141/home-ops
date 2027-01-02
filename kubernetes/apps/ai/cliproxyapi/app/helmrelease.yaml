@@ -82,7 +82,7 @@ spec:
           app:
             image:
               repository: docker.io/eceasy/cli-proxy-api
-              tag: v8.2.0@sha256:00fd104c159bf7b83825dce2256a39121eecc407088df3819a332b92a86562db
+              tag: v8.2.1@sha256:bd4b48ff329e6b72d097e10925c3e322d800b60f62e30e21b5b118384206ba5e
             command:
               - /CLIProxyAPI/CLIProxyAPI
             args: ["--config", "/etc/cliproxyapi/config.yaml", "--local-model"]
