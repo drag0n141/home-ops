@@ -60,7 +60,7 @@ spec:
           app:
             image:
               repository: ghcr.io/grimmory-tools/grimmory
-              tag: v3.7.0@sha256:aab055e8fe7ab34d5821b7ab3ad7b2b118f9aa8dfdd7e74764f9ea3aa35cc241
+              tag: v3.7.1@sha256:15a3d6f09b1482e970a0d8ef04ec5fe97a61413040405d2a65e8dce215b793fa
             command:
               - java
             args:
